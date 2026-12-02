@@ -89,7 +89,7 @@ import {
   updateTeacherProfile,
   waitForCloudProfileSync,
 } from './auth.js'
-import { createBooking, deleteBooking, getBookings, getBookingStats, learnerHasUsedTrial, mergeCloudBookings, rateCompletedBooking, reassignTeacherBookings, removeStudentBookingData, removeTeacherBookingData, saveTeacherFeedback, syncBookingNow, updateBooking } from './bookings.js'
+import { createBooking, deleteBooking, expandLessonsAcrossMonth, getBookings, getBookingStats, learnerHasUsedTrial, mergeCloudBookings, MONTHLY_BOOKING_CAP, rateCompletedBooking, reassignTeacherBookings, removeStudentBookingData, removeTeacherBookingData, saveTeacherFeedback, syncBookingNow, updateBooking } from './bookings.js'
 import { downloadBookingCalendar } from './bookingCalendar.js'
 import { notifyBookingParticipants, pingBookingEmailTemplate } from './bookingNotifications.js'
 import { ProfilePhoto, IntroVideo } from './ProfileMedia.jsx'
@@ -1786,6 +1786,10 @@ function BookLessonPanel({ account, learner: learnerProp, onBooked, adminBooking
     classKind: 'regular',
   })
   const [selectedLessons, setSelectedLessons] = useState([])
+  /* Admin-only monthly repeat: see expandLessonsAcrossMonth in bookings.js. */
+  const [monthlyRepeat, setMonthlyRepeat] = useState(false)
+  const [repeatMonth, setRepeatMonth] = useState(() => new Date().toISOString().slice(0, 7))
+  const [skippedNotice, setSkippedNotice] = useState(null)
   const [weekOffset, setWeekOffset] = useState(0)
   const [error, setError] = useState('')
   const [successCount, setSuccessCount] = useState(0)
@@ -1800,6 +1804,11 @@ function BookLessonPanel({ account, learner: learnerProp, onBooked, adminBooking
   const selectedTeacherId = bookableTeachers.some((teacher) => teacher.id === form.teacherId) ? form.teacherId : bookableTeachers[0]?.id || ''
   const selectedTeacher = bookableTeachers.find((teacher) => teacher.id === selectedTeacherId)
   const teacherBookings = selectedTeacherId ? getBookings({ teacherId: selectedTeacherId }) : []
+  /* Live preview of what the monthly repeat will actually create, so the
+     admin sees the full list of dates BEFORE pressing the book button. */
+  const monthPlan = adminBooking && monthlyRepeat && selectedLessons.length
+    ? expandLessonsAcrossMonth(selectedLessons, repeatMonth, { existingBookings: teacherBookings })
+    : null
 
   const update = (event) => {
     const { name, value } = event.target
@@ -1847,16 +1856,25 @@ function BookLessonPanel({ account, learner: learnerProp, onBooked, adminBooking
       return
     }
 
+    /* Monthly repeat (admin): swap the hand-picked slots for the expanded
+       month plan. Skips are reported honestly after booking. */
+    const useMonthlyPlan = adminBooking && monthlyRepeat && monthPlan
+    const lessonsToBook = useMonthlyPlan ? monthPlan.lessons : selectedLessons
+    if (useMonthlyPlan && !lessonsToBook.length) {
+      setError('Every matching date in that month has passed or is already booked. Choose another month, or click different times on the calendar.')
+      return
+    }
+
     // Restrict bookings to only paid session count (booking credits) for Parent view
     const balance = typeof account.paidLessonsBalance === 'number' ? account.paidLessonsBalance : 0
-    if (useCredits && selectedLessons.length > balance) {
-      setError(`⚠️ You only have ${balance} paid lesson credits left, but you are trying to book ${selectedLessons.length} lessons. Please complete payment first so your booking credits can be added.`)
+    if (useCredits && lessonsToBook.length > balance) {
+      setError(`⚠️ You only have ${balance} paid lesson credits left, but you are trying to book ${lessonsToBook.length} lessons. Please complete payment first so your booking credits can be added.`)
       return
     }
 
     let createdCount = 0
     try {
-      for (const selection of selectedLessons) {
+      for (const selection of lessonsToBook) {
         let booking = createBooking({
           ...form,
           ...selection,
@@ -1884,6 +1902,10 @@ function BookLessonPanel({ account, learner: learnerProp, onBooked, adminBooking
 
       setSuccessCount(createdCount)
       setSelectedLessons([])
+      setSkippedNotice(useMonthlyPlan && monthPlan.skipped.length
+        ? { skipped: monthPlan.skipped.length, reasons: [...new Set(monthPlan.skipped.map((skip) => skip.reason))].join(', ') }
+        : null)
+      setMonthlyRepeat(false)
       setForm((current) => ({ ...current, note: '' }))
     } catch (bookingError) {
       if (createdCount) {
@@ -1964,9 +1986,48 @@ function BookLessonPanel({ account, learner: learnerProp, onBooked, adminBooking
 
         {successCount > 0 && <div className="portal-success"><CheckCircle2 size={18} /><div><strong>{successCount} lesson{successCount > 1 ? 's' : ''} {adminBooking ? 'booked and confirmed!' : 'requested!'}</strong><span>{adminBooking ? 'The student and teacher calendars are reserved.' : 'The selected times are reserved while confirmation is pending.'}</span></div></div>}
         {error && <div className="portal-error" role="alert">{error}</div>}
+        {successCount > 0 && skippedNotice && (
+          <div className="portal-success monthly-repeat-skipped"><CheckCircle2 size={18} /><div><strong>{skippedNotice.skipped} date{skippedNotice.skipped === 1 ? '' : 's'} were skipped</strong><span>Reason{skippedNotice.skipped === 1 ? '' : 's'}: {skippedNotice.reasons}. Nothing was double-booked.</span></div></div>
+        )}
 
         {teachers.length && selectedTeacher ? (
-          <><div className="multi-book-tip"><CalendarPlus size={17} /><span><strong>Multi-book mode</strong> Click a time to select it, or hold and drag across several available times. Click selected times again to remove them.</span><em>{selectedLessons.length}/12 selected</em></div><ScheduleCalendar
+          <>{adminBooking && (
+            <div className="monthly-repeat-card">
+              <label className="monthly-repeat-toggle">
+                <input
+                  type="checkbox"
+                  checked={monthlyRepeat}
+                  onChange={(event) => { setMonthlyRepeat(event.target.checked); setError(''); setSuccessCount(0) }}
+                />
+                <span>
+                  <strong>Repeat weekly through a whole month</strong>
+                  <small>Books the selected weekday and time on every matching date of the month you choose — skipping past and already-booked dates.</small>
+                </span>
+              </label>
+              {monthlyRepeat && (
+                <div className="monthly-repeat-controls">
+                  <label>
+                    <span>Month</span>
+                    <input
+                      type="month"
+                      value={repeatMonth}
+                      min={new Date().toISOString().slice(0, 7)}
+                      onChange={(event) => { setRepeatMonth(event.target.value || new Date().toISOString().slice(0, 7)); setError(''); setSuccessCount(0) }}
+                    />
+                  </label>
+                  {monthPlan && (
+                    <p className="monthly-repeat-preview" role="status">
+                      Will book <strong>{monthPlan.lessons.length}</strong> lesson{monthPlan.lessons.length === 1 ? '' : 's'}
+                      {monthPlan.lessons.length > 0 && <> ({monthPlan.lessons.slice(0, 4).map((lesson) => formatLessonDate(lesson.date, lesson.time, true)).join('; ')}{monthPlan.lessons.length > 4 ? '; …' : ''})</>}
+                      {monthPlan.skipped.length > 0 && <> · {monthPlan.skipped.length} date{monthPlan.skipped.length === 1 ? '' : 's'} skipped ({[...new Set(monthPlan.skipped.map((skip) => skip.reason))].join(', ')})</>}
+                      . Availability and overlaps are still checked for every lesson when you book.
+                    </p>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+          <div className="multi-book-tip"><CalendarPlus size={17} /><span><strong>Multi-book mode</strong> Click a time to select it, or hold and drag across several available times. Click selected times again to remove them.</span><em>{selectedLessons.length}/12 selected</em></div><ScheduleCalendar
             weekOffset={weekOffset}
             onWeekOffset={setWeekOffset}
             availabilitySlots={selectedTeacher.teacher.availabilitySlots || []}
