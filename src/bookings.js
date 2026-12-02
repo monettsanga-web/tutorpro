@@ -1,7 +1,7 @@
 import { getAccountById, repairStudentForBooking, updateTeacherProfile } from './auth.js'
 import { resolveSubject } from './subjects.js'
 import { deleteCloudBooking, syncCloudBooking } from './cloudBookings.js'
-import { lessonSlotKeys, timeToMinutes } from './schedule.js'
+import { formatDateKey, lessonSlotKeys, timeToMinutes } from './schedule.js'
 
 const BOOKINGS_KEY = 'tutorpro_bookings_v1'
 
@@ -258,6 +258,64 @@ export function createBooking(details) {
  * Used to warn an administrator before they hand out a second one, which
  * is allowed — they own the business — but should never be an accident.
  */
+/* Monthly repeat for the admin booking panel (owner request: "if i book a
+ * student it will book all the days and time in that month").
+ *
+ * The administrator selects the weekday+time pattern ONCE on the week grid
+ * (as today, max 12 slots), then ticks "repeat weekly through the month".
+ * This expands each selected slot to every date in `month` ('YYYY-MM') that
+ * shares its weekday and time. It never books blindly:
+ *   - dates already in the past are skipped,
+ *   - dates that already carry a booking for this teacher are skipped,
+ *   - the result is capped (a daily 25-min pattern is ~31 lessons; the cap
+ *     leaves room for two times on alternate days and nothing wilder),
+ * and every skip is reported back with a reason so the admin sees exactly
+ * what will and will not be booked BEFORE submitting. Availability and
+ * overlap rules are still enforced per lesson by createBooking at submit
+ * time - this function only proposes dates. */
+export const MONTHLY_BOOKING_CAP = 40
+
+export function expandLessonsAcrossMonth(selectedLessons, month, { existingBookings = [], now = new Date() } = {}) {
+  const match = /^(\d{4})-(\d{2})$/.exec(String(month || ''))
+  if (!match) throw new Error('Choose the month to repeat through.')
+  if (!Array.isArray(selectedLessons) || !selectedLessons.length) {
+    return { lessons: [], skipped: [] }
+  }
+  const [year, monthIndex] = [Number(match[1]), Number(match[2]) - 1]
+  const daysInMonth = new Date(year, monthIndex + 1, 0).getDate()
+  const todayKey = formatDateKey(now)
+  const booked = new Set(
+    existingBookings
+      .filter((booking) => !['cancelled', 'declined'].includes(booking.status))
+      .map((booking) => `${booking.date}|${booking.time}`),
+  )
+  const wanted = selectedLessons.map((lesson) => ({
+    weekday: new Date(`${lesson.date}T12:00:00`).getDay(),
+    time: lesson.time,
+    duration: Number(lesson.duration) || 25,
+  }))
+  const lessons = []
+  const skipped = []
+  for (let day = 1; day <= daysInMonth; day += 1) {
+    const date = new Date(year, monthIndex, day)
+    const dateKey = formatDateKey(date)
+    for (const slot of wanted) {
+      if (date.getDay() !== slot.weekday) continue
+      if (dateKey < todayKey) { skipped.push({ date: dateKey, time: slot.time, reason: 'date has passed' }); continue }
+      if (booked.has(`${dateKey}|${slot.time}`)) { skipped.push({ date: dateKey, time: slot.time, reason: 'already booked' }); continue }
+      lessons.push({ date: dateKey, time: slot.time, duration: slot.duration })
+    }
+  }
+  lessons.sort((a, b) => `${a.date}T${a.time}`.localeCompare(`${b.date}T${b.time}`))
+  if (lessons.length > MONTHLY_BOOKING_CAP) {
+    for (const extra of lessons.slice(MONTHLY_BOOKING_CAP)) {
+      skipped.push({ date: extra.date, time: extra.time, reason: `over the ${MONTHLY_BOOKING_CAP}-lesson monthly cap` })
+    }
+    return { lessons: lessons.slice(0, MONTHLY_BOOKING_CAP), skipped }
+  }
+  return { lessons, skipped }
+}
+
 export function learnerHasUsedTrial(studentId, learnerId) {
   if (!studentId || !learnerId) return false
   return readBookings().some((booking) => booking.studentId === studentId
