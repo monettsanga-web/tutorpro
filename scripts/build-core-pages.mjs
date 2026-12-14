@@ -251,10 +251,10 @@ const PAGES = [
   {
     slug: 'primary-english.html',
     label: 'Primary English',
-    title: 'Primary English Classes for Kids | TutorPro',
+    title: 'Primary English Tutor Online | Elementary Kids',
     description:
       `Online primary English lessons for children aged 4\u201311: phonics, reading, speaking, grammar and vocabulary, one-to-one. From $${PACKAGE} per lesson.`,
-    heading: 'Primary English classes for children aged 4–11',
+    heading: 'Primary English tutor online for children aged 4–11',
     lede:
       'Phonics to fluent reading, one teacher and one child. Lessons follow published Cambridge and Oxford primary courses and adapt to where your child actually is.',
     cta: 'Book a free first class',
@@ -283,6 +283,7 @@ const PAGES = [
         <p>Written feedback after every lesson: what was practised, what went well, what to work on, and the words worth revising at home. Audio feedback for pronunciation where the teacher records it.</p>`,
     faqs: [
       ['What age is primary English for?', 'Children roughly aged 4 to 11, covering the primary school years.'],
+      ['How do I find an English tutor near me for my elementary student?', 'Online, "near me" becomes "right at home". Lessons are one-to-one and live, so your elementary student learns from wherever you are — families across the Philippines, Italy, Turkey, Poland, Korea and beyond take classes here at times that fit their own evening, not a local centre\u2019s opening hours.'],
       ['My child cannot read English yet. Is that a problem?', 'No. Phonics and pre-reading work is exactly where many of our youngest learners start.'],
       ['How long should a primary lesson be?', 'Usually 25 minutes, which matches most primary children\u2019s concentration. Older primary learners sometimes do 50.'],
       ['Which course books do you use for primary?', 'Cambridge Power Up and Global English, and Oxford Family and Friends and Oxford Phonics World. The teacher chooses the level.'],

@@ -12,7 +12,8 @@
  *
  * ACCURACY: every claim below is drawn from the real platform —
  *  - coursebooks come from the curriculum list in src/App.jsx
- *  - pricing comes from planSessionRate() in src/Dashboards.jsx ($7 for 1-3/wk, $6 for 4+)
+ *  - pricing is imported from scripts/pricing.mjs (flat $7 per 25-min lesson
+ *    on BOTH plans since the 2026 pricing change - never hardcode rates here)
  *  - lesson lengths, free trial, recordings and the AI speech coach are shipped features
  * Nothing here is aspirational or invented.
  */
@@ -20,6 +21,7 @@
 import { writeFile, mkdir } from 'node:fs/promises'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { STANDARD, PACKAGE } from './pricing.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const publicDir = resolve(here, '..', 'public')
@@ -44,9 +46,9 @@ const AGES = [
     slug: 'english-for-kids-ages-4-7.html',
     range: '4–7',
     label: 'Ages 4–7',
-    title: 'Online English Classes for Kids Ages 4–7 | TutorPro',
-    description: 'One-to-one online English lessons for children aged 4–7. Phonics, first words and speaking confidence. Free first class, from $6 per lesson.',
-    heading: 'Online English classes for children aged 4–7',
+    title: 'Online English Tutor for Ages 4–7 | Kids Classes',
+    description: 'One-to-one online English lessons for ages 4–7 — phonics, first words and speaking confidence with patient teachers. Free first class, US$7 per lesson.',
+    heading: 'The best online English tutor for ages 4–7',
     lede: 'Short, playful one-to-one lessons that build first words, phonics and the confidence to speak out loud — before your child ever worries about getting it wrong.',
     stage: 'Early years and lower Primary',
     focus: [
@@ -59,6 +61,7 @@ const AGES = [
     lesson: '25 minutes is the right length at this age. It matches how long a four to seven year old can genuinely concentrate, and it keeps lessons feeling like something they look forward to rather than a chore. Teachers use songs, picture cards, drawing on the shared lesson board and short games to keep the pace moving.',
     parentNote: 'At this age children usually do best sitting with a parent nearby for the first few lessons. You do not need to speak English yourself — the teacher leads everything.',
     faqs: [
+      ['What is the best online English class for a 4 to 7 year old?', 'A short one-to-one lesson built around play, songs and pictures — 25 minutes, with a patient teacher who waits for your child to answer. That is exactly how lessons for this age run here, and the first class is free with no card details.'],
       ['Is 4 too young to start English lessons?', 'No. Children aged four learn language mainly by listening and copying, which is exactly how these lessons work. There is no reading or writing pressure at this stage, just sounds, words and simple speaking.'],
       ['My child cannot read yet. Is that a problem?', 'Not at all. Lessons for this age group start from listening and speaking, and phonics is introduced gradually so reading grows naturally out of sounds your child already knows.'],
       ['How long can a 5 year old concentrate in an online lesson?', 'Around 25 minutes, which is why that is our standard lesson length for this age. Teachers change activity every few minutes to hold attention.'],
@@ -68,9 +71,9 @@ const AGES = [
     slug: 'english-for-kids-ages-8-11.html',
     range: '8–11',
     label: 'Ages 8–11',
-    title: 'Online English Classes for Kids Ages 8–11 | TutorPro',
-    description: 'One-to-one online English lessons for children aged 8–11. Reading fluency, grammar and speaking confidence, Cambridge and Oxford aligned.',
-    heading: 'Online English classes for children aged 8–11',
+    title: 'English Tutor for 8 Year Olds Online | Ages 8–11',
+    description: 'Looking for the best English tutor for your 8 year old online? One-to-one lessons aged 8–11: reading fluency, grammar, speaking confidence. Free first class.',
+    heading: 'The best online English tutor for 8 year olds (ages 8–11)',
     lede: 'One-to-one lessons that turn school English into real confidence — reading fluently, writing clearly and speaking in full sentences without translating in their head first.',
     stage: 'Primary, Years 3–6',
     focus: [
@@ -83,6 +86,7 @@ const AGES = [
     lesson: 'Most children in this age group take 25-minute lessons, though 50 minutes suits learners who are already comfortable and want to go deeper. A typical lesson opens with conversation, introduces new vocabulary or a grammar point, practises it in a reading or listening task, then finishes with free speaking so your child uses the new language themselves.',
     parentNote: 'This is the age where school English and confidence often diverge. A child can score well on written tests and still freeze when asked to speak. One-to-one lessons fix that gap directly.',
     faqs: [
+      ['What makes a good English tutor for an 8 year old online?', 'Patience, consistency and real talk time. An 8 year old learns best one-to-one, at 25 minutes a lesson, with a teacher who waits for the answer instead of filling the silence and who follows what school is already covering. Every lesson here works that way, and the first class is free.'],
       ['My child learns English at school already. Will this just repeat it?', 'No. School English is usually written and grammar-heavy with little speaking time. These lessons are speaking-led and adapt to whatever your child is covering at school, filling the gaps rather than duplicating them.'],
       ['How do you help a child who is shy about speaking?', 'One-to-one means there is no audience. Teachers start with questions your child can answer easily, build up gradually, and use the classroom reaction buttons so a child can say "please repeat" without feeling embarrassed.'],
       ['Can lessons help with school exams?', 'Yes. Lessons align with Cambridge and Oxford Primary English, and teachers can focus on the specific reading, writing or speaking skills your child is being assessed on.'],
@@ -92,9 +96,9 @@ const AGES = [
     slug: 'english-for-teens-ages-12-16.html',
     range: '12–16',
     label: 'Ages 12–16',
-    title: 'Online English Classes for Teens 12–16 | TutorPro',
-    description: 'One-to-one online English lessons for teens aged 12–16. Exam preparation, essay writing, comprehension and fluent speaking. Free first class.',
-    heading: 'Online English lessons for teenagers aged 12–16',
+    title: 'Online English Tutor for Teens 12–16 | TutorPro',
+    description: 'One-to-one online English lessons for teens aged 12–16 — exam preparation, essay writing and fluent speaking. Free first class, US$7 per 25-minute lesson.',
+    heading: 'Online English tutor for teenagers aged 12–16',
     lede: 'Focused one-to-one lessons for Secondary students — structured writing, comprehension, analysis and the fluency to speak confidently under exam conditions.',
     stage: 'Secondary, Years 7–11',
     focus: [
@@ -107,6 +111,7 @@ const AGES = [
     lesson: 'Teenagers often prefer 50-minute lessons, which allow time for an extended writing or comprehension task within the session. Lessons are practical and exam-aware: the teacher works on the specific skills being assessed rather than general conversation, while still keeping a substantial speaking element in every class.',
     parentNote: 'Teenagers are usually independent in lessons and do not need a parent present. Parents still receive written feedback after each class and can review recorded lessons.',
     faqs: [
+      ['What is the best way to find an online English tutor for teenagers?', 'Look for one-to-one lessons, exam-aware teachers and written feedback after every class — not a video library. Teenagers here get all three, with 25 or 50-minute lessons aligned to Cambridge and Oxford Secondary English, and a free first class.'],
       ['Can you help prepare for IGCSE or Cambridge English exams?', 'Yes. Lessons align with Cambridge and Oxford Secondary English and teachers can focus on the reading, writing and speaking components your teenager is being assessed on.'],
       ['My teenager understands English but will not speak it. Can this help?', 'This is one of the most common reasons families come to us. One-to-one lessons remove the fear of speaking in front of classmates, and every lesson is speaking-led so there is nowhere to hide behind written work.'],
       ['Are 50-minute lessons better for teenagers?', 'Often yes. A 50-minute lesson gives time for a full writing or comprehension task plus discussion. Both 25 and 50 minute options are available.'],
@@ -214,7 +219,7 @@ function page(age) {
         <p>
           <span class="pill">${escapeHtml(age.stage)}</span>
           <span class="pill">25 or 50 minute lessons</span>
-          <span class="pill">from $6 per class</span>
+          <span class="pill">$${STANDARD} per 25-min class</span>
           <span class="pill">Free first class</span>
         </p>
         <p>
@@ -247,8 +252,8 @@ function page(age) {
         <h2>Pricing</h2>
         <table>
           <tr><th>Plan</th><th>Classes per week</th><th>Price per class</th></tr>
-          <tr><td>Weekly plan</td><td>1–3</td><td>$7</td></tr>
-          <tr><td>Monthly package</td><td>4–7</td><td>$6</td></tr>
+          <tr><td>Weekly plan</td><td>1–3</td><td>$${STANDARD}</td></tr>
+          <tr><td>Monthly package</td><td>4–7</td><td>$${PACKAGE}</td></tr>
         </table>
         <p>The first class is free for every new family and no card is required to try it. Unused lesson credits can be refunded within 14 days of purchase, and cancelling at least 12 hours before a lesson returns the credit in full. Full terms are on our <a href="/refund-policy.html">refund policy</a> page.</p>
 
