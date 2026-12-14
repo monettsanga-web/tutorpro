@@ -13,18 +13,17 @@
  * `api/_paypal.js`, which is what actually takes the money.
  *
  * CURRENT RATES (confirmed by the owner)
- *   $7 per 25-minute lesson — every plan, flat (owner 2026-10-29)
- *   $6 per 25-minute lesson   — 4 or more lessons per week
- *   50-minute lessons cost exactly double the 25-minute rate
+ *   $8 per 25-minute lesson — every plan, flat (owner correction: "No its $8")
+ *   50-minute lessons cost exactly double the 25-minute rate ($16)
  */
 
-export const STANDARD = 7
-export const PACKAGE = 7
+export const STANDARD = 8
+export const PACKAGE = 8
 export const PACKAGE_MIN = 4
 export const LONG_MULTIPLIER = 2
 
 export const STANDARD_50 = STANDARD * LONG_MULTIPLIER  // $16
-export const PACKAGE_50 = PACKAGE * LONG_MULTIPLIER    // $14
+export const PACKAGE_50 = PACKAGE * LONG_MULTIPLIER    // $16
 
 /** "$7" — the headline "from" price used in titles and meta descriptions. */
 export const FROM = `$${PACKAGE}`

@@ -160,7 +160,7 @@ const faqs = [
   {
     question: 'What currency are prices in?',
     answer:
-      'US dollars. Classes are US$7 per 25-minute lesson on the Weekly plan, or US$7 per lesson on the Monthly Package of 4 or more classes a week. There are no registration or materials fees.',
+      'US dollars. Classes are US$8 per 25-minute lesson on the Weekly plan, or US$8 per lesson on the Monthly Package of 4 or more classes a week. There are no registration or materials fees.',
   },
 ]
 
@@ -356,7 +356,7 @@ function Hero({ onBook, onTeacherApply }) {
           <TrustpilotWidget variant="mini" theme="dark" className="hero__trustpilot" />
           <div className="hero__proof" aria-label="TutorPro Online English benefits">
             <span><Check size={15} /> No commitment</span>
-            <span><Check size={15} /> From US$7 per class</span>
+            <span><Check size={15} /> From US$8 per class</span>
             <span><Check size={15} /> Flexible times</span>
           </div>
         </div>
@@ -1686,8 +1686,8 @@ function GlobalDiscovery({ onBook }) {
 /* ---------------------------------------------------------------------------
    FOR THE MEANTIME: THE PRICE CARDS ARE HIDDEN
 
-   Every price on this page is the owner-confirmed flat rate: US$7 per
-   25-minute lesson on every plan, US$14 for 50 minutes. The cards, the
+   Every price on this page is the owner-confirmed flat rate: US$8 per
+   25-minute lesson on every plan, US$16 for 50 minutes. The cards, the
    checkout and the crawlable homepage copy all read from the same
    constants, so a parent can never be quoted one number and charged
    another - the one pricing bug this codebase treats as fatal.*/
@@ -1713,9 +1713,9 @@ function Pricing({ onBook }) {
               <div><h3>Weekly</h3><p>For steady, flexible support</p></div>
             </div>
             <div className="price-options">
-              <div><strong>$7</strong><span>/ 25 min</span></div>
+              <div><strong>$8</strong><span>/ 25 min</span></div>
               <i />
-              <div><strong>$14</strong><span>/ 50 min</span></div>
+              <div><strong>$16</strong><span>/ 50 min</span></div>
             </div>
             <p className="price-card__cadence">1–2 classes per week · pay weekly</p>
             <ul>
@@ -1736,11 +1736,11 @@ function Pricing({ onBook }) {
               <div><h3>Package</h3><p>For faster, consistent progress</p></div>
             </div>
             <div className="package-price">
-              <strong>$7</strong><span>/ 25 min class</span>
+              <strong>$8</strong><span>/ 25 min class</span>
             </div>
             <p className="price-card__cadence">4–7 classes per week · pay monthly</p>
             <ul>
-              <li><Check size={16} /> Same $7 rate, billed monthly</li>
+              <li><Check size={16} /> Same $8 rate, billed monthly</li>
               <li><Check size={16} /> Priority scheduling</li>
               <li><Check size={16} /> Dedicated tutor assignment</li>
               <li><Check size={16} /> Detailed progress reports</li>

@@ -8,8 +8,8 @@
  * That is the single most damaging bug this codebase could ship, so it is
  * checked mechanically rather than by memory.
  *
- * Published rate (owner, 2026-10-29): FLAT US$7 per 25-minute lesson on
- * every plan; a 50-minute lesson is exactly double (US$14). The Monthly
+ * Published rate (owner correction, "No its $8"): FLAT US$8 per 25-minute
+ * lesson on every plan; a 50-minute lesson is exactly double (US$16). The Monthly
  * Package keeps its non-price benefits (priority scheduling, dedicated
  * tutor) at the same per-class price.
  */
@@ -23,21 +23,21 @@ const ok = (c, m) => { c ? pass++ : fail++; console.log((c ? '  ok  ' : 'FAIL  '
 const server = await import('../api/_paypal.js')
 
 /* --- the published flat rate ---------------------------------------- */
-ok(server.SESSION_RATE_STANDARD === 7, 'standard rate is $7 per 25-minute lesson')
-ok(server.SESSION_RATE_PACKAGE === 7, 'the package rate is the same flat $7')
+ok(server.SESSION_RATE_STANDARD === 8, 'standard rate is $8 per 25-minute lesson')
+ok(server.SESSION_RATE_PACKAGE === 8, 'the package rate is the same flat $8')
 ok(server.PACKAGE_MIN_SESSIONS === 4, 'the package threshold stays at 4 lessons a week')
 ok(server.LONG_LESSON_MULTIPLIER === 2, 'a 50-minute lesson costs double a 25-minute one')
-ok(server.SESSION_RATE_STANDARD * server.LONG_LESSON_MULTIPLIER === 14, '50 minutes is $14')
+ok(server.SESSION_RATE_STANDARD * server.LONG_LESSON_MULTIPLIER === 16, '50 minutes is $16')
 
 /* --- every volume now resolves to the one rate ----------------------- */
-for (const n of [1, 2, 3, 4, 5, 7, 12]) ok(server.weeklySessionRate(n) === 7, `${n} lesson(s) a week is $7 each`)
+for (const n of [1, 2, 3, 4, 5, 7, 12]) ok(server.weeklySessionRate(n) === 8, `${n} lesson(s) a week is $8 each`)
 
 /* --- totals a parent would be charged -------------------------------- */
-ok(server.planTotal('weekly', 2) === 14, 'weekly plan, 2 lessons = $14')
-ok(server.planTotal('weekly', 4) === 28, 'weekly plan, 4 lessons = $28')
-ok(server.planTotal('monthly', 4) === 112, 'monthly package, 4/week = 16 lessons x $7 = $112')
-ok(server.planTotal('monthly', 5) === 140, 'monthly package, 5/week = 20 lessons x $7 = $140')
-ok(server.planTotal('monthly', 3) === 84, 'monthly package, 3/week = 12 lessons x $7 = $84')
+ok(server.planTotal('weekly', 2) === 16, 'weekly plan, 2 lessons = $16')
+ok(server.planTotal('weekly', 4) === 32, 'weekly plan, 4 lessons = $32')
+ok(server.planTotal('monthly', 4) === 128, 'monthly package, 4/week = 16 lessons x $8 = $128')
+ok(server.planTotal('monthly', 5) === 160, 'monthly package, 5/week = 20 lessons x $8 = $160')
+ok(server.planTotal('monthly', 3) === 96, 'monthly package, 3/week = 12 lessons x $8 = $96')
 ok(server.planCreditCount('monthly', 4) === 16, 'a monthly package grants 4 weeks of credits')
 ok(server.planCreditCount('weekly', 4) === 4, 'a weekly plan grants one week of credits')
 
@@ -56,10 +56,10 @@ ok(num('LONG_LESSON_MULTIPLIER') === server.LONG_LESSON_MULTIPLIER, 'client long
 const priceCopy = readFileSync(new URL('../public/pricing.html', import.meta.url), 'utf8')
 ok(!/\$10 per (25-minute|class|lesson)/.test(priceCopy), 'the pricing page no longer advertises the old $10 rate')
 ok(!/\$10\.00/.test(priceCopy), 'the pricing table contains no $10.00 rows')
-ok(!/\$8\b/.test(priceCopy), 'the pricing page carries no standalone $8 rate (flat rate shipped)')
-ok(!/\$128\.00|\$160\.00|\$192\.00|\$224\.00/.test(priceCopy), 'no monthly totals computed from an old rate')
-ok(/\$7\.00/.test(priceCopy), 'the table shows the $7.00 rate')
-ok(/\$14/.test(priceCopy), 'and the $14 fifty-minute rate')
+ok(!/\$7\b/.test(priceCopy) && !/\$6\b/.test(priceCopy), 'the pricing page carries no stale $7 or $6 rate')
+ok(!/\$112\.00|\$140\.00|\$168\.00|\$196\.00/.test(priceCopy), 'no monthly totals computed from the old $7 rate')
+ok(/\$8\.00/.test(priceCopy), 'the table shows the $8.00 rate')
+ok(/\$16/.test(priceCopy), 'and the $16 fifty-minute rate')
 
 /* --- every built page, home and all countries, quotes only the flat rate */
 const dist = new URL('../dist/', import.meta.url).pathname
@@ -71,7 +71,7 @@ const walk = (dir) => {
     else if (entry.endsWith('.html')) {
       pages += 1
       const html = readFileSync(full, 'utf8')
-      if (/US\$8|US\$6|US\$16/.test(html)) ok(false, `${entry} still quotes an old USD rate`)
+      if (/US\$7\b|US\$6\b|US\$14\b/.test(html)) ok(false, `${entry} still quotes an old USD rate`)
     }
   }
 }
