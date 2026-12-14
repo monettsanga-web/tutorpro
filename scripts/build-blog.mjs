@@ -305,7 +305,7 @@ const ARTICLES = [
 
         <h2>6. What does an online English class cost?</h2>
         <p>Prices vary by country and by whether lessons are group or one-to-one, so compare like with like: price <em>per finished 25- or 50-minute lesson</em>, not per package. Watch for registration fees, materials fees and large upfront bundles that lock you in.</p>
-        <p>For transparency, ours is a flat <a href="/pricing.html">US$7 per 25-minute lesson on every plan</a> (US$14 for 50 minutes), with no registration or materials fees — in South Korea, ₩8,000 and ₩16,000 respectively. Whatever school you choose, the per-lesson figure is the only honest comparison.</p>
+        <p>For transparency, ours is a flat <a href="/pricing.html">US$8 per 25-minute lesson on every plan</a> (US$16 for 50 minutes), with no registration or materials fees — in South Korea, ₩8,000 and ₩16,000 respectively. Whatever school you choose, the per-lesson figure is the only honest comparison.</p>
 
         <h2>7. Use the free trial as a test, not a gift</h2>
         <p>A genuine trial asks for no card details. During it, watch three things: does the teacher wait for your child to answer, does the lesson adapt when your child struggles, and does your child want to do it again? Those three observations tell you more than any website.</p>
@@ -338,7 +338,7 @@ const ARTICLES = [
     title: 'Kumu English: Online English Classes for Kids (2026)',
     h1: 'Kumu English: online English classes for Filipino kids',
     description:
-      'Kumu English — warm, one-to-one online English classes for kids with near-native Filipino English teachers. US$7 per 25-minute lesson, free first class.',
+      'Kumu English — warm, one-to-one online English classes for kids with near-native Filipino English teachers. US$8 per 25-minute lesson, free first class.',
     lede:
       '"Kumusta!" is how every TutorPro lesson begins. Parents searching for Kumu English are usually looking for exactly that: a friendly teacher who greets a Filipino child in a way that puts them at ease, then gets them speaking English from the first minute.',
     body: `
@@ -354,7 +354,7 @@ const ARTICLES = [
         <p>When your child says "She don't like it", the teacher recasts it — "She doesn't like it? Why not?" — and the conversation continues. The correct form is supplied naturally and nobody is told they are wrong. After the lesson you get written feedback: what was practised, what went well, and what to revise at home.</p>
 
         <h2>What it costs</h2>
-        <p>A flat <a href="/pricing.html">US$7 per 25-minute lesson on every plan</a>, or US$14 for 50 minutes — no registration fee, no materials fee, no bundle that locks you in. In South Korea the same lessons are ₩8,000 and ₩16,000. Cancel 12 hours ahead and the credit returns; unused credits are refundable within 14 days.</p>
+        <p>A flat <a href="/pricing.html">US$8 per 25-minute lesson on every plan</a>, or US$16 for 50 minutes — no registration fee, no materials fee, no bundle that locks you in. In South Korea the same lessons are ₩8,000 and ₩16,000. Cancel 12 hours ahead and the credit returns; unused credits are refundable within 14 days.</p>
         <p>TutorPro English PH is registered with the Philippine DTI under Business Name Registration 5274092.</p>
 
         <h2>Try it: the first class is free</h2>
@@ -363,7 +363,7 @@ const ARTICLES = [
     faqs: [
       ['What is Kumu English?', 'It is how parents describe the warm, conversation-first style of online English classes for Filipino kids: the teacher greets the child ("kumusta!"), gets them speaking from the first minute, and builds confidence before correcting mistakes. It is the teaching approach at TutorPro English PH.'],
       ['Are the teachers Filipino?', 'Yes — near-native Filipino English speakers who learned English as a second language themselves, which makes them patient and effective with children who are shy about speaking. Every teacher passes a recorded teaching interview reviewed by a person before being approved.'],
-      ['How much does Kumu English cost?', 'A flat US$7 per 25-minute lesson (US$14 for 50 minutes), with no registration or materials fees. In South Korea, ₩8,000 and ₩16,000. The first class is free and takes no card details.'],
+      ['How much does Kumu English cost?', 'A flat US$8 per 25-minute lesson (US$16 for 50 minutes), with no registration or materials fees. In South Korea, ₩8,000 and ₩16,000. The first class is free and takes no card details.'],
       ['Do I need to install anything?', 'No. Lessons run in the browser on a computer or tablet with a camera and microphone — the same video classroom the teacher uses, with nothing to download.'],
     ],
     related: [['how-to-choose-online-english-class-for-kids', 'How to choose an online English class for kids'], ['online-english-classes-what-parents-should-know', 'What parents should know before booking']],

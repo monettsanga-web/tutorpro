@@ -37,7 +37,7 @@ ok(discountSaving(100, 0) === 0, 'no discount saves nothing')
 
 // Rounding must land on whole cents, or the capture check rejects the payment.
 ok(applyDiscount(9.99, 33) === 6.69, 'an awkward amount rounds to whole cents (9.99 @ 33% = 6.69)')
-ok(applyDiscount(7, 15) === 5.95, '15% off $7 is $5.95')
+ok(applyDiscount(8, 15) === 6.8, '15% off $8 is $6.80')
 // Verified by string, not by multiplying back: 4.69 * 100 is
 // 469.00000000000006 in IEEE-754, so a naive equality check fails on a value
 // that is in fact exact to the cent. That caught my own test, not the code.

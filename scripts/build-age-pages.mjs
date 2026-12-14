@@ -12,7 +12,7 @@
  *
  * ACCURACY: every claim below is drawn from the real platform —
  *  - coursebooks come from the curriculum list in src/App.jsx
- *  - pricing is imported from scripts/pricing.mjs (flat $7 per 25-min lesson
+ *  - pricing is imported from scripts/pricing.mjs (flat $8 per 25-min lesson
  *    on BOTH plans since the 2026 pricing change - never hardcode rates here)
  *  - lesson lengths, free trial, recordings and the AI speech coach are shipped features
  * Nothing here is aspirational or invented.
@@ -47,7 +47,7 @@ const AGES = [
     range: '4–7',
     label: 'Ages 4–7',
     title: 'Online English Tutor for Ages 4–7 | Kids Classes',
-    description: 'One-to-one online English lessons for ages 4–7 — phonics, first words and speaking confidence with patient teachers. Free first class, US$7 per lesson.',
+    description: 'One-to-one online English lessons for ages 4–7 — phonics, first words and speaking confidence with patient teachers. Free first class, US$8 per lesson.',
     heading: 'The best online English tutor for ages 4–7',
     lede: 'Short, playful one-to-one lessons that build first words, phonics and the confidence to speak out loud — before your child ever worries about getting it wrong.',
     stage: 'Early years and lower Primary',
@@ -97,7 +97,7 @@ const AGES = [
     range: '12–16',
     label: 'Ages 12–16',
     title: 'Online English Tutor for Teens 12–16 | TutorPro',
-    description: 'One-to-one online English lessons for teens aged 12–16 — exam preparation, essay writing and fluent speaking. Free first class, US$7 per 25-minute lesson.',
+    description: 'One-to-one online English lessons for teens aged 12–16 — exam preparation, essay writing and fluent speaking. Free first class, US$8 per 25-minute lesson.',
     heading: 'Online English tutor for teenagers aged 12–16',
     lede: 'Focused one-to-one lessons for Secondary students — structured writing, comprehension, analysis and the fluency to speak confidently under exam conditions.',
     stage: 'Secondary, Years 7–11',

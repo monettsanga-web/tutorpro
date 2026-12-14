@@ -16,7 +16,7 @@ const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), 'utf
 const bills = await import('../src/paymentRequests.js')
 const server = await import('../api/_paypal.js')
 
-const RATES = { standard: 7, package: 7, packageMin: 4 }
+const RATES = { standard: 8, package: 8, packageMin: 4 }
 
 /* ================================================================== */
 /* 1. What an administrator may type                                    */
@@ -40,8 +40,8 @@ ok(bills.validatePaymentRequestInput({ sessions: 0, amount: 50 }).error.includes
 ok(bills.validatePaymentRequestInput({ sessions: 4, amount: 0 }).error.includes('total amount'), 'no amount is explained')
 ok(bills.validatePaymentRequestInput({ sessions: 4, amount: 0.25 }).error.includes('PayPal'), 'a sub-$1 total explains why PayPal cannot take it')
 ok(bills.validatePaymentRequestInput({ sessions: 4, amount: 999999 }).error.includes('largest'), 'an oversized total is explained')
-const good = bills.validatePaymentRequestInput({ sessions: 12, amount: 84 })
-ok(good.valid && good.sessions === 12 && good.amount === 84, 'a sensible bill validates')
+const good = bills.validatePaymentRequestInput({ sessions: 12, amount: 96 })
+ok(good.valid && good.sessions === 12 && good.amount === 96, 'a sensible bill validates')
 
 /* ================================================================== */
 /* 2. The total is worked out at THIS family's own price                */
@@ -51,15 +51,15 @@ const discounted = { pricing: { mode: 'percent', percent: 25 } }
 const negotiated = { pricing: { mode: 'fixed', standardRate: 6, packageRate: 5 } }
 const expired = { pricing: { mode: 'percent', percent: 50, expiresAt: '2020-01-01T00:00:00.000Z' } }
 
-ok(bills.suggestedRequestAmount(1, standardFamily, RATES).amount === 7, '1 session at the flat rate is $7')
-ok(bills.suggestedRequestAmount(3, standardFamily, RATES).amount === 21, '3 sessions is $21')
-ok(bills.suggestedRequestAmount(4, standardFamily, RATES).amount === 28, '4 sessions is $28 at the same flat rate')
-ok(bills.suggestedRequestAmount(12, standardFamily, RATES).amount === 84, '12 sessions is $84')
-ok(bills.suggestedRequestAmount(12, standardFamily, RATES).rate === 7, 'and the per-session figure shown is $7')
-ok(bills.suggestedRequestAmount(12, discounted, RATES).amount === 63, 'a family on 25% off is billed $63 for the same 12 sessions')
+ok(bills.suggestedRequestAmount(1, standardFamily, RATES).amount === 8, '1 session at the flat rate is $8')
+ok(bills.suggestedRequestAmount(3, standardFamily, RATES).amount === 24, '3 sessions is $24')
+ok(bills.suggestedRequestAmount(4, standardFamily, RATES).amount === 32, '4 sessions is $32 at the same flat rate')
+ok(bills.suggestedRequestAmount(12, standardFamily, RATES).amount === 96, '12 sessions is $96')
+ok(bills.suggestedRequestAmount(12, standardFamily, RATES).rate === 8, 'and the per-session figure shown is $8')
+ok(bills.suggestedRequestAmount(12, discounted, RATES).amount === 72, 'a family on 25% off is billed $72 for the same 12 sessions')
 ok(bills.suggestedRequestAmount(12, negotiated, RATES).amount === 60, 'a family on an agreed $5 package rate is billed $60')
 ok(bills.suggestedRequestAmount(2, negotiated, RATES).amount === 12, 'under the package threshold they pay their agreed $6')
-ok(bills.suggestedRequestAmount(12, expired, RATES).amount === 84, 'an expired arrangement falls back to full price, never a free lesson')
+ok(bills.suggestedRequestAmount(12, expired, RATES).amount === 96, 'an expired arrangement falls back to full price, never a free lesson')
 ok(bills.suggestedRequestAmount(0, standardFamily, RATES).amount === 0, 'no sessions means no amount')
 ok(bills.suggestedRequestAmount(12, discounted, RATES).mode === 'percent', 'the reason for the price is reported to the admin')
 
@@ -120,24 +120,24 @@ let invoiceRejected = false
 try { server.parseSessions(500, 'invoice') } catch { invoiceRejected = true }
 ok(invoiceRejected, 'even a bill has an upper limit')
 
-const customId = 'acc-1:invoice:12:0:7200'
+const customId = 'acc-1:invoice:12:0:9600'
 const parsed = server.parseCustomId(customId)
 ok(parsed.billingPlan === 'invoice' && parsed.sessions === 12, 'the order reference records the bill')
-ok(parsed.agreedTotal === 72, 'and the exact agreed total, in dollars')
+ok(parsed.agreedTotal === 96, 'and the exact agreed total, in dollars')
 
 const orderFor = (value, id = customId) => ({
   id: 'ORDER-1',
   purchase_units: [{ custom_id: id, amount: { value, currency_code: 'USD' }, payments: { captures: [{ id: 'CAP-1', status: 'COMPLETED', amount: { value, currency_code: 'USD' } }] } }],
 })
-const exact = server.extractOrderDetails(orderFor('84.00'))
-ok(exact.amount === 84 && exact.credits === 12, 'paying the billed amount grants one credit per session')
+const exact = server.extractOrderDetails(orderFor('96.00'))
+ok(exact.amount === 96 && exact.credits === 12, 'paying the billed amount grants one credit per session')
 ok(exact.billingPlan === 'invoice', 'the payment is recorded as a bill')
 
 let short = false
 try { server.extractOrderDetails(orderFor('60.00')) } catch { short = true }
 ok(short, 'a capture for less than the bill is refused')
-const over = server.extractOrderDetails(orderFor('90.00'))
-ok(over.amount === 90, 'a capture for more is accepted and recorded at what was actually taken')
+const over = server.extractOrderDetails(orderFor('120.00'))
+ok(over.amount === 120, 'a capture for more is accepted and recorded at what was actually taken')
 
 let missingTotal = false
 try { server.extractOrderDetails(orderFor('84.00', 'acc-1:invoice:12')) } catch { missingTotal = true }
