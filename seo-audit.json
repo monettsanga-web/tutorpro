@@ -323,7 +323,7 @@
         "AboutPage",
         "BreadcrumbList"
       ],
-      "words": 582
+      "words": 584
     },
     {
       "url": "https://www.tutorpro.site/contact.html",
@@ -347,7 +347,7 @@
         "ContactPage",
         "BreadcrumbList"
       ],
-      "words": 660
+      "words": 662
     },
     {
       "url": "https://www.tutorpro.site/english-grammar.html",
@@ -535,7 +535,7 @@
       "jsonldTypes": [
         null
       ],
-      "words": 435
+      "words": 487
     },
     {
       "url": "https://www.tutorpro.site/blog/build-english-vocabulary-children.html",
@@ -674,6 +674,29 @@
         null
       ],
       "words": 705
+    },
+    {
+      "url": "https://www.tutorpro.site/blog/let-results-passers-list-view-online.html",
+      "status": 200,
+      "title": "LET Results 2026: How to View the Passers List Online",
+      "description": "Where LET results are released, what the passers list contains, and the Primary vs Secondary levels — plus free PDF copies posted by TutorPro English PH.",
+      "canonical": "https://www.tutorpro.site/blog/let-results-passers-list-view-online.html",
+      "robots": "index, follow, max-image-preview:large",
+      "og": "https://www.tutorpro.site/assets/tutorpro-hero.webp",
+      "h1": [
+        {
+          "level": 1,
+          "text": "LET results: how to view the passers list online"
+        }
+      ],
+      "imgsNoAlt": [],
+      "imgsEmptyAlt": [],
+      "imgCount": 1,
+      "lazy": 0,
+      "jsonldTypes": [
+        null
+      ],
+      "words": 671
     },
     {
       "url": "https://www.tutorpro.site/blog/online-english-classes-what-parents-should-know.html",
@@ -942,7 +965,7 @@
       "jsonldTypes": [
         "BreadcrumbList"
       ],
-      "words": 407
+      "words": 409
     },
     {
       "url": "https://www.tutorpro.site/cn/",
@@ -1066,11 +1089,11 @@
     {
       "url": "https://www.tutorpro.site/let-passers.html",
       "status": 200,
-      "title": "LET Passers — Licensure Examination for Teachers | TutorPro",
-      "description": "PDF files of Licensure Examination for Teachers (LET) passers, posted by TutorPro English PH. Open or view each file in your browser — free, no sign-up needed.",
+      "title": "LET Results | Passers — Licensure Examination for Teachers",
+      "description": "View LET results for the Licensure Examination for Teachers: Primary and Secondary passers lists in PDF, posted by TutorPro English PH. Free — no sign-up.",
       "canonical": "https://www.tutorpro.site/let-passers.html",
       "robots": "index, follow, max-image-preview:large",
-      "og": "",
+      "og": "https://www.tutorpro.site/assets/let-passers-banner.webp",
       "h1": [
         {
           "level": 1,
@@ -1082,9 +1105,9 @@
       "imgCount": 2,
       "lazy": 0,
       "jsonldTypes": [
-        "CollectionPage"
+        null
       ],
-      "words": 301
+      "words": 542
     },
     {
       "url": "https://www.tutorpro.site/one-to-one-english-tutor.html",
@@ -1547,7 +1570,7 @@
       "jsonldTypes": [
         "BreadcrumbList"
       ],
-      "words": 568
+      "words": 570
     },
     {
       "url": "https://www.tutorpro.site/terms.html",
@@ -1570,15 +1593,10 @@
       "jsonldTypes": [
         "BreadcrumbList"
       ],
-      "words": 484
+      "words": 486
     }
   ],
   "report": [
-    {
-      "severity": "HIGH",
-      "page": "/let-passers.html",
-      "message": "no other page links to it — Google may never find it"
-    },
     {
       "severity": "MED",
       "page": "/online-english-classes-china.html",
@@ -1586,8 +1604,8 @@
     },
     {
       "severity": "LOW",
-      "page": "/let-passers.html",
-      "message": "no og:image, so shared links show no picture"
+      "page": "/blog/let-results-passers-list-view-online.html",
+      "message": "links to //let-passers.html which redirects to /let-passers.html"
     }
   ]
 }

@@ -4435,7 +4435,7 @@ function StudentPaymentGateway({ account, adminPreview = false, onPaymentComplet
       </div>
 
       <div className="student-payment-pro__footer-notes">
-        <span>USD pricing: $7 per 25-minute class for 1–3 classes a week. Monthly package is 3–7 classes/week billed for 4 weeks: 3/week at $7 per class, 4–7/week at $6 per class. A 50-minute class is double.</span>
+        <span>USD pricing: $7 per 25-minute class for 1–3 classes a week. Monthly package is 3–7 classes/week billed for 4 weeks: 3/week at $7 per class, 4–7/week at $7 per class (same flat rate on every plan). A 50-minute class is double.</span>
         {chinaQrAllowed && <span>China QR rule: RMB25 per 25 minutes plus RMB5 processing fee per selected session. Hidden outside China except for admin preview.</span>}
         <span>{isPayPalTestMode ? 'PayPal is currently in sandbox mode. Add your live PayPal Client ID in Vercel to accept real payments.' : 'PayPal live checkout is active. Successful payments are verified on the server before booking credits are added.'}</span>
       </div>

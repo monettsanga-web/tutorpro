@@ -328,7 +328,7 @@ const ARTICLES = [
       ['How many online English lessons per week does a child need?', 'For steady progress, two or three short lessons a week work better than one long session. Speaking is a skill, and skills grow with frequent practice rather than cramming.'],
       ['Should the online English class follow a specific curriculum?', 'A recognised series such as Cambridge or Oxford gives you a visible path and levelled books, so progress is measurable. Ask the school to show which series they use and where your child would start.'],
     ],
-    related: [['kumu-english', 'Kumu English: conversation-first classes for Filipino kids'], ['online-english-classes-what-parents-should-know', 'What parents should know before booking'], ['help-child-speak-english-at-home', 'Helping your child speak English at home']],
+    related: [['english-for-kids-ages-8-11.html', 'English tutor for 8 year olds online'], ['english-for-kids-ages-4-7.html', 'Online English for ages 4–7'], ['english-for-teens-ages-12-16.html', 'Online English tutor for teens'], ['kumu-english', 'Kumu English: conversation-first classes for Filipino kids']],
     cta: ['/?book=1', 'Book the free first class'],
   },
 
@@ -532,7 +532,7 @@ ${a.body}
 
         <h2>Read next</h2>
         <nav class="pagenav" aria-label="Related articles">
-          ${a.related.map(([slug, label]) => `<a href="/blog/${slug}.html">${escapeHtml(label)}</a>`).join('\n          ')}
+          ${a.related.map(([slug, label]) => `<a href="${slug.endsWith('.html') ? `/${slug}` : `/blog/${slug}.html`}">${escapeHtml(label)}</a>`).join('\n          ')}
           <a href="/blog/">All learning resources</a>
         </nav>
 
@@ -540,7 +540,7 @@ ${a.body}
         <p>If your child would benefit from working on this with someone, every new family gets one free lesson. One-to-one, no card required, from $${PACKAGE} per lesson afterwards.</p>
         <p>
           <a class="btn" href="/?book=1">Book a free first class</a>
-          <a class="btn btn--quiet" href="/${a.cta[0]}">${escapeHtml(a.cta[1])}</a>
+          <a class="btn btn--quiet" href="${a.cta[0].startsWith('/') ? a.cta[0] : `/${a.cta[0]}`}">${escapeHtml(a.cta[1])}</a>
         </p>`
   return shell({
     title: a.title,

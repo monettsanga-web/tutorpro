@@ -85,5 +85,25 @@ for (const [plan, sessions] of [['weekly', 1], ['weekly', 3], ['weekly', 4], ['m
 }
 ok(true, 'total always equals rate x credits, with no rounding drift')
 
+/* The flat-$7 sweep must cover the GENERATED pages too. build-age-pages.mjs
+ * once hardcoded "from $6 per class" and a $6 monthly-package row long after
+ * the 2026 flat-pricing change, and nothing caught it because this guard only
+ * read source files. Every built page is now scanned for a stale standalone
+ * $6 rate. */
+{
+  const { readdirSync, readFileSync, statSync } = await import('node:fs')
+  const pages = []
+  const walk = (dir) => {
+    for (const entry of readdirSync(dir, { withFileTypes: true })) {
+      const full = `${dir}/${entry.name}`
+      if (entry.isDirectory()) walk(full)
+      else if (entry.name.endsWith('.html')) pages.push(full)
+    }
+  }
+  walk('public')
+  const offenders = pages.filter((file) => /\$6(?!\d)/.test(readFileSync(file, 'utf8')))
+  ok(offenders.length === 0, `no built page carries a stale $6 rate (${offenders.join(', ') || 'clean'})`)
+}
+
 console.log(`\n${pass} passed, ${fail} failed`)
 process.exit(fail ? 1 : 0)

@@ -16,7 +16,7 @@
  * ACCURACY
  * --------
  * Every claim is drawn from the real platform: pricing from planSessionRate()
- * in src/Dashboards.jsx ($7 for 1-3/wk, $6 for 4+), subjects and level copy
+ * in src/Dashboards.jsx (flat $7 for every plan since the 2026 pricing change), subjects and level copy
  * from src/subjects.js, lesson lengths and the free first class from the
  * booking rules. Only English claims Cambridge and Oxford alignment, because
  * that is the only published alignment we can evidence. Nothing here is
@@ -162,7 +162,7 @@ function page(subject) {
           <span class="pill">${escapeHtml(subject.stage)}</span>
           <span class="pill">${escapeHtml(subject.accreditation)}</span>
           <span class="pill">25 or 50 minute lessons</span>
-          <span class="pill">from $6 per class</span>
+          <span class="pill">$7 per class</span>
           <span class="pill">Free first class</span>
         </p>
         <p>
@@ -192,7 +192,7 @@ function page(subject) {
         <table>
           <tr><th>Plan</th><th>Classes per week</th><th>Price per class</th></tr>
           <tr><td>Weekly plan</td><td>1–3</td><td>$7</td></tr>
-          <tr><td>Monthly package</td><td>4–7</td><td>$6</td></tr>
+          <tr><td>Monthly package</td><td>4–7</td><td>$7</td></tr>
         </table>
         <p>The first class is free for every new family and no card is required to try it. Unused lesson credits can be refunded within 14 days of purchase, and cancelling at least 12 hours before a lesson returns the credit in full. Full terms are on our <a href="/refund-policy.html">refund policy</a> page.</p>
 

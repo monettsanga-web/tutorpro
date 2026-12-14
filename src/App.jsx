@@ -1736,7 +1736,7 @@ function Pricing({ onBook }) {
               <div><h3>Package</h3><p>For faster, consistent progress</p></div>
             </div>
             <div className="package-price">
-              <strong>$6</strong><span>/ 25 min class</span>
+              <strong>$7</strong><span>/ 25 min class</span>
             </div>
             <p className="price-card__cadence">4–7 classes per week · pay monthly</p>
             <ul>
