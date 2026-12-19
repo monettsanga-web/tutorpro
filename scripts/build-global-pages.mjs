@@ -258,6 +258,13 @@ const PAGES = [
       ['What time zone are the teachers in?', 'The Philippines, UTC+8. Teachers work their own daytime and evening hours, which keeps lesson quality consistent.'],
       ['Do lesson times show in my local time?', 'Yes. Available slots are displayed in your own time zone inside your account, so there is nothing to convert.'],
       ['Does this work for families in the United States?', 'It is the hardest fit, with a 12–16 hour difference. Early-morning lessons before school are the practical option, which suits some children and not others.'],
+      /* Owner-supplied query, 2026-12: "online chinese and english classes
+         poland". The English-and-Poland half is answered with the real
+         offsets; the Chinese half is declined in the answer itself, because
+         this is an English-only school and pretending otherwise would waste
+         the parent's money. Same country-fit pattern as the US question
+         above - an FAQ on the schedule page, not a country landing page. */
+      ['We live in Poland - do you have online English classes for children there?', 'Yes. Poland is UTC+1 in winter and UTC+2 in summer, so Manila runs 6 to 7 hours ahead: a 15:00 to 17:00 lesson in Warsaw is 21:00 to 24:00 for the teacher, and our night-shift teachers keep those slots open on purpose. Slots always show in your own time when you book, and payment is by debit or credit card in US dollars. One honest note: we teach English only — there are no Chinese classes — so if your family needs both subjects, we are half of what you are looking for and we would rather say so now than after you have paid.'],
       ['Can we keep the same time every week?', 'Yes, and most families do because a routine helps. You can also book individual lessons if your schedule varies.'],
       ['What if we need to cancel?', 'Cancelling at least 12 hours before the lesson returns the credit in full.'],
       ['How many lessons a week do you recommend?', 'For speaking progress, two or three shorter lessons beat one long one. Frequency matters more than length.'],
