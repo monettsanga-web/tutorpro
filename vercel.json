@@ -70,12 +70,22 @@
       "permanent": true
     },
     {
+      "source": "/kr/",
+      "destination": "/online-english-classes-for-kids",
+      "permanent": true
+    },
+    {
       "source": "/kr/:path*",
       "destination": "/online-english-classes-for-kids",
       "permanent": true
     },
     {
       "source": "/tw",
+      "destination": "/online-english-classes-for-kids",
+      "permanent": true
+    },
+    {
+      "source": "/tw/",
       "destination": "/online-english-classes-for-kids",
       "permanent": true
     },

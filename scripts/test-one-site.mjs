@@ -150,6 +150,14 @@ for (const section of ['/kr', '/tw']) {
   const rule = target(section)
   ok(Boolean(rule) && rule.permanent === true && rule.destination === SURVIVOR,
     `${section} 301s to ${SURVIVOR} rather than 404ing`)
+  /* The trailing-slash form is the one that actually matters: it is what the
+     old sitemap and hreflang tags advertised, so it is what Google indexed.
+     A ":path*" rule does NOT match it - the empty segment is not matched -
+     and shipping without this rule left /kr/ and /tw/ returning 404 while
+     every deeper page redirected correctly. */
+  const slash = target(`${section}/`)
+  ok(Boolean(slash) && slash.permanent === true && slash.destination === SURVIVOR,
+    `${section}/ (the trailing-slash form that was indexed) 301s to ${SURVIVOR} too`)
   const deep = target(`${section}/:path*`)
   ok(Boolean(deep) && deep.permanent === true && deep.destination === SURVIVOR,
     `every page inside ${section}/ 301s to ${SURVIVOR} as well`)
