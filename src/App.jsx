@@ -310,8 +310,8 @@ function Hero({ onBook, onTeacherApply }) {
               heading the prerender had carefully put in place, and the whole
               homepage optimisation was being undone a second after load.
               The tagline survives directly underneath, so nothing is lost. */}
-          <h1>Build Your Child's English Confidence with TutorPro!</h1>
-          <p className="hero__tagline">Personalized online English lessons for primary and secondary students — live one-to-one with near-native Filipino English teachers.</p>
+          <h1>Online English Classes for Kids and Teens — From Phonics to Exam Preparation</h1>
+          <p className="hero__tagline">Personalized one-to-one English lessons to build confidence in speaking, reading, listening and writing — live with near-native Filipino English teachers.</p>
           <p className="hero__lede">
             Looking for an online English tutor for your child? TutorPro teaches children and teens aged 4–16 one to one, so they speak for the whole lesson — building confidence in speaking, reading, grammar and writing with an experienced English teacher.
           </p>
@@ -449,6 +449,54 @@ function WhyParents({ onBook }) {
  * families worldwide choose Filipino teachers for, and the vetting line
  * is the same recorded-interview process described elsewhere.
  */
+/* The learning pathway (owner's international brief, 2026-12): six levels
+   from first letter sounds to exam practice, shown as a progress path.
+   The copy states twice — here and in the prerendered section — that the
+   levels are a map and not a queue, because placement depends on what the
+   child can already do. Keep this component and the SECTIONS entry in
+   scripts/prerender-home.mjs saying the same thing. */
+function LearningPathway() {
+  const levels = [
+    ['Level 1 · Early beginners', 'Alphabet sounds, phonics, first words and basic vocabulary — the letter-sound groundwork that makes reading automatic later.'],
+    ['Level 2 · Beginner English', 'Reading short texts, basic grammar, simple sentences and listening practice.'],
+    ['Level 3 · Elementary English', 'Conversation, pronunciation, reading comprehension and short structured writing.'],
+    ['Level 4 · Intermediate English', 'Fluency, wider vocabulary, storytelling and confident everyday communication.'],
+    ['Level 5 · Advanced English', 'Complex conversations, deeper comprehension, writing development and academic English.'],
+    ['Level 6 · Exam preparation', 'School assessment practice and Cambridge English practice, with exam-style reading, listening and speaking.'],
+  ]
+  return (
+    <section className="section pathway" id="pathway" aria-labelledby="pathway-heading">
+      <div className="container">
+        <div className="section-heading section-heading--center">
+          <span className="kicker kicker--light">Progress</span>
+          <h2 id="pathway-heading">From Phonics to Exam Preparation: the Learning Pathway</h2>
+          <p>
+            Six levels describe the path most learners travel. They are a map, not a
+            queue: the first lesson places your child at the level they can genuinely
+            work at, and many children sit at different levels for different skills.
+          </p>
+        </div>
+        <ol className="pathway__steps">
+          {levels.map(([title, body]) => (
+            <li className="pathway__step" key={title}>
+              <strong>{title}</strong>
+              <p>{body}</p>
+            </li>
+          ))}
+        </ol>
+        <p className="pathway__note">
+          Not sure where your child starts? The free first class is where we find out
+          together — <a href="/?book=1">book it here</a>, or see{' '}
+          <a href="/online-phonics-classes.html">phonics</a>,{' '}
+          <a href="/english-reading.html">reading</a>,{' '}
+          <a href="/english-writing.html">writing</a> and{' '}
+          <a href="/cambridge-english.html">Cambridge exam practice</a>.
+        </p>
+      </div>
+    </section>
+  )
+}
+
 function FilipinoTeachers({ onBook }) {
   const points = [
     [AudioLines, 'Clear, near-native accent', 'Filipino English is known for being easy to understand - the reason families across Europe, the Middle East and Asia choose Filipino teachers for their children.'],
@@ -2047,6 +2095,8 @@ function Footer({ onRegister, onLogin, onAccount, onTeacherAccess, onTeacherAppl
               <h3>Skills & programs</h3>
               <a href="/english-reading.html">Reading</a>
               <a href="/english-speaking.html">Speaking</a>
+              <a href="/english-writing.html">Writing</a>
+              <a href="/online-phonics-classes.html">Phonics</a>
               <a href="/english-grammar.html">Grammar</a>
               <a href="/english-vocabulary.html">Vocabulary</a>
               <a href="/cambridge-english.html">Cambridge English</a>
@@ -2476,6 +2526,7 @@ export default function App() {
           <FilipinoTeachers onBook={openRegistration} />
           <GlobalDiscovery onBook={openRegistration} />
           <Programmes onBook={openRegistration} />
+          <LearningPathway />
           <CurriculumFramework />
           <HowItWorks onBook={openRegistration} />
           <ParentReviews />

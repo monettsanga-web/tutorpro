@@ -8896,3 +8896,54 @@ body:has(.auth-shell--student-register) .messenger-float {
   .eyebrow { font-size: 0.72rem; padding: 6px 12px; }
   .footer__teacher-callout { padding: 20px 18px; }
 }
+
+/* ---------------------------------------------------------------------
+   Learning pathway (international brief, 2026-12). A numbered progress
+   path: six level cards on desktop, two columns on tablet, one on
+   phones. Deliberately quiet - the existing palette (deep purple
+   ground, lime accent) is the brand, so this section borrows it
+   rather than introducing the brief's blue/yellow scheme.
+   --------------------------------------------------------------------- */
+.pathway { padding: 80px 0; background: #090510; }
+.pathway__steps {
+  list-style: none;
+  counter-reset: pathway-step;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px 18px;
+  margin: 40px 0 0;
+  padding: 0;
+}
+.pathway__step {
+  counter-increment: pathway-step;
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 20px;
+  padding: 26px 20px 18px;
+  background: rgba(255, 255, 255, 0.04);
+}
+.pathway__step::before {
+  content: counter(pathway-step);
+  position: absolute;
+  top: -14px;
+  left: 18px;
+  width: 30px;
+  height: 30px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: #bce94e;
+  color: #160b2d;
+  font-weight: 900;
+  font-size: 0.95rem;
+}
+.pathway__step strong { display: block; margin-bottom: 6px; font-size: 1rem; }
+.pathway__step p { margin: 0; color: #d8cceb; line-height: 1.55; font-size: 0.92rem; }
+.pathway__note { margin: 26px 0 0; color: #d8cceb; font-size: 0.95rem; text-align: center; }
+.pathway__note a { color: #bce94e; }
+@media (max-width: 900px) {
+  .pathway__steps { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 620px) {
+  .pathway__steps { grid-template-columns: 1fr; gap: 22px; }
+}

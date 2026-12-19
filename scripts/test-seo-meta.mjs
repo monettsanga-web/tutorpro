@@ -102,10 +102,14 @@ const homeTitle = pick(home, /<title>([\s\S]*?)<\/title>/i)
 ok(/online english classes for kids/i.test(homeTitle), `the homepage title leads with the main search term: "${homeTitle}"`)
 ok(homeTitle.length <= TITLE_MAX, `and fits (${homeTitle.length} chars)`)
 const h1 = pick(home, /<h1[^>]*>([\s\S]*?)<\/h1>/i).replace(/<[^>]+>/g, '')
-/* The H1 is the owner's exact brand headline (2026-10-28 spec). The search
-   targeting it gave up must still live in the title (asserted above) and in
-   the rendered homepage copy (lede, sections, keyword pages). */
-ok(h1.trim() === "Build Your Child's English Confidence with TutorPro!", `the prerendered H1 is the owner's exact brand headline: "${h1.trim()}"`)
+/* The H1 is the owner's exact headline. Until 2026-12 it was the brand line
+   "Build Your Child's English Confidence with TutorPro!"; the international
+   brief then restored the head search term to it - "Online English Classes
+   for Kids and Teens - From Phonics to Exam Preparation" - which is also what
+   src/App.jsx and verify-homepage-structure now require. Whatever it is, the
+   search targeting it gives up must still live in the title (asserted above)
+   and in the rendered homepage copy (lede, sections, keyword pages). */
+ok(h1.trim() === 'Online English Classes for Kids and Teens — From Phonics to Exam Preparation', `the prerendered H1 is the owner's exact headline: "${h1.trim()}"`)
 ok(/online english (classes|tutor)/i.test(home), 'the homepage copy still carries the target search phrases outside the H1')
 
 /* Short descriptions are a missed opportunity rather than a fault, so they

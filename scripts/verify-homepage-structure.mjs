@@ -31,6 +31,7 @@ const ok = (c, m) => { c ? pass++ : fail++; console.log((c ? '  ok  ' : 'FAIL  '
 
 /* The structure the brief asks an international parent to be shown. */
 const REQUIRED_H2 = [
+  'From Phonics to Exam Preparation: the Learning Pathway',
   'Live Online English Classes for Children',
   'English Programs for Primary and Secondary Students',
   'Personalized One-on-One English Lessons',
@@ -89,9 +90,16 @@ for (const width of [1440, 390]) {
 
   /* ---- the hero promise ---- */
   ok(dom.h1.length === 1, `${label}: exactly one H1 (${dom.h1.length})`)
-  ok(dom.h1[0] === 'Online English Classes for Kids', `${label}: H1 is the search term, rendered (${dom.h1[0]})`)
-  ok(/Live, personalized English lessons for primary and secondary students with experienced teachers/i.test(dom.tagline),
-    `${label}: the subheading states live, personalised, primary and secondary, experienced teachers`)
+  /* The H1 carries the head search term plus the range of the offer again
+     (international brief, 2026-12). It must match scripts/prerender-home.mjs
+     HERO.heading and src/App.jsx exactly - test-filipino-positioning checks
+     the same contract for the tagline. */
+  ok(dom.h1[0] === 'Online English Classes for Kids and Teens — From Phonics to Exam Preparation',
+    `${label}: H1 is the search term plus the offer range, rendered (${dom.h1[0]})`)
+  ok(/Personalized one-to-one English lessons to build confidence in speaking, reading, listening and writing/i.test(dom.tagline),
+    `${label}: the subheading is the supporting headline from the brief`)
+  ok(/near-native Filipino English teachers/i.test(dom.tagline),
+    `${label}: the subheading keeps the Filipino-teacher positioning`)
   ok(dom.heroButtons.some((b) => /book a free trial/i.test(b)), `${label}: primary CTA is Book a free trial`)
   /* The brief specifies American spelling throughout, and the audience it
    names is led by the US and Canada. */
