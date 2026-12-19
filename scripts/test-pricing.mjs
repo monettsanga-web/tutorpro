@@ -75,7 +75,11 @@ const walk = (dir) => {
     }
   }
 }
-if (existsSync(dist)) { walk(dist); ok(pages > 60, `the rate sweep covered every built page (${pages})`) } else { ok(true, 'dist not built yet - page sweep skipped') }
+/* The floor only exists to prove the walk really found the site rather than an
+   empty dist. It was 60 until the country sections were removed (ten English
+   country pages plus /kr/ and /tw/, 17 URLs), which left 54 pages. Anything
+   below 45 now means the build broke, not that the site shrank on purpose. */
+if (existsSync(dist)) { walk(dist); ok(pages > 45, `the rate sweep covered every built page (${pages})`) } else { ok(true, 'dist not built yet - page sweep skipped') }
 
 /* --- the amount charged is the amount quoted -------------------------- */
 for (const [plan, sessions] of [['weekly', 1], ['weekly', 3], ['weekly', 4], ['monthly', 4], ['monthly', 5]]) {

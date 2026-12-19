@@ -15,7 +15,8 @@
  *      for search with a tagline. Google renders JavaScript, so that is the
  *      title that could end up in the results.
  *   3. It produced machine Korean and Chinese at the English URL, competing
- *      with the real /kr/, /cn/ and /tw/ pages, which already carry hreflang.
+ *      with the real /cn/ pages, which already carry hreflang. (The /kr/ and
+ *      /tw/ sections have since been removed; /cn/ is the only alternate.)
  *
  * The site keeps one language per URL. The support chat still translates
  * messages; notification emails still follow the IP country. Neither of
@@ -109,15 +110,18 @@ ok(
 /* ================================================================== */
 const index = read('index.html')
 ok(/<html lang="en"/.test(index), 'the homepage declares itself English and stays English')
-for (const [code, path] of [['ko', '/kr/'], ['zh-Hans', '/cn/'], ['zh-Hant-TW', '/tw/']]) {
+/* /kr/ and /tw/ were removed with the rest of the country sections: the site
+   is one site now, so Simplified Chinese is the only alternate left. */
+for (const [code, path] of [['zh-Hans', '/cn/']]) {
   ok(
     index.includes(`hreflang="${code}"`) && index.includes(path),
     `${path} is declared as the ${code} version, which is how a search engine is meant to find it`,
   )
 }
 ok(index.includes('hreflang="x-default"'), 'and there is an x-default for everyone else')
+ok(!index.includes('/kr/') && !index.includes('/tw/'), 'the homepage declares no alternate for a section that no longer exists')
 
-for (const page of ['kr/index.html', 'cn/index.html', 'tw/index.html']) {
+for (const page of ['cn/index.html']) {
   const file = join(root, 'public', page)
   if (!existsSync(file)) { console.log(`  --   public/${page} not present, skipped`); continue }
   const html = readFileSync(file, 'utf8')

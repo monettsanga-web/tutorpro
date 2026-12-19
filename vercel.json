@@ -60,18 +60,78 @@
       "permanent": true
     },
     {
-      "source": "/kr",
-      "destination": "/kr/",
-      "permanent": true
-    },
-    {
       "source": "/cn",
       "destination": "/cn/",
       "permanent": true
     },
     {
+      "source": "/kr",
+      "destination": "/online-english-classes-for-kids",
+      "permanent": true
+    },
+    {
+      "source": "/kr/:path*",
+      "destination": "/online-english-classes-for-kids",
+      "permanent": true
+    },
+    {
       "source": "/tw",
-      "destination": "/tw/",
+      "destination": "/online-english-classes-for-kids",
+      "permanent": true
+    },
+    {
+      "source": "/tw/:path*",
+      "destination": "/online-english-classes-for-kids",
+      "permanent": true
+    },
+    {
+      "source": "/online-english-classes-korea.html",
+      "destination": "/online-english-classes-for-kids",
+      "permanent": true
+    },
+    {
+      "source": "/online-english-classes-italy.html",
+      "destination": "/online-english-classes-for-kids",
+      "permanent": true
+    },
+    {
+      "source": "/online-english-classes-poland.html",
+      "destination": "/online-english-classes-for-kids",
+      "permanent": true
+    },
+    {
+      "source": "/online-english-classes-turkey.html",
+      "destination": "/online-english-classes-for-kids",
+      "permanent": true
+    },
+    {
+      "source": "/online-english-classes-germany.html",
+      "destination": "/online-english-classes-for-kids",
+      "permanent": true
+    },
+    {
+      "source": "/online-english-classes-france.html",
+      "destination": "/online-english-classes-for-kids",
+      "permanent": true
+    },
+    {
+      "source": "/online-english-classes-spain.html",
+      "destination": "/online-english-classes-for-kids",
+      "permanent": true
+    },
+    {
+      "source": "/online-english-classes-portugal.html",
+      "destination": "/online-english-classes-for-kids",
+      "permanent": true
+    },
+    {
+      "source": "/online-english-classes-netherlands.html",
+      "destination": "/online-english-classes-for-kids",
+      "permanent": true
+    },
+    {
+      "source": "/online-english-classes-greece.html",
+      "destination": "/online-english-classes-for-kids",
       "permanent": true
     },
     {

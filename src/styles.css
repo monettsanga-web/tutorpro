@@ -2875,7 +2875,7 @@ h3 {
 
 /* The floating "CHOOSE LANGUAGE" picker and the Google Translate widget it
    drove were removed: they machine-translated the English page at its own
-   URL, which competes with the real /kr/, /cn/ and /tw/ pages for the same
+   URL, which competes with the real /cn/ pages for the same
    search results. See src/VisitorCountry.jsx. Those pages are linked from
    the footer and declared in hreflang, which is how this is meant to work.
    The support chat still translates messages. */

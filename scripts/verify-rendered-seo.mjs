@@ -86,7 +86,7 @@ await rendered.close()
 // drift the same way. Checking the rest costs seconds and would have caught
 // the homepage bug a session earlier.
 console.log('\n--- other pages: served HTML must survive rendering ---')
-for (const path of ['/kr/', '/tw/', '/cn/', '/blog/', '/cambridge-english.html', '/free-trial.html']) {
+for (const path of ['/cn/', '/blog/', '/cambridge-english.html', '/free-trial.html']) {
   const bare = await browser.newPage()
   await bare.route('**/assets/*.js', (r) => r.abort())
   await bare.goto(`${BASE}${path}`, { waitUntil: 'domcontentloaded' })

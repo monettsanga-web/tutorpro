@@ -22,7 +22,7 @@ const read = (file) => readFileSync(new URL(`../${file}`, import.meta.url), 'utf
 const booking = read('supabase/functions/booking-notification/index.ts')
 const messaging = read('supabase/functions/message-notification/index.ts')
 /* Was src/AutoTranslate.jsx. That component machine-translated the whole
-   site by IP, which competed with the real /kr/, /cn/ and /tw/ pages in
+   site by IP, which competed with the real /cn/ pages in
    search; it was replaced by one that only detects the country. The
    country -> language table moved with it, and the emails must still match
    it exactly. */

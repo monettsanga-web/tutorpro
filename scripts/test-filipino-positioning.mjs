@@ -37,8 +37,6 @@ ok(prerender.includes('Near-Native Filipino English Teachers'), 'the prerendered
 for (const page of [
   'public/teachers.html',
   'public/online-english-classes-for-kids.html',
-  'public/online-english-classes-italy.html',
-  'public/online-english-classes-korea.html',
   'public/how-it-works.html',
 ]) {
   ok(read(page).includes('Near-native Filipino English teachers'), `${page} carries the Filipino teachers band`)
