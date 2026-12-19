@@ -1,5 +1,6 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
+import { Analytics } from '@vercel/analytics/react'
 import App from './App.jsx'
 import VisitorCountry from './VisitorCountry.jsx'
 import ErrorBoundary from './ErrorBoundary.jsx'
@@ -30,6 +31,10 @@ if (prerendered) prerendered.remove()
 createRoot(rootElement).render(
   <StrictMode>
     <ErrorBoundary>
+      {/* Vercel Web Analytics: pageviews plus the custom conversion events
+          tracked in cloudProfiles.js, Dashboards.jsx, SupportChatWidget.jsx
+          and public/contact.html (owner approval, 2026-12). */}
+      <Analytics />
       <VisitorCountry />
       <PremiumMotion />
       <App />
