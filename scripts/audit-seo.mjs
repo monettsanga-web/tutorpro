@@ -62,10 +62,12 @@ for (const url of urls) {
  * How much text a page actually has.
  *
  * Splitting on whitespace is wrong for Chinese, Japanese and Korean, which
- * are written without spaces between words. /tw/ has 1,334 Chinese
- * characters - a long page by any measure - and a whitespace count scored
- * it 196, so the audit reported four perfectly substantial Chinese pages
- * as "thin content" and the real problem went unnoticed underneath them.
+ * are written without spaces between words. The Traditional Chinese section
+ * that used to live at /tw/ had 1,334 characters on one page - a long page
+ * by any measure - and a whitespace count scored it 196, so the audit
+ * reported four perfectly substantial Chinese pages as "thin content" and
+ * the real problem went unnoticed underneath them. That section is gone now,
+ * but /cn/ and the China page are still Chinese, so the rule still matters.
  *
  * CJK characters are counted separately and divided by 1.5, because a
  * Chinese word is one or two characters. Latin words are counted as

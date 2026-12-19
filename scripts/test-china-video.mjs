@@ -145,7 +145,7 @@ const blockedInChina = (url) => {
 {
   const pages = [
     'public/cn/index.html',
-    'public/kr/index.html',
+    'public/online-english-classes-china.html',
     'public/index.html',
   ].filter((p) => existsSync(resolve(repo, p)))
 

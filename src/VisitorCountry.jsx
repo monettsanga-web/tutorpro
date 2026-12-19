@@ -26,11 +26,13 @@ import {
  *     Kids & Students | TutorPro English PH") with a tagline. Google renders
  *     JavaScript, so whatever the script set is what could be indexed.
  *
- *  3. IT COMPETED WITH THE REAL TRANSLATIONS. The site already has
- *     hand-written /kr/, /cn/ and /tw/ pages, each with its own URL and
- *     hreflang tag. That is how multilingual SEO is supposed to work.
- *     Machine-translating the English page as well gave Google two versions
- *     of the same content in the same language and no clear winner.
+ *  3. IT COMPETED WITH THE REAL TRANSLATIONS. The site has hand-written /cn/
+ *     pages, each with its own URL and hreflang tag. That is how multilingual
+ *     SEO is supposed to work. Machine-translating the English page as well
+ *     gave Google two versions of the same content in the same language and
+ *     no clear winner. (The Korean /kr/ and Traditional Chinese /tw/ sections
+ *     were later removed entirely: the owner wants one site, and every one of
+ *     their URLs now 301s to a live page.)
  *
  * It also pulled a script from translate.google.com, which is blocked in
  * mainland China — the exact audience the /cn/ pages exist for.
@@ -40,7 +42,7 @@ import {
  *   - notification emails still follow the IP country (src/profileLocale.js)
  *   - Korean pricing, the China sign-in options and the announcement banner
  *     all still read the detected country
- *   - /kr/, /cn/ and /tw/ are still linked in the footer and in hreflang
+ *   - /cn/ is still linked in the footer and in hreflang
  *
  * This component renders nothing. It detects, records, announces, and stops.
  */

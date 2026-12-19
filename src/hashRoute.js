@@ -8,7 +8,7 @@
  *
  * Hash routing is used rather than the History API on purpose:
  *   - it needs no Vercel rewrite rules
- *   - it cannot collide with the real static pages (/pricing.html, /kr/, ...)
+ *   - it cannot collide with the real static pages (/pricing.html, /cn/, ...)
  *   - a stale link can never 404, it just lands on the dashboard home
  *
  * Route shape:  #/admin/funnel  ->  { role: 'admin', section: 'funnel' }

@@ -2063,9 +2063,7 @@ function Footer({ onRegister, onLogin, onAccount, onTeacherAccess, onTeacherAppl
               <a href="/is-tutorpro-legitimate.html">Are we legitimate?</a>
               <a href="/online-english-class-schedule-time-zones.html">Class times by country</a>
               <a href="/online-english-for-filipino-families.html">For Filipino families</a>
-              <a href="/tw/">台灣家長專頁 (Taiwan)</a>
               <a href="/cn/">中文学生版 (China)</a>
-              <a href="/kr/">한국 학부모 페이지 (Korea)</a>
               <a href="/contact.html">Contact</a>
               <a href="/privacy-policy.html">Privacy policy</a>
               <a href="/terms.html">Terms of service</a>

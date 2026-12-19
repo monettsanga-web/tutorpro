@@ -59,7 +59,10 @@ let distPages = 0
 const count = (dir) => { for (const e of readdirSync(dir)) { const f = join(dir, e); if (statSync(f).isDirectory()) count(f); else if (e.endsWith('.html')) distPages += 1 } }
 count(dist)
 walk(dist)
-ok(distPages > 60, `the sweep covered every built page (${distPages})`)
+/* The floor proves the walk found a real build. It was 60 until the country
+   sections were removed (17 URLs: ten English country pages plus /kr/ and
+   /tw/), leaving 54 pages. Below 45 means the build broke. */
+ok(distPages > 45, `the sweep covered every built page (${distPages})`)
 
 console.log(`\n${pass} passed, ${fail} failed`)
 process.exit(fail ? 1 : 0)

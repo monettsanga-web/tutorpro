@@ -102,10 +102,12 @@ check('the security headers are still present', () => {
 
 
 /* --- duplicate URLs must 301, not merely declare a canonical ---------- */
-// Search Console counts /index.html, /blog, /kr, /cn and /tw as separate URLs
-// that are "not indexed", because each served a 200 alongside its canonical
-// twin. A canonical tag suppresses a duplicate; a 301 removes it entirely.
-const DEDUPE = [['/index.html', '/'], ['/blog', '/blog/'], ['/kr', '/kr/'], ['/cn', '/cn/'], ['/tw', '/tw/']]
+// Search Console counts /index.html, /blog and /cn as separate URLs that are
+// "not indexed", because each served a 200 alongside its canonical twin. A
+// canonical tag suppresses a duplicate; a 301 removes it entirely.
+// /kr and /tw are no longer dedupe rules: those sections were deleted, and
+// their URLs now 301 to a live page (asserted in scripts/test-one-site.mjs).
+const DEDUPE = [['/index.html', '/'], ['/blog', '/blog/'], ['/cn', '/cn/']]
 
 for (const [from, to] of DEDUPE) {
   check(`${from} redirects to ${to} with a permanent 301`, () => {

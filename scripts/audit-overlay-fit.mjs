@@ -45,7 +45,6 @@ const PAGES = (process.env.PAGES || [
   '/english-for-kids-ages-4-7.html',
   '/online-english-alternatives.html',
   '/english-tutor-kuala-lumpur.html',
-  '/kr/',
   '/blog/',
 ].join(',')).split(',')
 

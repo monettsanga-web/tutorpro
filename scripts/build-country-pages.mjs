@@ -1,31 +1,36 @@
 /**
- * Country pages, in English, for parents searching from abroad.
+ * The China access page, in Simplified Chinese.
  *
- * WHY THESE AND NOT A COUNTRY LIST
- * --------------------------------
- * The brief is explicit: a country page only earns its place when there
- * is genuinely local content to put on it, and must never be the
- * homepage with a country name swapped in. Thin duplicates are how a
- * site teaches Google to ignore it.
+ * ONE SITE, NOT A NETWORK OF COUNTRY SITES
+ * ----------------------------------------
+ * This generator used to emit eleven per-country landing pages (Korea,
+ * Italy, Poland, Turkey, Germany, France, Spain, Portugal, the
+ * Netherlands, Greece and China), and the site also carried separate
+ * /kr/ and /tw/ language sections. The owner removed all of them:
+ * "i want visitor only visit and see the www.tutorpro.site only."
+ * Ten near-identical country pages plus two foreign-language sub-sites
+ * split the same authority across many URLs, and the thin ones taught
+ * Google to trust the site less. Every one of those URLs now 301s to a
+ * real page (see vercel.json) so nothing indexed breaks.
  *
- * So each page here answers questions that are only true in that
- * country: what the school system is called and when English starts in
- * it, which exam the child is heading towards, what the time difference
- * from Manila actually means for an after-school lesson, and how
- * families there usually pay. Nothing is shared between them except the
- * shell.
+ * WHY CHINA SURVIVES
+ * ------------------
+ * The China page is not a traffic splitter, it is an ACCESS page, and
+ * access for Chinese families is a standing owner mandate: the browser
+ * classroom can be unreachable from mainland China, so the page
+ * explains the VooV / Tencent Meeting fallback and the RMB QR payment
+ * route. Remove it and those families cannot enrol at all. It is kept
+ * in Simplified Chinese for the same reason, and it links to /cn/.
+ *
+ * If a country page is ever added back it must answer questions that
+ * are only true in that country - school system, exams, the real time
+ * difference from Manila, how families there pay - and never be the
+ * homepage with a country name swapped in.
  *
  * WHAT IS NOT CLAIMED
  * -------------------
  * No student numbers, no local partnerships, no "most popular in X", no
- * invented prices for local competitors. Where the time difference is
- * awkward - Europe, where an after-school slot is late evening in
- * Manila - the page says so, because a parent discovering that after
- * paying is worse than losing the booking.
- *
- * /kr/ and /cn/ already exist in Korean and Chinese. These are the
- * English-language equivalents the brief named, and each links to its
- * native-language section rather than competing with it.
+ * invented prices for local competitors.
  *
  * Run: node scripts/build-country-pages.mjs   (wired into npm run build)
  */
@@ -202,29 +207,6 @@ const escapeHtml = (value) => String(value)
 
 const COUNTRIES = [
   {
-    slug: 'online-english-classes-korea',
-    situations: ["A 초등학교 pupil who scores well on written tests and will not answer aloud", "A 중학교 student whose school English suddenly got harder this year", "A family cutting back on hagwon hours but not on English"],
-    country: 'South Korea',
-    countryZh: '韩国',
-    adjective: 'Korean',
-    title: 'Online English Classes for Kids in South Korea | TutorPro',
-    description: 'Live one-to-one online English classes for Korean children aged 4-16. Only one hour from Seoul time, taught by experienced teachers. Free first class.',
-    h1: 'Online English classes for children in South Korea',
-    lede: 'One teacher, one child, live on video. Seoul is one hour ahead of our teachers, so an after-school lesson is an after-school lesson for everybody.',
-    nativeLink: ['/kr/', 'Read this page in Korean (한국어)'],
-    timezone: 'KST is UTC+9, one hour ahead of Manila. A 17:00 lesson in Seoul is 16:00 for the teacher — ordinary working hours on both sides, which is why Korean families can book the 16:00–21:00 slots that are hardest to get elsewhere.',
-    school: 'English is a compulsory subject from 3rd grade of 초등학교 (elementary school), and the jump in difficulty at 중학교 (middle school) is where many families start looking for help. Lessons can follow your child\u2019s school textbook directly, or work on speaking, which school classes rarely have time for.',
-    instead: 'A 학원 (hagwon) class usually means one teacher and a roomful of children, where a quiet child can go a whole session without speaking English aloud. Travel is on top. These lessons are one-to-one, from home, and the whole 25 or 50 minutes belongs to your child.',
-    pay: 'Payment is by debit or credit card, in US dollars — US$8 per 25-minute lesson on 1 to 3 lessons a week, US$8 on 4 or more. No registration fee and no materials fee.',
-    faqs: [
-      ['Is the teacher Korean or a native English speaker?', 'Teachers are Filipino and teach entirely in English. Many have taught Korean children for years and are used to starting from a learner who reads well but hesitates to speak.'],
-      ['Can lessons follow my child\u2019s school textbook?', 'Yes. Teachers can work directly from the school book and homework, alongside the Cambridge and Oxford course books, if keeping up at school is the priority.'],
-      ['What time are lessons available in Korean time?', 'Seoul is one hour ahead of Manila, so after-school and early-evening Korean times are normal working hours for the teacher. Slots are shown in your own time zone when you book.'],
-      ['How does this compare with a hagwon?', 'The lesson is one-to-one rather than a group, there is no travel, and you can see written feedback after every class. We publish our prices; you can compare them with what you pay locally.'],
-      ['Is the first class really free?', 'Yes, and no card is required. It is a full lesson with a real teacher.'],
-    ],
-  },
-  {
     slug: 'online-english-classes-china',
     ui: 'zh',
     situations: ['需要拼音和阅读打底、还没面对初中压力的小学生', '书面英语强、开口交流弱的孩子', '想要一位跨境视频不卡顿的英语老师的家庭'],
@@ -246,196 +228,6 @@ const COUNTRIES = [
       ['可以用中文沟通吗?', '可以。网站的支持聊天用中文回复,管理员也用中文回复。课程本身用英语授课。'],
       ['网站有中文版吗?', '有——中文页面在 /cn/,信息相同,为简体中文。'],
       ['上课时间有哪些?', '中国与菲律宾同为 UTC+8,没有时差,放学后的任何时段都可以。'],
-    ],
-  },
-  {
-    slug: 'online-english-classes-italy',
-    situations: ["A scuola primaria pupil who is losing confidence in English before it has started", "A ragazzo preparing for a Cambridge qualification who needs speaking practice, not more grammar drills", "A family whose local private tutor costs more per hour than four lessons here"],
-    country: 'Italy',
-    countryZh: '意大利',
-    adjective: 'Italian',
-    title: 'Online English Classes for Kids in Italy | TutorPro',
-    description: 'Live one-to-one online English classes for Italian children aged 4-16. Speaking practice, Cambridge-aligned books, experienced teachers. Free first class.',
-    h1: 'Online English classes for children in Italy',
-    lede: 'One teacher, one child, live on video. Built around the thing Italian school English gives children least of: time actually speaking.',
-    nativeLink: null,
-    timezone: 'Italy is UTC+1 in winter and UTC+2 in summer, so Manila is 6 to 7 hours ahead. In practice the earliest after-school slots work best: a 15:00 lesson in Rome is 21:00 for the teacher, and later Italian times become late-night ones in Manila. We would rather say that plainly than have you find out when you try to book 19:00.',
-    school: 'English is taught from scuola primaria and continues through scuola secondaria, but class sizes mean a child can read and write English far better than they can speak it. Many Italian families also prepare for Cambridge English qualifications, and lessons can be pointed at the speaking and listening parts of those.',
-    instead: 'A private tutor at home in Italy means travel, a fixed local rate and whatever times that tutor has left. These lessons are one-to-one from home, 25 or 50 minutes, booked when it suits your family.',
-    pay: 'Payment is by debit or credit card, in US dollars — US$8 per 25-minute lesson on 1 to 3 lessons a week, US$8 on 4 or more. Your bank converts at its own rate; there is no separate fee from us.',
-    faqs: [
-      ['Does the teacher speak Italian?', 'No. Teachers are Filipino and teach entirely in English, which is deliberate: a child who knows the teacher cannot switch to Italian stops waiting to be rescued and starts trying.'],
-      ['What time are lessons available in Italy?', 'The earliest after-school slots are the most reliable. 15:00 to 17:00 Italian time is 21:00 to 23:00 in Manila, which teachers do cover; later Italian evenings are much harder.'],
-      ['Can lessons prepare my child for a Cambridge exam?', 'Teachers can focus on the speaking and listening skills those exams test, using Cambridge course books. TutorPro is not a Cambridge exam centre and does not register candidates — your school or a local centre does that.'],
-      ['Is this suitable for a complete beginner?', 'Yes. Lessons for younger children start with phonics, songs and first words, and the teacher begins from what your child can already do.'],
-      ['How do I pay from Italy?', 'By debit or credit card, in US dollars. Prices are published on the site: US$8 per 25-minute lesson, or US$8 on four or more a week.'],
-    ],
-  },
-  {
-    slug: 'online-english-classes-poland',
-    situations: ["A szkoła podstawowa pupil heading for the egzamin ósmoklasisty", "A child with good grammar marks who cannot hold a conversation", "A family who wants regular speaking practice without driving anywhere"],
-    country: 'Poland',
-    countryZh: '波兰',
-    adjective: 'Polish',
-    title: 'Online English Classes for Kids in Poland | TutorPro',
-    description: 'Live one-to-one online English classes for Polish children aged 4-16. Speaking practice and exam support with experienced teachers. Free first class.',
-    h1: 'Online English classes for children in Poland',
-    lede: 'One teacher, one child, live on video — speaking practice for children who already know the grammar and freeze when they have to use it.',
-    nativeLink: null,
-    timezone: 'Poland is UTC+1 in winter and UTC+2 in summer, so Manila is 6 to 7 hours ahead. The earliest after-school slots are the ones we cover most reliably: a 15:00 lesson in Warsaw is 21:00 for the teacher. Later Polish evenings are much harder to staff, and it is better to know that before you book.',
-    school: 'English is taught from the early years of szkoła podstawowa, and the egzamin ósmoklasisty at the end of it includes a modern foreign language, which for most pupils is English. Lessons can work on the speaking and listening that classroom time rarely stretches to, or support directly what the school is covering.',
-    instead: 'Group courses and school lessons give a child a few sentences of speaking each week. One-to-one means the whole lesson is theirs, with mistakes corrected privately instead of in front of classmates.',
-    pay: 'Payment is by debit or credit card, in US dollars — US$8 per 25-minute lesson on 1 to 3 lessons a week, US$8 on 4 or more. Your bank converts at its own rate; we add nothing on top.',
-    faqs: [
-      ['Does the teacher speak Polish?', 'No. Teachers are Filipino and teach entirely in English. For a child who understands more than they will say, that is usually the point.'],
-      ['Can lessons help with the egzamin ósmoklasisty?', 'Teachers can work on the language skills the exam tests — reading, listening, writing and the grammar it rests on — using the exam-style practice your child brings and Cambridge and Oxford course books.'],
-      ['What time are lessons available in Poland?', 'Early after-school times work best: 15:00 to 17:00 in Poland is 21:00 to 23:00 in Manila. Later evenings are harder to cover.'],
-      ['How long is a lesson?', '25 or 50 minutes. Younger children usually do better with 25, and two shorter lessons a week beat one long one for speaking.'],
-      ['Is the first class free?', 'Yes, with no card required. It is a full lesson with a real teacher, after which you decide.'],
-    ],
-  },
-  {
-    slug: 'online-english-classes-turkey',
-    situations: ["An ortaokul student working towards LGS English", "A child who learned English rules thoroughly and never had to use them", "A family looking for one-to-one practice instead of a dershane group"],
-    country: 'Turkey',
-    countryZh: '土耳其',
-    adjective: 'Turkish',
-    title: 'Online English Classes for Kids in Turkey | TutorPro',
-    description: 'Live one-to-one online English classes for Turkish children aged 4-16. Speaking confidence and exam support with experienced teachers. Free first class.',
-    h1: 'Online English classes for children in Turkey',
-    lede: 'One teacher, one child, live on video. For children who can answer an English question on paper and go quiet when asked it out loud.',
-    nativeLink: null,
-    timezone: 'Turkey is UTC+3 all year, so Manila is 5 hours ahead. A 16:00 lesson in Istanbul is 21:00 for the teacher, and the earlier after-school slots are the ones we can cover most reliably.',
-    school: 'English begins in ilkokul and continues through ortaokul, where the LGS exam at the end includes English. Classroom English leans heavily on grammar and vocabulary, so speaking is usually where a child needs the practice, and that is what a one-to-one lesson is for.',
-    instead: 'A dershane or private course is a group, with travel on top. Here your child speaks for the whole lesson, from home, and you get written feedback afterwards saying exactly what was covered.',
-    pay: 'Payment is by debit or credit card, in US dollars — US$8 per 25-minute lesson on 1 to 3 lessons a week, US$8 on 4 or more. Your bank converts at its own rate.',
-    faqs: [
-      ['Does the teacher speak Turkish?', 'No. Teachers are Filipino and teach entirely in English, which pushes a child to produce the language rather than translate their way around it.'],
-      ['Can lessons help with LGS English?', 'Teachers can work on the reading, vocabulary and grammar the exam tests, and on the speaking that the exam does not test but school and life do.'],
-      ['What time are lessons available in Turkey?', 'Manila is 5 hours ahead. Early after-school times are best: 16:00 in Istanbul is 21:00 for the teacher.'],
-      ['My child is shy about speaking. Will this help?', 'That is the most common reason families come to us. One-to-one means no classmates listening, and mistakes are corrected quietly as they go.'],
-      ['How do I pay from Turkey?', 'By debit or credit card, in US dollars, at the published rates. There is no registration fee and no charge for books.'],
-    ],
-  },
-
-  {
-    slug: 'online-english-classes-germany',
-    situations: ['A Grundschule child meeting English for the first time in class 3', 'A Gymnasium pupil whose grades slip as the texts get harder', 'A family replacing costly Nachhilfe hours with focused one-to-one time'],
-    country: 'Germany',
-    countryZh: '德国',
-    adjective: 'German',
-    title: 'Online English Classes for Kids in Germany | TutorPro',
-    description: 'Live one-to-one online English classes for children in Germany, aged 4-16. After-school slots in your time zone, card payment, free first class.',
-    h1: 'Online English classes for children in Germany',
-    lede: 'One teacher, one child, live on video. German after-school hours fall in the Philippine evening, which is exactly when our night-shift teachers work.',
-    timezone: 'Germany runs on CET (UTC+1, UTC+2 in summer). Manila is 6-7 hours ahead, so a 16:00 lesson in Berlin is 22:00 or 23:00 for the teacher - precisely the window our night-shift teachers open, which is why European after-school slots exist at all.',
-    school: 'English becomes a compulsory subject in most German states from class 3 or 5, and Gymnasium expectations rise quickly. Lessons can follow the school book, or build the speaking confidence German classrooms rarely have time to practise.',
-    instead: 'Nachhilfe usually means a small group after an already long school day, with travel on top. These lessons are one-to-one, from home, and the whole 25 or 50 minutes belongs to your child.',
-    pay: 'Payment is by debit or credit card, in US dollars — US$8 per 25-minute lesson on 1 to 3 lessons a week, US$8 on 4 or more. No registration fee and no materials fee.',
-    faqs: [
-      ['How do I pay from Germany?', 'By debit or credit card, in US dollars, at the published rates: US$8 per 25-minute lesson on 1 to 3 lessons a week, US$8 on 4 or more. There is no registration fee.'],
-      ['What time are lessons in German time?', 'After-school and early-evening slots. Every time is shown in your own zone when you book, and night-shift teachers cover the European evening on purpose.'],
-      ['Is the first class really free?', 'Yes, and no card is required. It is a full lesson with a real teacher.'],
-    ],
-  },
-  {
-    slug: 'online-english-classes-france',
-    situations: ['A CP or CE1 pupil starting English at primary school', 'A collégien whose spoken English lags far behind the written work', 'A family wanting real conversation beyond soutien scolaire'],
-    country: 'France',
-    countryZh: '法国',
-    adjective: 'French',
-    title: 'Online English Classes for Kids in France | TutorPro',
-    description: 'Live one-to-one online English classes for children in France, aged 4-16. Evening slots in French time, card payment, and a free first class.',
-    h1: 'Online English classes for children in France',
-    lede: 'One teacher, one child, live on video. French after-school hours sit in the Philippine evening, so night-shift teachers keep those slots open.',
-    timezone: 'France runs on CET (UTC+1, UTC+2 in summer). Manila is 6-7 hours ahead, so a 17:00 lesson in Paris is late evening for the teacher - covered by teachers who choose the night shift.',
-    school: 'English starts in primary school (CP) and counts heavily in the brevet and the lycée, where oral expression is usually the weakest skill. Lessons give the speaking time a thirty-pupil class cannot.',
-    instead: 'Soutien scolaire and cours particuliers are usually groups or generalist tutors. These lessons are one-to-one with a specialist English teacher, from home, with written feedback after every class.',
-    pay: 'Payment is by debit or credit card, in US dollars — US$8 per 25-minute lesson on 1 to 3 lessons a week, US$8 on 4 or more. No registration fee and no materials fee.',
-    faqs: [
-      ['How do I pay from France?', 'By debit or credit card, in US dollars, at the published rates. Your bank converts at its own rate; we add nothing on top.'],
-      ['What time are lessons in French time?', 'After-school and early-evening slots, shown in your own zone when you book. The European evening is our night shift, so the slots exist.'],
-      ['Is the first class really free?', 'Yes, and no card is required. It is a full lesson with a real teacher.'],
-    ],
-  },
-  {
-    slug: 'online-english-classes-spain',
-    situations: ['A Primaria child in a bilingual programme asked to do more in English', 'A Secundaria or Bachillerato student preparing B1 or B2 speaking exams', 'A family juggling academia schedules with everything else'],
-    country: 'Spain',
-    countryZh: '西班牙',
-    adjective: 'Spanish',
-    title: 'Online English Classes for Kids in Spain | TutorPro',
-    description: 'Live one-to-one online English classes for children in Spain, aged 4-16. After-school slots in peninsular time, card payment, free first class.',
-    h1: 'Online English classes for children in Spain',
-    lede: 'One teacher, one child, live on video. Peninsular after-school hours fall in the Philippine evening - the night-shift window our teachers open on purpose.',
-    timezone: 'Peninsular Spain runs on CET (UTC+1, UTC+2 in summer); the Canary Islands one hour earlier. Manila is 6-7 hours ahead of the peninsula, so after-school slots sit in the Philippine evening and are bookable.',
-    school: 'Many Spanish regions teach subjects bilingually from Primaria, and Cambridge-style B1 and B2 exams are common in Secundaria. Lessons can target the speaking papers those exams reward.',
-    instead: 'An academia teaches in groups on a fixed timetable, with travel on top. These lessons are one-to-one, at your hour, and the whole session belongs to your child.',
-    pay: 'Payment is by debit or credit card, in US dollars — US$8 per 25-minute lesson on 1 to 3 lessons a week, US$8 on 4 or more. No registration fee and no materials fee.',
-    faqs: [
-      ['How do I pay from Spain?', 'By debit or credit card, in US dollars, at the published rates. There is no registration fee and no charge for books.'],
-      ['What time are lessons in Spanish time?', 'After-school and early-evening slots, shown in your own zone when you book, including Canary Islands time.'],
-      ['Is the first class really free?', 'Yes, and no card is required. It is a full lesson with a real teacher.'],
-    ],
-  },
-  {
-    slug: 'online-english-classes-portugal',
-    situations: ['A 3rd or 4th year pupil starting English at school', 'A preparatory or secondary student whose oral work lags the written', 'A family outside Lisbon or Porto with few local options'],
-    country: 'Portugal',
-    countryZh: '葡萄牙',
-    adjective: 'Portuguese',
-    title: 'Online English Classes for Kids in Portugal | TutorPro',
-    description: 'Live one-to-one online English classes for children in Portugal, aged 4-16. After-school slots in Lisbon time, card payment, free first class.',
-    h1: 'Online English classes for children in Portugal',
-    lede: 'One teacher, one child, live on video. Lisbon after-school hours sit at the far edge of the Philippine evening - night-shift teachers keep them open.',
-    timezone: 'Portugal runs on WET (UTC+0, UTC+1 in summer). Manila is 7-8 hours ahead, so a 17:00 lesson in Lisbon approaches midnight for the teacher - night-shift hours, and bookable.',
-    school: 'English is compulsory from the 3rd year and continues through secondary, where oral exams count. One-to-one practice is the fastest way to close the gap between writing and speaking.',
-    instead: 'Explicadores are often generalists shared between subjects and students. These lessons are specialist English, one child per session, from home.',
-    pay: 'Payment is by debit or credit card, in US dollars — US$8 per 25-minute lesson on 1 to 3 lessons a week, US$8 on 4 or more. No registration fee and no materials fee.',
-    faqs: [
-      ['How do I pay from Portugal?', 'By debit or credit card, in US dollars, at the published rates. Your bank converts at its own rate; we add nothing on top.'],
-      ['What time are lessons in Lisbon time?', 'After-school and early-evening slots, shown in your own zone when you book.'],
-      ['Is the first class really free?', 'Yes, and no card is required. It is a full lesson with a real teacher.'],
-    ],
-  },
-  {
-    slug: 'online-english-classes-netherlands',
-    situations: ['A group 7 or 8 pupil starting English late but living in a fluent country', 'A VMBO, HAVO or VWO student who writes well yet hesitates to speak', 'An expat family keeping English strong alongside a Dutch school'],
-    country: 'Netherlands',
-    countryZh: '荷兰',
-    adjective: 'Dutch',
-    title: 'Online English Classes for Kids: Netherlands | TutorPro',
-    description: 'Live one-to-one online English classes for children in the Netherlands, aged 4-16. After-school slots in your time zone, card payment, free first class.',
-    h1: 'Online English classes for children in the Netherlands',
-    lede: 'One teacher, one child, live on video. Dutch after-school hours fall in the Philippine evening - the night-shift window our teachers open on purpose.',
-    timezone: 'The Netherlands runs on CET (UTC+1, UTC+2 in summer). Manila is 6-7 hours ahead, so after-school slots sit in the Philippine evening and are bookable every week.',
-    school: 'Dutch children start English around age 10 and quickly outgrow beginner material, so the real need is speaking confidence and exam-level precision rather than basics. Lessons pitch to that.',
-    instead: 'Bijles helps with schoolwork but rarely gives sustained conversation. These lessons are speaking-first, one-to-one, with written feedback after every class.',
-    pay: 'Payment is by debit or credit card, in US dollars — US$8 per 25-minute lesson on 1 to 3 lessons a week, US$8 on 4 or more. No registration fee and no materials fee.',
-    faqs: [
-      ['How do I pay from the Netherlands?', 'By debit or credit card, in US dollars, at the published rates. There is no registration fee and no charge for books.'],
-      ['What time are lessons in Dutch time?', 'After-school and early-evening slots, shown in your own zone when you book.'],
-      ['Is the first class really free?', 'Yes, and no card is required. It is a full lesson with a real teacher.'],
-    ],
-  },
-  {
-    slug: 'online-english-classes-greece',
-    situations: ['A primary pupil studying English alongside a frontistirio', 'A Gymnasio or Lykeio student preparing B1, B2 or Proficiency speaking', 'A family on an island with limited local choices'],
-    country: 'Greece',
-    countryZh: '希腊',
-    adjective: 'Greek',
-    title: 'Online English Classes for Kids in Greece | TutorPro',
-    description: 'Live one-to-one online English classes for children in Greece, aged 4-16. After-school slots in Athens time, card payment, and a free first class.',
-    h1: 'Online English classes for children in Greece',
-    lede: 'One teacher, one child, live on video. Athens after-school hours sit in the Philippine late evening - night-shift teachers keep those slots open.',
-    timezone: 'Greece runs on EET (UTC+2, UTC+3 in summer). Manila is 5-6 hours ahead, so a 17:00 lesson in Athens is 22:00 or 23:00 for the teacher - night-shift hours, and bookable.',
-    school: 'Greek children often study English from a young age and sit international B1, B2 and Proficiency exams in their teens. Lessons target the speaking and writing those exams score.',
-    instead: 'A frontistirio teaches in groups on a fixed schedule. These lessons are one-to-one, at your hour, and every minute is your child speaking or writing with feedback.',
-    pay: 'Payment is by debit or credit card, in US dollars — US$8 per 25-minute lesson on 1 to 3 lessons a week, US$8 on 4 or more. No registration fee and no materials fee.',
-    faqs: [
-      ['How do I pay from Greece?', 'By debit or credit card, in US dollars, at the published rates. Your bank converts at its own rate; we add nothing on top.'],
-      ['What time are lessons in Greek time?', 'After-school and early-evening slots, shown in your own zone when you book.'],
-      ['Is the first class really free?', 'Yes, and no card is required. It is a full lesson with a real teacher.'],
     ],
   },
 ]
@@ -654,22 +446,23 @@ function render(entry, all) {
         </div>
       </section>
 
-      <section>
+      ${others.length ? `<section>
         <div class="wrap wrap--narrow">
           <h2>${t.hOther}</h2>
           <nav class="pagenav" aria-label="Other countries">
-            ${others.map((item) => `<a href="/${item.slug}.html">${escapeHtml(localName(item))}</a>`)}.join('\n            ')}
+            ${others.map((item) => `<a href="/${item.slug}.html">${escapeHtml(localName(item))}</a>`).join('\n            ')}
           </nav>
         </div>
-      </section>
+      </section>` : ''}
       <section class="country-cloud">
         <div class="wrap wrap--narrow">
           <span class="kicker">${t.cloudKicker}</span>
           <h2>${t.cloudH2}</h2>
           <p>${t.cloudP}</p>
-          <ul>
-            ${COUNTRIES.filter((other) => other.slug !== entry.slug).map((other) => `<li><a href="/${other.slug}.html">${escapeHtml(localName(other))}</a></li>`)}.join('\n            ')}
-          </ul>
+          <p class="cta-row">
+            <a class="btn" href="/online-english-classes-for-kids">${t.crumbClasses}</a>
+            <a class="btn" href="/online-english-class-schedule-time-zones.html">${t.schedLink}</a>
+          </p>
         </div>
       </section>
     </main>

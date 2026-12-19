@@ -14,11 +14,15 @@
  *
  * WHY THESE PAGES AND NOT COUNTRY PAGES
  * -------------------------------------
- * Country pages only work where something genuinely differs: currency, time
- * zone, school system. Inventing thirty near-identical country pages is the
- * textbook way to earn a doorway-pages penalty. These target INTENT instead —
- * what the parent wants — which is what actually varies, and each answers a
- * different question.
+ * These target INTENT — what the parent wants — not where the parent happens
+ * to sit. The site used to carry eleven per-country landing pages plus /kr/
+ * and /tw/ language sub-sites; the owner removed them all ("i want visitor
+ * only visit and see the www.tutorpro.site only") because near-identical
+ * country pages split the same authority across many URLs, which is the
+ * textbook way to earn a doorway-pages penalty. Do not add country pages
+ * back. The single exception is the China access page, which exists because
+ * the classroom can be unreachable from mainland China, not to chase a
+ * keyword.
  *
  * TIME ZONES ARE THE REAL GLOBAL DIFFERENTIATOR
  * ---------------------------------------------
@@ -38,6 +42,7 @@
 import { writeFile, mkdir } from 'node:fs/promises'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { STANDARD } from './pricing.mjs'
 
 const here = dirname(fileURLToPath(import.meta.url))
 const publicDir = resolve(here, '..', 'public')
@@ -96,19 +101,11 @@ const PAGES = [
 
         <h2>European families are welcome</h2>
         <p>Children across Europe learn with us every week. European after-school hours fall in the Philippine evening, so our night-shift teachers keep those slots open on purpose - and every time is shown in your own zone when you book. Payment is by debit or credit card, and the first class is free.</p>
-        <ul class="country-index">
-          <li><a href="/online-english-classes-germany.html">Germany</a></li>
-          <li><a href="/online-english-classes-france.html">France</a></li>
-          <li><a href="/online-english-classes-spain.html">Spain</a></li>
-          <li><a href="/online-english-classes-portugal.html">Portugal</a></li>
-          <li><a href="/online-english-classes-netherlands.html">Netherlands</a></li>
-          <li><a href="/online-english-classes-greece.html">Greece</a></li>
-          <li><a href="/online-english-classes-italy.html">Italy</a></li>
-          <li><a href="/online-english-classes-poland.html">Poland</a></li>
-          <li><a href="/online-english-classes-turkey.html">Turkey</a></li>
-          <li><a href="/online-english-classes-korea.html">South Korea</a></li>
-          <li><a href="/online-english-classes-china.html">China</a></li>
-        </ul>
+        <p class="cta-row">
+          <a class="btn" href="/online-english-class-schedule-time-zones.html">See how class times work in your time zone</a>
+          <a class="btn" href="/pricing.html">See prices in US dollars</a>
+        </p>
+        <p>Families in mainland China: <a href="/online-english-classes-china.html">中文页面 for online English classes in China</a>, which explains the VooV / Tencent Meeting fallback and paying in RMB.</p>
 
         <h2>Personalised online English classes for children</h2>
         <p>Every class is built around one child. The teacher sees what your child can already do, where they hesitate, and what they are being asked to do at school, then teaches to that. A child who reads well but will not speak needs a different lesson from one who chats happily but cannot write a paragraph, and in a one-to-one class they get it.</p>
@@ -299,7 +296,7 @@ function faqSchema(page) {
           courseMode: 'online',
           courseWorkload: 'PT25M',
           location: { '@type': 'VirtualLocation', url: SITE },
-          offers: { '@type': 'Offer', price: '7', priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: SITE },
+          offers: { '@type': 'Offer', price: String(STANDARD), priceCurrency: 'USD', availability: 'https://schema.org/InStock', url: SITE },
         }],
       },
       {

@@ -61,7 +61,7 @@ const RULES = [
   { match: /^blog\/$/, changefreq: 'weekly', priority: '0.8' },
   { match: /^blog\//, changefreq: 'monthly', priority: '0.7' },
   { match: /^english-for-/, changefreq: 'monthly', priority: '0.9' },
-  { match: /^(kr|cn)\/$/, changefreq: 'monthly', priority: '0.8' },
+  { match: /^cn\/$/, changefreq: 'monthly', priority: '0.8' },
   { match: /^english-tutor-/, changefreq: 'monthly', priority: '0.7' },
   { match: /^(free-english-class|online-english-for-filipino-families|is-tutorpro-legitimate)\.html$/, changefreq: 'monthly', priority: '0.8' },
   { match: /^(about|contact)\.html$/, changefreq: 'monthly', priority: '0.8' },
@@ -153,13 +153,19 @@ function collect() {
     pages.push({ path: '/', name: 'index.html', lastmod: dates[dates.length - 1] })
   }
 
-  // Language sub-sites. Every HTML page inside them is included, not just the
-  // index: the Korean section in particular carries several long-tail pages,
-  // and a page missing from the sitemap is a page Naver and Google have to
-  // find by luck.
+  // Sub-directories whose HTML files are real, indexable pages. Every page
+  // inside them is included, not just the index, because a page missing from
+  // the sitemap is a page Google has to find by luck.
+  //
+  // 'cn' is the Simplified Chinese ACCESS section for families in mainland
+  // China, kept because the browser classroom can be unreachable there. The
+  // Korean ('kr') and Traditional Chinese ('tw') sections were removed on the
+  // owner's instruction that visitors should only ever see
+  // www.tutorpro.site; their URLs now 301 to a live page (vercel.json).
+  //
   // 'blog' is included here too: the articles are a real section, not a
   // language variant, but the same per-file walk is exactly what they need.
-  for (const dir of ['kr', 'cn', 'tw', 'blog']) {
+  for (const dir of ['cn', 'blog']) {
     const dirPath = join(publicDir, dir)
     if (!existsSync(dirPath)) continue
     for (const file of readdirSync(dirPath)) {
