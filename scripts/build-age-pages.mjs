@@ -65,6 +65,9 @@ const AGES = [
       ['Is 4 too young to start English lessons?', 'No. Children aged four learn language mainly by listening and copying, which is exactly how these lessons work. There is no reading or writing pressure at this stage, just sounds, words and simple speaking.'],
       ['My child cannot read yet. Is that a problem?', 'Not at all. Lessons for this age group start from listening and speaking, and phonics is introduced gradually so reading grows naturally out of sounds your child already knows.'],
       ['How long can a 5 year old concentrate in an online lesson?', 'Around 25 minutes, which is why that is our standard lesson length for this age. Teachers change activity every few minutes to hold attention.'],
+      /* Owner-supplied query, 2026-12: "phonics tutoring lessons". Answered
+         exactly as the lessons actually run - phonics first, then fluency. */
+      ['Do you give phonics tutoring lessons?', 'Yes. Phonics is where our youngest lessons begin: letter sounds, blending and first words, taught one to one with songs and picture cards so the sounds actually stick. If your child already reads, the teacher moves straight on to fluency and speaking — the phonics work lasts only as long as your child needs it.'],
     ],
   },
   {
@@ -90,6 +93,10 @@ const AGES = [
       ['My child learns English at school already. Will this just repeat it?', 'No. School English is usually written and grammar-heavy with little speaking time. These lessons are speaking-led and adapt to whatever your child is covering at school, filling the gaps rather than duplicating them.'],
       ['How do you help a child who is shy about speaking?', 'One-to-one means there is no audience. Teachers start with questions your child can answer easily, build up gradually, and use the classroom reaction buttons so a child can say "please repeat" without feeling embarrassed.'],
       ['Can lessons help with school exams?', 'Yes. Lessons align with Cambridge and Oxford Primary English, and teachers can focus on the specific reading, writing or speaking skills your child is being assessed on.'],
+      /* Owner-supplied query, 2026-12: "online english classes for 11 year
+         olds". Eleven is the top of this band, so the answer says what that
+         year actually works on here. */
+      ['Are there online English classes for 11 year olds?', 'Yes. Eleven sits at the top of this band, where lessons move from reading aloud to reading for meaning, holding a conversation and writing short texts with clear paragraphs — the skills Secondary school assumes on day one. One teacher, one child, 25 or 50 minutes, and the first class is free.'],
     ],
   },
   {
@@ -115,6 +122,11 @@ const AGES = [
       ['Can you help prepare for IGCSE or Cambridge English exams?', 'Yes. Lessons align with Cambridge and Oxford Secondary English and teachers can focus on the reading, writing and speaking components your teenager is being assessed on.'],
       ['My teenager understands English but will not speak it. Can this help?', 'This is one of the most common reasons families come to us. One-to-one lessons remove the fear of speaking in front of classmates, and every lesson is speaking-led so there is nowhere to hide behind written work.'],
       ['Are 50-minute lessons better for teenagers?', 'Often yes. A 50-minute lesson gives time for a full writing or comprehension task plus discussion. Both 25 and 50 minute options are available.'],
+      /* Owner-supplied query, 2026-12: "english exam preparation for
+         teenagers". True as written - exam-aware teaching is what this band
+         does - with the standing honest caveat that we are not an exam
+         centre and never register candidates. */
+      ['Do you offer English exam preparation for teenagers?', 'Yes. Exam preparation is most of what these lessons are: the teacher works on the exact reading, writing and speaking components your teenager is being assessed on, with exam-style comprehension practice and speaking under time pressure. Lessons align with Cambridge and Oxford Secondary English. TutorPro is not an exam centre and does not register candidates — your school or a local centre does that.'],
     ],
   },
 ]

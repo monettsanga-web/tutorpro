@@ -79,6 +79,50 @@ test('age pages stay generator-owned (source of truth check)', () => {
   must(core.includes("title: 'Primary English Tutor Online | Elementary Kids',"), 'core generator lost the primary title')
 })
 
+/* Owner-supplied query list, 2026-12 (screenshot of Search Console queries):
+ * "english exam preparation for teenagers", "online english classes for
+ * 11 year olds", "phonics tutoring lessons", and a Poland scheduling query.
+ * Each is answered verbatim on the page that can honestly answer it, in the
+ * visible FAQ card AND the FAQPage schema. The queries we cannot answer
+ * truthfully (Arabic professional writing courses, "chinese and english
+ * classes", "profesor nativ", Romanian-language pages) are deliberately NOT
+ * targeted - and the last check makes sure nobody keyword-stuffs them in
+ * later, because a false claim costs more than a missed impression. */
+test('owner query: phonics tutoring lessons (ages 4-7)', () => {
+  const html = readFileSync('public/english-for-kids-ages-4-7.html', 'utf8')
+  must(html.split('phonics tutoring lessons').length - 1 === 2, 'query phrase must appear in the visible FAQ and the schema')
+})
+
+test('owner query: online english classes for 11 year olds (ages 8-11)', () => {
+  const html = readFileSync('public/english-for-kids-ages-8-11.html', 'utf8')
+  must(html.split('online English classes for 11 year olds').length - 1 === 2, 'query phrase must appear in the visible FAQ and the schema')
+})
+
+test('owner query: english exam preparation for teenagers (teens page)', () => {
+  const html = readFileSync('public/english-for-teens-ages-12-16.html', 'utf8')
+  must(html.split('English exam preparation for teenagers').length - 1 === 2, 'query phrase must appear in the visible FAQ and the schema')
+  must(html.includes('not an exam centre'), 'the honesty caveat must travel with the exam-prep claim')
+})
+
+test('owner query: Poland scheduling, answered honestly on the schedule page', () => {
+  const html = readFileSync('public/online-english-class-schedule-time-zones.html', 'utf8')
+  must(html.split('We live in Poland').length - 1 === 2, 'the Poland FAQ must be visible and in the schema')
+  must(html.includes('there are no Chinese classes'), 'the Poland answer must decline the Chinese half of the query instead of implying we teach it')
+})
+
+test('brand query: the homepage still says TutorPro', () => {
+  const html = readFileSync('index.html', 'utf8')
+  must(/TutorPro/.test(titleOf(html)), `homepage title lost the brand: ${titleOf(html)}`)
+})
+
+test('no fabricated targeting for queries we cannot answer truthfully', () => {
+  for (const page of ['english-for-kids-ages-4-7.html', 'english-for-kids-ages-8-11.html', 'english-for-teens-ages-12-16.html', 'online-english-class-schedule-time-zones.html', 'online-english-classes-for-kids.html']) {
+    const html = readFileSync(`public/${page}`, 'utf8')
+    must(!/profesor nativ|curs engleza|engleza conversationala/i.test(html), `${page} gained Romanian keyword stuffing`)
+    must(!/we teach Chinese|Chinese classes are available|native English teachers teach/i.test(html), `${page} gained a false offering claim`)
+  }
+})
+
 if (checks.fail) {
   console.log(`\nFAILURES (${checks.fail}):`)
   failures.forEach((f) => console.log(' - ' + f))
