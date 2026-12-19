@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { track } from '@vercel/analytics'
 import { Download, FileUp, Headphones, Languages, MessageCircle, Paperclip, RotateCcw, Send, ShieldCheck, X } from 'lucide-react'
 import { getCurrentAccount } from './auth.js'
 import {
@@ -233,6 +234,10 @@ export default function SupportChatWidget({ embedded = false, docked = false, on
     try {
       if (attachment) await uploadParentSupportAttachment(credentials, attachment, message)
       else await sendParentSupportMessage(credentials, message)
+      /* Conversion event (Vercel Web Analytics, owner approval 2026-12): a
+         message that reached the support inbox is an inquiry. Channel only,
+         never the message body. */
+      track('contact_inquiry', { channel: 'chat' })
       setDraft('')
       setAttachment(null)
       if (attachmentInputRef.current) attachmentInputRef.current.value = ''

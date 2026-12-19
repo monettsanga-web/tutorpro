@@ -89,6 +89,7 @@ import {
   updateTeacherProfile,
   waitForCloudProfileSync,
 } from './auth.js'
+import { track } from '@vercel/analytics'
 import { createBooking, deleteBooking, expandLessonsAcrossMonth, getBookings, getBookingStats, learnerHasUsedTrial, mergeCloudBookings, MONTHLY_BOOKING_CAP, rateCompletedBooking, reassignTeacherBookings, removeStudentBookingData, removeTeacherBookingData, saveTeacherFeedback, syncBookingNow, updateBooking } from './bookings.js'
 import { downloadBookingCalendar } from './bookingCalendar.js'
 import { notifyBookingParticipants, pingBookingEmailTemplate } from './bookingNotifications.js'
@@ -1873,6 +1874,7 @@ function BookLessonPanel({ account, learner: learnerProp, onBooked, adminBooking
     }
 
     let createdCount = 0
+    let trialBooked = false
     try {
       for (const selection of lessonsToBook) {
         let booking = createBooking({
@@ -1891,8 +1893,13 @@ function BookLessonPanel({ account, learner: learnerProp, onBooked, adminBooking
         if (adminBooking) booking = updateBooking(booking.id, { status: 'confirmed' })
         if (cloudSyncEnabled()) await withTimeout(syncBookingNow(booking), 10000, 'The shared booking database did not respond in time.')
         void notifyBookingParticipants(booking, adminBooking ? 'confirmed' : 'requested')
+        if (booking.classKind === 'trial') trialBooked = true
         createdCount += 1
       }
+      /* Conversion events (Vercel Web Analytics, owner approval 2026-12).
+         Counts and flags only - no child names, no emails, no personal data. */
+      if (createdCount > 0) track('lesson_booked', { lessons: createdCount, trial: trialBooked })
+      if (trialBooked) track('free_trial_booked', { lessons: createdCount })
       
       // Update account paidLessonsBalance credits upon successful booking
       if (useCredits) {
@@ -4076,6 +4083,9 @@ function StudentPaymentGateway({ account, adminPreview = false, onPaymentComplet
                 latestPayment: payload.latestPayment,
               })
               onPaymentComplete(updated)
+              /* A settled payment is the funnel's last step: credits landed,
+                 enrolment is real. Count-only property, no personal data. */
+              track('enrollment_completed', { credits: payload.creditsAdded || 0 })
               const expectedCredits = payingBill ? (openBill?.sessions || 0) : creditCount
               const addedText = payload.alreadyCredited ? 'This payment was already credited.' : `${payload.creditsAdded || expectedCredits} booking credit${(payload.creditsAdded || expectedCredits) > 1 ? 's' : ''} added.`
               const message = `${addedText} New balance: ${payload.paidLessonsBalance}.`

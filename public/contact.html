@@ -214,6 +214,12 @@
               return response.json();
             })
             .then(function () {
+              /* Vercel Web Analytics conversion event (owner approval
+                 2026-12). The platform injects the insights script when Web
+                 Analytics is enabled for the project; until then window.va
+                 is absent and this is a silent no-op. Channel only - the
+                 message body never leaves in an event. */
+              try { if (window.va) window.va('event', { name: 'contact_inquiry', data: { channel: 'form' } }); } catch (err) { /* analytics must never break the thank-you */ }
               form.hidden = true;
               note.hidden = true;
               result.className = 'ct-result ct-result--ok';

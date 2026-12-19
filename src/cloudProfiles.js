@@ -1,3 +1,4 @@
+import { track } from '@vercel/analytics'
 import { isSupabaseConfigured, supabase } from './supabaseClient.js'
 import { isServiceRestriction, serviceRestrictionMessage } from './serviceStatus.js'
 
@@ -191,6 +192,10 @@ export async function registerCloudProfile({ login, password, provider, account 
       /* Sign in straight away so the parent has a real session rather than
          a local-only one. */
       const signIn = await supabase.auth.signInWithPassword({ email, password })
+      /* Conversion events (Vercel Web Analytics, owner approval 2026-12).
+         Properties carry no personal data - counts and flags only. */
+      track('parent_account_created')
+      track('student_registered')
       return { userId: payload.userId, session: signIn.data?.session || null }
     }
     if (response.status === 409) throw new Error(payload?.error || 'An account with this login already exists. Try logging in instead.')
@@ -208,6 +213,10 @@ export async function registerCloudProfile({ login, password, provider, account 
     if (isServiceRestriction(result.error)) throw new Error(serviceRestrictionMessage(result.error))
     throw new Error(friendlyAuthMessage(result.error.message))
   }
+  /* The fallback path when the server register route is unavailable: still a
+     real account, so it counts the same way. */
+  track('parent_account_created', { path: 'fallback' })
+  track('student_registered', { path: 'fallback' })
   return { userId: result.data.user?.id || null, session: result.data.session || null }
 }
 
