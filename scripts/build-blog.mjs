@@ -412,6 +412,143 @@ const ARTICLES = [
     related: [['how-to-choose-online-english-class-for-kids', 'How to choose an online English class for kids'], ['kumu-english', 'Kumu English: conversation-first classes for Filipino kids']],
     cta: ['/let-passers.html', 'View the LET passers files'],
   },
+  {
+    slug: 'teach-child-english-phonics-at-home',
+    category: 'Phonics',
+    title: 'How to Teach Your Child English Phonics at Home | TutorPro',
+    h1: 'How to teach your child English phonics at home',
+    description:
+      'A practical home phonics guide: which sounds first, how to blend, why CVC words come early, and the mistakes that make practice stop working.',
+    lede:
+      'You do not need to be a teacher to help phonics stick at home. You need ten minutes, a few letter sounds, and the discipline to let your child do the sounding out instead of doing it for them.',
+    body: `
+        <h2>Start with sounds, not letter names</h2>
+        <p>The alphabet song teaches letter <em>names</em> — "ay, bee, see" — but reading runs on letter <em>sounds</em>: "a" as in apple, "b" as in ball. A child who knows only names tries to read "cat" as "see-ay-tee". At home, point at letters and say the sound, and ask for the sound back. Keep the sound short and clean: "s" not "suh", because the extra vowel is exactly what your child will later write in ("suh-at" for "sat").</p>
+
+        <h2>Which sounds first</h2>
+        <p>Schools and published schemes differ, but most start with a small set that combines into real words immediately — commonly <em>s, a, t, p, i, n</em>. With those six your child can already read <em>sat, pin, tap, sit, pan</em>. Early success is the point: a child who reads a real word in week one practises willingly, and a child who recites an alphabet does not.</p>
+
+        <h2>Blending is the skill that matters</h2>
+        <p>Reading begins when sounds get pushed together: "c-a-t" said fast becomes "cat". Model it once, then stop talking. The most common home mistake is helping too much — saying the word when the pause stretches, because the pause is where the learning is. If your child stalls, repeat the sounds with them rather than supplying the word.</p>
+
+        <h2>Read CVC words, and only CVC words at first</h2>
+        <p>Consonant-vowel-consonant words (<em>cat, pin, dog, bus</em>) built only from sounds your child knows are the first real reading. Books that introduce an unknown sound force guessing, and guessing is the habit phonics exists to prevent. "Decodable" readers say on the cover which sounds they use — check before buying.</p>
+
+        <h2>Tricky words are learned, not decoded</h2>
+        <p>A handful of high-frequency words refuse to decode at this stage — <em>the, said, one, come</em>. These are learned on sight with a flashcard and a game, not sounded out. If your child tries to blend "one" forever, that is not a phonics failure; it is a word that was never going to blend.</p>
+
+        <h2>When home practice is not enough</h2>
+        <p>Ten minutes a day beats an hour at the weekend, and stopping while it is still fun keeps tomorrow possible. But blending in particular needs an ear on the other side catching mispronunciations immediately, which is hard to do while also being the parent. If progress stalls for a month, <a href="/online-phonics-classes.html">a one-to-one phonics lesson</a> usually shows within one session what the block is — and the <a href="/free-trial.html">first class is free</a>.</p>`,
+    faqs: [
+      ['What age should phonics practice start at home?', 'Usually four to six, once your child can hear and repeat individual sounds. Earlier is fine as play; the structured sequence waits for that ear.'],
+      ['How long should home phonics practice be?', 'Ten to fifteen minutes on most days. Short and frequent beats long and rare, and stopping before boredom protects the next session.'],
+      ['My child guesses words instead of sounding them out. What now?', 'Remove books containing unknown sounds and return to decodable ones, and model blending without supplying the word. Guessing is usually a text-level problem, not a child problem.'],
+    ],
+    related: [['phonics-vs-sight-words', 'Phonics vs. sight words: what is the difference?'], ['english-reading-activities-primary', 'Reading activities for primary students']],
+    cta: ['online-phonics-classes.html', 'See how our one-to-one phonics lessons work'],
+  },
+
+  {
+    slug: 'phonics-vs-sight-words',
+    category: 'Phonics',
+    title: 'Phonics vs. Sight Words: What Is the Difference? | TutorPro',
+    h1: 'Phonics vs. sight words: what is the difference?',
+    description:
+      'Phonics decodes words from sounds; sight words are memorised whole. Why reading needs both, which words refuse to decode, and how they fit together.',
+    lede:
+      'Parents are often told to pick a side — phonics or sight words — when the truth is simpler: they are two tools for two different kinds of word, and every good reading programme uses both.',
+    body: `
+        <h2>What phonics does</h2>
+        <p>Phonics teaches that letters represent sounds and that sounds blend into words. It is a decoding tool: given an unfamiliar word like "splint", a child with phonics can attack it. That is its whole value — independence from memory. Most English words, including nearly all long ones, yield to it eventually.</p>
+
+        <h2>What sight words do</h2>
+        <p>Sight words are recognised instantly, as whole shapes, without sounding out. Some are high-frequency words that decode awkwardly or not at all at a beginner level — <em>the, said, one, come, was</em>. Others are simply so common (<em>and, it, is</em>) that pausing to decode them would wreck the rhythm of a sentence. Memorising them buys speed.</p>
+
+        <h2>Why the false rivalry hurts children</h2>
+        <p>A child taught only sight words is memorising word shapes: it works for the first few hundred words and then collapses, because English has far too many words to memorise and unfamiliar ones keep arriving. A child taught only phonics stalls on the irregular high-frequency words that appear in every single sentence, and reads slowly enough to lose the meaning of what they read. The collapse and the stall look like "my child is bad at reading"; both are programme gaps.</p>
+
+        <h2>How they fit together in practice</h2>
+        <p>Published schemes settle this quietly: phonics carries the sequence, and a small set of "tricky words" is taught alongside by recognition, a few at a time, with games rather than drills. As a child's phonics advances, many former tricky words become decodable (<em>was</em> and <em>said</em> stop being mysteries), which is a good sign the sequence is working.</p>
+
+        <h2>What to ask a school or tutor</h2>
+        <p>Ask which phonics sequence they follow, and ask how tricky words are handled. "We do both" is not an answer; "Oxford Phonics World, with the tricky words from each unit taught by recognition" is. If your child reads fluently but spells badly, that is usually segmenting — the reverse skill — and it is worth reading about <a href="/online-phonics-classes.html">how phonics lessons run</a> before paying for anything, including our <a href="/free-trial.html">free first class</a>.</p>`,
+    faqs: [
+      ['Are sight words the same as high-frequency words?', 'Mostly overlapping but not identical. High-frequency words are simply the most common ones; sight words are whichever words a child is asked to recognise whole, which includes some that could be decoded later.'],
+      ['How many sight words should my child know?', 'Enough to keep sentences flowing — typically a few dozen in the first year. Volume is not the goal; the goal is that decoding remains the default strategy for anything new.'],
+      ['My child memorises whole books. Is that reading?', 'Partly. Memory of a familiar book is normal and useful, but test with an unseen sentence: if new words cannot be attacked, decoding needs attention.'],
+    ],
+    related: [['teach-child-english-phonics-at-home', 'How to teach phonics at home'], ['build-english-vocabulary-children', 'Building your child’s vocabulary']],
+    cta: ['online-phonics-classes.html', 'Book a free phonics first class'],
+  },
+
+  {
+    slug: 'cambridge-starters-movers-flyers-practice',
+    category: 'Exam preparation',
+    title: 'Cambridge Starters, Movers and Flyers Prep Guide | TutorPro',
+    h1: 'How to prepare for Cambridge Starters, Movers and Flyers',
+    description:
+      'What the Cambridge Young Learners exams test at each level, how to practise the listening, speaking and reading parts at home, and what a tutor can add.',
+    lede:
+      'Starters, Movers and Flyers are designed to be encouraging — but they still reward children who know what the paper will ask them to do. Practice is about formats, not cramming.',
+    body: `
+        <h2>What the three levels are</h2>
+        <p>Cambridge Young Learners English sits below the main Cambridge qualifications: Starters (Pre A1) for children beginning English, Movers (A1) for elementary learners, Flyers (A2) for confident primary learners. Each has three parts — listening, reading and writing, and speaking — and each publishes a vocabulary list for its level. Those lists are the honest syllabus: nothing on the paper reaches beyond them.</p>
+
+        <h2>Practising the listening part</h2>
+        <p>The listening paper asks children to follow short spoken instructions: colour an object, write a word, match a name to a picture. At home, give instructions in English during ordinary moments — "put the blue pen under the book" — and play short recordings followed by a doing task, not a translation task. The skill is extracting meaning once, in real time, because the recording does not pause for anyone.</p>
+
+        <h2>Practising the reading and writing part</h2>
+        <p>Tasks run from matching words to pictures, through completing short texts, to writing a sentence or two about a picture at Flyers level. The cheapest effective practice is describing pictures in writing: one sentence for Starters-level children, three for Flyers, always about a picture they can see. Spelling matters less than sense at these levels, which is worth telling an anxious child.</p>
+
+        <h2>Practising the speaking part</h2>
+        <p>The speaking part is a conversation with an examiner: answering simple questions, and describing a picture aloud. Children lose marks on silence more than on error. Practise by asking the picture questions yourself — "What is the boy doing? What colour is her bag?" — and accept any honest answer, then model a fuller one. A one-to-one lesson is structurally this exercise repeated, which is why <a href="/english-speaking.html">speaking-led teaching</a> doubles as exam practice.</p>
+
+        <h2>What a tutor can and cannot do</h2>
+        <p>A tutor can build the English underneath each part and rehearse the formats until they are boring, working from <a href="/cambridge-english.html">published Cambridge materials</a> and the level vocabulary lists. What no tutor can do is enter your child for the exam or issue the certificate: that requires a registered examination centre. Anyone offering otherwise is selling you paperwork that will not exist.</p>
+
+        <h2>A sensible timeline</h2>
+        <p>Three to six months of regular lessons is typical movement between levels for a child studying once or twice a week. If the goal is a specific exam date, work backwards: formats in the final month, vocabulary and skills before it. And remember the exam is a milestone, not the destination — the English underneath it is what secondary school will test next.</p>`,
+    faqs: [
+      ['Is Starters too easy to be worth sitting?', 'For confidence it is often worth it: it is many children’s first experience of an external exam being pleasant. For diagnostic value, Movers is where results start to mean something.'],
+      ['Can we prepare without buying the exam papers?', 'Yes. Past paper formats are widely described, and the published vocabulary list plus ordinary Cambridge course books cover the language. Past papers are useful close to the date for format familiarity.'],
+      ['Does TutorPro administer Cambridge exams?', 'No. We teach from Cambridge course books and practise the exam skills, but we are not a Cambridge Assessment English examination centre; the test itself is sat at a registered centre.'],
+    ],
+    related: [['online-english-classes-what-parents-should-know', 'What parents should know before booking'], ['how-to-choose-online-english-class-for-kids', 'How to choose an online English class']],
+    cta: ['cambridge-english.html', 'See how Cambridge-based lessons work here'],
+  },
+
+  {
+    slug: 'improve-child-english-listening-skills',
+    category: 'Speaking and listening',
+    title: 'Improve Your Child’s English Listening Skills | TutorPro',
+    h1: 'How to improve your child’s English listening skills',
+    description:
+      'Listening gets the least practice in school English. What builds it: input one step above level, repetition, and tasks that prove understanding.',
+    lede:
+      'Most school English is read and written, so children often understand far less spoken English than their test scores suggest. Listening improves fastest when three things line up: the right difficulty, repetition, and a task that shows whether it landed.',
+    body: `
+        <h2>Why listening lags behind reading</h2>
+        <p>Print waits. A child can reread a sentence four times and look up a word; speech arrives once, at its own speed, and leaves. School compounds this by teaching English mainly through text, so a child can score well on paper while understanding little of a spoken question. If your child answers written tasks confidently but freezes when addressed in English, that gap is listening, not intelligence.</p>
+
+        <h2>Difficulty: one step above, not two</h2>
+        <p>Input builds listening when roughly nine in ten words are already known — hard enough to stretch, familiar enough to keep the meaning recoverable. Cartoons made for native-speaking children are usually two steps above and teach frustration; graded listening and slow, clear speech aimed at learners are one step above and teach comprehension. When in doubt, choose easier: understanding everything of something simple beats understanding nothing of something rich.</p>
+
+        <h2>Repetition is not cheating</h2>
+        <p>Hearing the same two-minute recording three times, with a different task each pass — first the gist, then specific details, then the exact words — is one of the strongest listening exercises there is. The second and third passes are where the ear learns to separate sounds it previously smeared together. Re-watching a favourite episode with English audio works the same way, because the story is already known.</p>
+
+        <h2>Give listening a job to do</h2>
+        <p>Passive background audio teaches almost nothing. Comprehension grows when listening has to produce something: draw what you heard, put pictures in order, answer before the speaker finishes, follow an instruction. At home, cooking or tidying from English instructions is free and excellent practice.</p>
+
+        <h2>Where a live teacher changes the curve</h2>
+        <p>Recordings cannot notice confusion. A teacher hears the exact word a child misheard — "ship" for "sheep" is a classic — and can repeat, slow down and contrast the pair in the moment. That feedback loop is why <a href="/english-speaking.html">conversation-led lessons</a> improve listening faster than audio alone: every lesson is listening with a job to do, corrected live. The <a href="/free-trial.html">first class is free</a> if you want to hear where your child's ear currently is.</p>`,
+    faqs: [
+      ['Should my child watch English with subtitles?', 'English subtitles help at the start; no subtitles is the goal. Native-language subtitles switch the ear off entirely and are best avoided.'],
+      ['How much listening practice per week?', 'Three or four short sessions of ten to fifteen minutes beat one long one. Frequency trains the ear to expect English; duration mainly trains endurance.'],
+      ['My child understands songs but not speech. Why?', 'Songs add melody and repetition that carry meaning; speech does not. It is a normal stage — bridged by slow, clear spoken input with a task attached.'],
+    ],
+    related: [['help-child-speak-english-at-home', 'Helping your child speak English at home'], ['how-to-choose-online-english-class-for-kids', 'Choosing an online English class']],
+    cta: ['english-speaking.html', 'See how speaking and listening lessons run'],
+  },
 ]
 
 const CATEGORIES = [...new Set(ARTICLES.map((a) => a.category))]

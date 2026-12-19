@@ -80,12 +80,17 @@ const PAGES = [
         <p>We teach <strong>from published Cambridge course books</strong>. We are not a Cambridge Assessment English examination centre, we are not an accredited Cambridge school, and we do not administer Cambridge exams such as Starters, Movers, Flyers, KET or PET.</p>
         <p>If your child needs to sit a Cambridge examination, you will need a registered exam centre for the test itself. Our lessons can support the English underneath it — the reading, speaking and grammar the exam assesses — but we would rather be clear about the distinction than let you assume otherwise.</p>
 
+        <h2>Practising for Starters, Movers and Flyers</h2>
+        <p>Cambridge Young Learners exams — Starters (Pre A1), Movers (A1) and Flyers (A2) — each test listening, reading and writing, and speaking. Lessons can practise the skills underneath each part: listening to short recordings and answering in the exam's own formats, describing pictures and answering questions aloud the way the speaking part asks, and reading and writing tasks pitched at the right level. The published vocabulary list for each level is a sensible spine, and teachers can work through it with your child.</p>
+        <p>What we cannot do is enter your child for the exam or act as a mock exam centre. We are not a Cambridge Assessment English examination centre and no lesson here is a qualification: class practice prepares the skills, while the certificate itself comes from a registered centre. For school exams rather than Cambridge ones, see the <a href="/english-for-teens-ages-12-16.html">teenagers page</a>.</p>
+
         <h2>Cambridge or Oxford?</h2>
         <p>Both are well-made and the difference matters less than most parents expect. We use whichever suits the child: Cambridge Power Up tends to suit learners who need more speaking repetition, while Oxford Family and Friends has a stronger phonics spine. Many children work across both. See our <a href="/oxford-english.html">Oxford English page</a> for the comparison.</p>`,
     faqs: [
       ['Do you offer Cambridge English classes for kids?', 'Yes. Our English lessons use published Cambridge course books, mainly Power Up for primary learners and Global English for older primary and secondary students.'],
       ['Are you an accredited Cambridge exam centre?', 'No. We teach from Cambridge course books but we are not a Cambridge Assessment English examination centre and we do not administer Cambridge exams. A registered centre is needed for the test itself.'],
       ['Can you prepare my child for Starters, Movers or Flyers?', 'We can build the underlying English those exams assess — reading, speaking, listening and grammar — as part of normal lessons. We do not run a dedicated exam preparation course or administer the exams.'],
+      ['What does Starters, Movers or Flyers practice involve in a lesson?', 'The exam\u2019s own formats: listening to short recordings and answering as the paper asks, describing pictures and answering aloud for the speaking part, and reading and writing tasks at that level, working through the published vocabulary list for it. The exam itself is sat at a registered centre, not with us.'],
       ['Which Cambridge course book will my child use?', 'Usually Power Up for primary learners or Global English for older primary and secondary. The teacher chooses the level after seeing what your child can already do.'],
       ['Do I need to buy the Cambridge books?', `No. Materials are included in the lesson price and shared on screen during the lesson. There is nothing extra to buy.`],
       ['How much do Cambridge-based lessons cost?', `The same as all our English lessons: $${STANDARD} per 25-minute lesson for 1\u20133 a week, or $${PACKAGE} each for ${PACKAGE_MIN} or more. The first class is free.`],
@@ -343,6 +348,9 @@ const PAGES = [
           <div class="card"><h3>6. Tricky words</h3><p>The high-frequency words that refuse to decode \u2014 <em>said, the, one, come</em>. Learned on sight because there is nothing else to be done with them.</p></div>
         </div>
 
+        <h2>Alphabet recognition, CVC words and reading fluency</h2>
+        <p>Before letter sounds, a child needs to recognise the alphabet and hear beginning sounds inside spoken words, so lessons start there whenever the first class shows those are missing. Once a few sounds are secure, the first real reading arrives as CVC words — <em>cat, pin, dog</em> — consonant-vowel-consonant words built only from sounds the child already has, which is what makes them readable rather than guessable. The phase closes with reading fluency and pronunciation practice: rereading familiar texts for pace and clear sound, because decoding that stays slow keeps comprehension down long after the phonics itself is solid.</p>
+
         <h2>What a phonics lesson looks like</h2>
         <p>Twenty-five minutes is deliberate for this age. The teacher shares the page on screen, your child says the sounds aloud, blends them, then reads short words and sentences built only from sounds they have already met \u2014 so they succeed rather than guess. Most lessons end with a short game that reuses the same sounds, because repetition is the whole mechanism and a bored five-year-old stops producing sound at all.</p>
         <p>Your child talks for most of the lesson. Phonics cannot be learned by listening to someone else do it.</p>
@@ -362,6 +370,53 @@ const PAGES = [
       ['How much do phonics classes cost?', `$${STANDARD} per 25-minute lesson for 1\u20133 a week, or $${PACKAGE} each for ${PACKAGE_MIN} or more a week. The first class is free and no card is needed.`],
     ],
     related: [['english-reading.html', 'Reading'], ['oxford-english.html', 'Oxford English'], ['primary-english.html', 'Primary English']],
+  },
+
+  /* ---------------------------------------------------------------- */
+  /* Writing. The brief's reading-and-writing programme: the reading half
+     already had a page, writing did not, although the 8-11 and 12-16 bands
+     both teach it for real ("Writing short texts", "Structured writing").
+     The page says plainly which ages it starts at and what has to come
+     first, because a writing course sold to a child who cannot decode yet
+     is money taken for a lesson that cannot work. */
+  {
+    slug: 'english-writing.html',
+    guide: ['common-english-grammar-mistakes-children', 'common grammar mistakes children make'],
+    label: 'Writing',
+    title: 'English Writing Lessons for Kids | TutorPro',
+    description:
+      `One-to-one writing lessons for children aged 8\u201316: sentences, paragraphs, essays, spelling and creative writing, marked live. From $${PACKAGE} per lesson.`,
+    heading: 'English writing lessons for children',
+    lede:
+      'Writing is where English stops being recognised and starts being produced \u2014 taught one-to-one, on a shared board, with the teacher watching the sentence get built.',
+    body: `
+        <h2>What the writing programme covers</h2>
+        <div class="grid">
+          <div class="card"><h3>Sentence construction</h3><p>Word order, subject-verb agreement and punctuation, practised by building sentences rather than filling gaps in them.</p></div>
+          <div class="card"><h3>Paragraph structure</h3><p>A point, support for it, and a close. Taught with short models the child can see the shape of before writing their own.</p></div>
+          <div class="card"><h3>Essays and opinion writing</h3><p>For secondary learners: formal and informal registers, organising an argument across paragraphs, and answering the question actually asked.</p></div>
+          <div class="card"><h3>Creative writing</h3><p>Short stories and descriptions, where vocabulary and imagination get used on purpose instead of in exercises.</p></div>
+          <div class="card"><h3>Spelling</h3><p>Mostly segmenting \u2014 the phonics skill of splitting a word into its sounds \u2014 plus the tricky words that have to be learned as they are.</p></div>
+          <div class="card"><h3>Grammar in context</h3><p>Tenses and structures corrected inside the child\u2019s own writing, where they matter, rather than on a worksheet about them.</p></div>
+        </div>
+
+        <h2>How a writing lesson works one-to-one</h2>
+        <p>The teacher and the child share the lesson board and write on the same page. The teacher watches the sentence get built, asks the question that fixes it, and marks live \u2014 so a correction lands at the moment the mistake is made, not a week later in red pen on paper. Every lesson ends with written feedback: what was practised, what improved, and the one thing to watch next time.</p>
+        <p>Children aged 8 to 11 write short texts: descriptions, simple stories, opinion paragraphs. Secondary learners aged 12 to 16 work on extended writing \u2014 essays, reports, formal and informal letters \u2014 with comprehension and analysis alongside, because at that level reading and writing are the same skill in two directions.</p>
+
+        <h2>Writing sits on top of the rest</h2>
+        <p>A child who cannot yet decode will struggle to spell, and a child with no vocabulary has nothing to write with. That is why writing lessons usually start after, or beside, <a href="/online-phonics-classes.html">phonics</a>, <a href="/english-reading.html">reading</a> and <a href="/english-vocabulary.html">vocabulary</a> work rather than instead of it. The free first class is where we check which of those your child needs first.</p>
+
+        <h2>When writing is not the real problem</h2>
+        <p>If your child writes fine but will not speak, the gap is <a href="/english-speaking.html">speaking confidence</a>, and drilling essays will not close it. If the writing is fluent but full of basic grammar slips, <a href="/english-grammar.html">grammar</a> taught in context usually fixes more than correction does. We would rather tell you that after one lesson than sell a writing course to a child who needs something else.</p>`,
+    faqs: [
+      ['What age do writing lessons start at?', 'Usually around eight, once a child can form sentences and read back what they have written. Younger children work on phonics and reading first, because spelling grows out of decoding.'],
+      ['Do you teach essay writing for secondary students?', 'Yes. Structured essays, opinion pieces, formal and informal registers and organising an argument across paragraphs \u2014 the writing Secondary assessment expects, practised on a shared board with live marking.'],
+      ['How is spelling taught?', 'Mostly through segmenting, the phonics skill of splitting words into their sounds, plus direct practice on the high-frequency words that do not decode. Spelling lists on their own rarely stick.'],
+      ['Will my child get feedback on what they write?', 'Every lesson. The teacher marks on the shared page while the child writes, and the written feedback afterwards names what improved and the one thing to watch next time.'],
+      ['How much do writing lessons cost?', `The same flat rate as every lesson: $${STANDARD} per 25-minute lesson for 1\u20133 a week, or $${PACKAGE} each for ${PACKAGE_MIN} or more a week. The first class is free.`],
+    ],
+    related: [['english-reading.html', 'Reading'], ['english-grammar.html', 'Grammar'], ['secondary-english.html', 'Secondary English']],
   },
 
   /* ---------------------------------------------------------------- */

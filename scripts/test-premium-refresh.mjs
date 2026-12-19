@@ -14,12 +14,16 @@ const prerender = read('scripts/prerender-home.mjs')
 const dist = read('dist/index.html')
 const contact = read('public/contact.html')
 
-const H1 = "Build Your Child's English Confidence with TutorPro!"
-const SUB = 'Personalized online English lessons for primary and secondary students'
+const H1 = 'Online English Classes for Kids and Teens — From Phonics to Exam Preparation'
+const SUB = 'Personalized one-to-one English lessons to build confidence in speaking, reading, listening and writing'
 
-/* 1 - hero headline, exact and in sync everywhere */
+/* 1 - hero headline, exact and in sync everywhere. The headline changed in
+   2026-12 with the international brief: it carries the head search term plus
+   the offer range again, having been the brand line "Build Your Child's
+   English Confidence with TutorPro!" before that. test-seo-meta and
+   verify-homepage-structure assert the same contract. */
 ok(app.includes(`<h1>${H1}</h1>`), 'React renders the owner\'s exact headline')
-ok(prerender.includes(`heading: 'Build Your Child\\'s English Confidence with TutorPro!'`), 'the prerender carries the same headline')
+ok(prerender.includes(`heading: '${H1}'`), 'the prerender carries the same headline')
 ok(dist.includes(H1), 'the BUILT homepage serves that headline to crawlers without JavaScript')
 
 /* 2 - subtitle starts with the owner's exact sentence, keeps the positioning */

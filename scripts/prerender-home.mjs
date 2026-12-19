@@ -27,19 +27,29 @@ const distIndex = resolve(here, '..', 'dist', 'index.html')
 const HERO = {
   eyebrow: 'Cambridge & Oxford aligned',
   // H1 wording is the owner's explicit brand decision (2026-10-28 spec):
-  // "Build Your Child's English Confidence with TutorPro!". The search
-  // targeting that used to live in the H1 is preserved everywhere else it
-  // still counts: the <title> and meta description ("Online English
-  // Classes for Kids"), the lede ("online English tutor"), the section
-  // headings below, and every keyword page. React's H1 and this one must
-  // always match — Google indexes what React renders.
-  heading: 'Build Your Child\'s English Confidence with TutorPro!',
-  tagline: 'Personalized online English lessons for primary and secondary students — live one-to-one with near-native Filipino English teachers.',
-  lede: 'Looking for an online English tutor for your child? TutorPro teaches children and teens aged 4–16 one to one, so they speak for the whole lesson — building confidence in speaking, reading, grammar and writing with an experienced English teacher.',
+  // The H1 carries the head search term again ("Online English Classes for
+  // Kids and Teens") plus the range of the offer, from phonics to exam
+  // preparation, while the tagline keeps the Filipino-teacher positioning
+  // that test-filipino-positioning requires. The <title>, meta description,
+  // lede ("online English tutor"), section headings and keyword pages carry
+  // the rest of the targeting. React's H1 and this one must always match —
+  // Google indexes what React renders, and verify-homepage-structure checks
+  // both.
+  heading: 'Online English Classes for Kids and Teens — From Phonics to Exam Preparation',
+  tagline: 'Personalized one-to-one English lessons to build confidence in speaking, reading, listening and writing — live with near-native Filipino English teachers.',
+  lede: 'Help your child develop essential English skills with TutorPro English Philippines. From first letter sounds and phonics to confident conversations, reading comprehension, grammar, writing and exam preparation, our online lessons support learners at different English proficiency levels. Looking for an online English tutor for your child? Every lesson is one-to-one for ages 4–16, so they speak for the whole lesson.',
   proof: ['No commitment', 'From $8 per class', 'Flexible times'],
 }
 
 const SECTIONS = [
+  {
+    heading: 'Welcome to TutorPro English Philippines',
+    body: 'TutorPro English Philippines teaches children and teens aged 4 to 16 one to one, live over video, from the Philippines to families in Europe and across the world. Lessons run from a child\'s first letter sounds in phonics through confident conversation, reading comprehension, grammar, structured writing and exam preparation, placed at the level the child can actually work at rather than at their age. Teachers are near-native Filipino English teachers who apply through a recorded teaching interview we watch in full before they meet a single student. Prices are published and flat — US$8 per 25-minute lesson on every plan, US$16 for 50 minutes — the first class is free, and no card is needed to book it.',
+  },
+  {
+    heading: 'From Phonics to Exam Preparation: the Learning Pathway',
+    body: 'Six levels describe the path most learners travel. Level 1, early beginners: alphabet sounds, phonics, first words and basic vocabulary. Level 2, beginner English: reading short texts, basic grammar, simple sentences and listening practice. Level 3, elementary English: conversation, pronunciation, reading comprehension and short structured writing. Level 4, intermediate English: fluency, wider vocabulary, storytelling and confident everyday communication. Level 5, advanced English: complex conversations, deeper comprehension, writing development and academic English. Level 6, exam preparation: school assessment practice and Cambridge English practice, with exam-style reading, listening and speaking. The levels are a map, not a queue: the free first lesson places your child at the level they can genuinely work at, and many children sit at different levels for different skills at the same time.',
+  },
   {
     heading: 'Live Online English Classes for Children',
     body: 'Every class is live. A real teacher and your child, talking to each other in real time — nothing is pre-recorded and nothing is automated. Classes run for 25 or 50 minutes inside our own browser classroom, so there is no Zoom link to find and nothing to install: your child clicks once from their dashboard and the lesson begins. The teacher shares interactive slides on a shared lesson board that both can write and draw on, and the whole session is speaking-led. Children join from wherever they live, on ordinary home internet, using a laptop, desktop or tablet.',

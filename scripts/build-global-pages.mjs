@@ -264,6 +264,15 @@ const PAGES = [
          this is an English-only school and pretending otherwise would waste
          the parent's money. Same country-fit pattern as the US question
          above - an FAQ on the schedule page, not a country landing page. */
+      /* Owner's international brief, 2026-12, named Italy, Switzerland,
+         Germany, France, Spain, the Netherlands and Turkey as target
+         markets but also forbade country pages that only swap the name.
+         The genuinely local fact for each is the clock, so the six that
+         share the Central European belt get one honest answer and Turkey,
+         which keeps UTC+3 all year, gets its own. This replaces the
+         per-country landing pages the owner removed in 2026-11. */
+      ['We are in Italy, Germany, France, Spain, the Netherlands or Switzerland - when can my child have lessons?', 'All six sit in the Central European time belt, UTC+1 in winter and UTC+2 in summer, so Manila runs 6 to 7 hours ahead: a 15:00 to 17:00 lesson after school is 21:00 to 24:00 for the teacher. Our night-shift teachers keep those slots open on purpose, every slot shows in your own time when you book, and payment is by debit or credit card in US dollars. The first class is free.'],
+      ['We are in Turkey - what time will lessons be?', 'Turkey stays on UTC+3 all year, so Manila is 5 hours ahead: a 16:00 lesson in Istanbul is 21:00 for the teacher and an 18:00 lesson is 23:00, which makes Turkish after-school and early-evening times ordinary working hours for us. Slots show in your own time when you book, and payment is by debit or credit card in US dollars.'],
       ['We live in Poland - do you have online English classes for children there?', 'Yes. Poland is UTC+1 in winter and UTC+2 in summer, so Manila runs 6 to 7 hours ahead: a 15:00 to 17:00 lesson in Warsaw is 21:00 to 24:00 for the teacher, and our night-shift teachers keep those slots open on purpose. Slots always show in your own time when you book, and payment is by debit or credit card in US dollars. One honest note: we teach English only — there are no Chinese classes — so if your family needs both subjects, we are half of what you are looking for and we would rather say so now than after you have paid.'],
       ['Can we keep the same time every week?', 'Yes, and most families do because a routine helps. You can also book individual lessons if your schedule varies.'],
       ['What if we need to cancel?', 'Cancelling at least 12 hours before the lesson returns the credit in full.'],
