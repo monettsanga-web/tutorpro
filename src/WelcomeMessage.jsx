@@ -38,7 +38,7 @@ const WHATSAPP = '639625284849'
 const MESSENGER = 'https://m.me/526047974195321'
 const EMAIL = 'sejongenglish@yahoo.com'
 
-export default function WelcomeMessage({ account, learnerName = '' }) {
+export default function WelcomeMessage({ account, learnerName = '', onBook }) {
   const [dismissed, setDismissed] = useState(() => readDismissed())
   const [copied, setCopied] = useState('')
   const timerRef = useRef(0)
@@ -85,12 +85,22 @@ export default function WelcomeMessage({ account, learnerName = '' }) {
       </div>
 
       <p className="welcome-card__lead">
-        Your account is ready. Your first 25-minute class is free, with no card required — book any time that suits
-        you and we will match {learnerName || 'your child'} to a teacher.
+        Your account is ready, and there is one step left before lessons begin: <strong>book the free first
+        trial class here on the website</strong>. It costs nothing, needs no card, and takes about a minute —
+        open Book lessons, pick any time that suits you, and we will match {learnerName || 'your child'} to a
+        teacher.
       </p>
+      {onBook ? (
+        <p className="welcome-card__cta-row">
+          <button type="button" className="welcome-card__cta" onClick={onBook}>
+            Book the free first trial class now
+          </button>
+        </p>
+      ) : null}
       <p className="welcome-card__lead">
-        <strong>Questions before you book?</strong> A real person answers these, usually within one business day.
-        There is no obligation to book anything.
+        <strong>Need a hand? Contact us through the channels below.</strong> Help with booking, questions about
+        times or prices, or anything else — these reach a real person, usually within one business day, and
+        there is no obligation to book anything.
       </p>
 
       <div className="welcome-card__channels">
