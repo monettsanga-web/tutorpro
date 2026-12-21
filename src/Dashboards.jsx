@@ -4814,7 +4814,7 @@ export function StudentDashboard({ account: initialAccount, onAccountChange, onH
           {/* Shown for the first 14 days after registering. Registration used
               to end in silence, with the contact details only on the public
               site — exactly where a new parent does not think to look. */}
-          <WelcomeMessage account={account} learnerName={learner.name} />
+          <WelcomeMessage account={account} learnerName={learner.name} onBook={() => setActive('book')} />
           {/*
             * A family with no reachable email cannot reset their own
             * password - and will only discover that on the day they are

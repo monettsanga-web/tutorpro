@@ -90,5 +90,25 @@ ok(!welcomeEnquiry({ parentName: '   ' }).includes('Parent:'), 'a whitespace-onl
 assert.doesNotThrow(() => welcomeEnquiry({ parentName: null, childName: undefined }))
 ok(true, 'null and undefined names do not throw')
 
+/* --- the post-registration notice (owner, 2026-12) ----------------------
+   After a successful registration the welcome card must tell the family two
+   things in plain words: the free first trial class is booked HERE ON THE
+   WEBSITE, and the given contact channels are how to reach us. The card is
+   the first thing a new parent sees, so it is the notice itself - and the
+   CTA button has to open the real booking view, not a dead end. */
+const { readFileSync } = await import('node:fs')
+const component = readFileSync('src/WelcomeMessage.jsx', 'utf8')
+ok(/book the free first\s+trial class here on the website/i.test(component),
+  'the welcome card says the trial class is booked on the website')
+ok(/onBook/.test(component) && component.includes('welcome-card__cta'),
+  'the welcome card carries a booking call-to-action button')
+ok(/Contact us through the channels below/i.test(component),
+  'the welcome card tells the parent to contact us through the listed channels')
+ok(component.includes('welcome-card__channel--kakao') && component.includes('welcome-card__channel--wechat'),
+  'the copy-tile channels (KakaoTalk, WeChat) are still on the card')
+const dashboards = readFileSync('src/Dashboards.jsx', 'utf8')
+ok(dashboards.includes('<WelcomeMessage account={account} learnerName={learner.name} onBook='),
+  'the parent dashboard wires the CTA to the booking view')
+
 console.log(`\n${pass} passed, ${fail} failed`)
 process.exit(fail ? 1 : 0)
