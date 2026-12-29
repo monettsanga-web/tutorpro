@@ -18,6 +18,7 @@ import {
 } from 'lucide-react'
 import { completePasswordReset, loginAccount, logoutAccount, registerAccount, requestPasswordReset } from './auth.js'
 import AuthProviderPicker from './AuthProviderPicker.jsx'
+import SocialSignIn from './SocialSignIn.jsx'
 import { currentVisitorLocale, isChineseVisitor, subscribeToVisitorLocale } from './visitorLocale.js'
 import ContactFallback from './ContactFallback.jsx'
 import { shouldOfferContactFallback, signUpFailureMessage } from './serviceStatus.js'
@@ -399,6 +400,15 @@ export default function AuthModal({
                 />
               )}
 
+              {/* The easy route (owner approval, 2026-12). Step 1 only: step 2
+                  is the learner's details, which no provider can supply, so a
+                  social button there would offer a shortcut that does not
+                  exist. Renders nothing at all until the provider is enabled
+                  in Supabase, and nothing for a visitor in mainland China,
+                  where Google and Facebook are blocked - the email form below
+                  is always the primary route. */}
+              {registerStep === 1 && <SocialSignIn mode="register" />}
+
               {registerStep === 1 ? (
                 <form className="auth-form auth-form--registration" onSubmit={continueRegistration} noValidate>
                   <label>
@@ -548,6 +558,9 @@ export default function AuthModal({
               {contactFallback && (
                 <ContactFallback message={contactFallback} details={{ email: form.email }} compact />
               )}
+              {/* A family that registered with Google comes back here, not to
+                  the registration form - they have no password to type. */}
+              <SocialSignIn mode="login" />
               <form className="auth-form auth-form--login" onSubmit={submitLogin} noValidate>
                 <label>
                   <span>Email, WeChat ID or WhatsApp number</span>
