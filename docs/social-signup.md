@@ -20,7 +20,7 @@ of hardcoding a list. Nothing has to be redeployed when the keys go in.
 | Calls that mode with the parent's own access token | `src/cloudProfiles.js` → `bootstrapSocialCloudProfile` |
 | Turns the returning session into a signed-in account | `src/auth.js` → `completeSocialSignIn` |
 | Boot leg, `parent_account_created` with `path: social-google`, failure alert | `src/App.jsx` |
-| Guard: 35 checks, in `npm test` | `scripts/test-social-signup.mjs` |
+| Guard: 40 checks, in `npm test` | `scripts/test-social-signup.mjs` |
 
 Design constraints that shaped it:
 
