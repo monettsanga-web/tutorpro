@@ -9015,3 +9015,117 @@ body:has(.auth-shell--student-register) .messenger-float {
   .trial-prompt__cta,
   .trial-prompt__channel { width: 100%; justify-content: center; }
 }
+
+/* ------------------------------------------------------------------ *
+ * Social sign-in (owner approval, 2026-12: Google first, Facebook once
+ * Meta approves the app)
+ *
+ * The buttons sit above the email form and never replace it. They render
+ * nothing at all until Supabase reports the provider as enabled, and nothing
+ * for a visitor in mainland China, where Google and Facebook are blocked.
+ * ------------------------------------------------------------------ */
+.social-signin {
+  display: grid;
+  gap: 10px;
+  margin: 4px 0 18px;
+}
+.social-signin__buttons {
+  display: grid;
+  gap: 9px;
+}
+.social-signin__button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
+}
+.social-signin__button:hover:not(:disabled) {
+  border-color: #bce94e;
+  background: rgba(188, 233, 78, 0.12);
+  transform: translateY(-1px);
+}
+.social-signin__button:disabled { opacity: 0.65; cursor: progress; }
+.social-signin__spinner { animation: social-signin-spin 0.9s linear infinite; }
+@keyframes social-signin-spin { to { transform: rotate(360deg); } }
+.social-signin__scope {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.72);
+  text-align: center;
+}
+.social-signin__error {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 120, 120, 0.45);
+  background: rgba(255, 80, 80, 0.14);
+  color: #ffd9d9;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+.social-signin__divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.social-signin__divider::before,
+.social-signin__divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+/* The alert shown when a social sign-in returns but cannot become an account
+   (usually an email that already has a password account). */
+.social-signin-alert {
+  position: fixed;
+  z-index: 130;
+  left: 12px;
+  right: 12px;
+  top: 12px;
+  display: grid;
+  gap: 10px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(188, 233, 78, 0.4);
+  background: #241046;
+  color: #f4efff;
+  box-shadow: 0 18px 44px rgba(9, 5, 16, 0.45);
+}
+.social-signin-alert p { margin: 0; font-size: 0.92rem; line-height: 1.5; }
+.social-signin-alert__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.social-signin-alert__actions button {
+  border-radius: 999px;
+  padding: 9px 15px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: transparent;
+  color: #f4efff;
+  font-weight: 700;
+  font-size: 0.86rem;
+  cursor: pointer;
+}
+.social-signin-alert__actions button.primary {
+  border-color: transparent;
+  background: #bce94e;
+  color: #1b0b3a;
+}
+@media (max-width: 620px) {
+  .social-signin-alert { left: 8px; right: 8px; top: 8px; }
+  .social-signin-alert__actions button { flex: 1; }
+}

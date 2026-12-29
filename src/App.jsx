@@ -42,7 +42,9 @@ import PortalAccess from './PortalAccess.jsx'
 const AdminDashboard = lazy(() => import('./Dashboards.jsx').then((m) => ({ default: m.AdminDashboard })))
 const StudentDashboard = lazy(() => import('./Dashboards.jsx').then((m) => ({ default: m.StudentDashboard })))
 const TeacherDashboard = lazy(() => import('./Dashboards.jsx').then((m) => ({ default: m.TeacherDashboard })))
-import { getApprovedTeachers, getCurrentAccount, initializePlatform, logoutAccount, mergeCloudAccounts, updateAccount } from './auth.js'
+import { track } from '@vercel/analytics'
+import { completeSocialSignIn, getApprovedTeachers, getCurrentAccount, initializePlatform, logoutAccount, mergeCloudAccounts, updateAccount } from './auth.js'
+import { clearSocialPending, readSocialPending } from './socialAuth.js'
 import { OFFERED_SUBJECTS, SUBJECTS } from './subjects.js'
 
 /*
@@ -2170,6 +2172,10 @@ export default function App() {
     } catch { return false }
   })
   const [authMode, setAuthMode] = useState('register')
+  /* Set when a Google or Facebook sign-in came back but could not be turned
+     into an account - most often because that email already has a password
+     account. The parent is told, and the email form is one tap away. */
+  const [socialError, setSocialError] = useState('')
   const [roleAccess, setRoleAccess] = useState(null)
   /* Which screen the teacher portal opens on. 'login' is the default; the
      public "Apply as a teacher" entry points deep-link straight to the
@@ -2414,6 +2420,42 @@ export default function App() {
     setActivePortal(account.role || 'student')
   }
 
+  /*
+   * Finish a Google or Facebook sign-in.
+   *
+   * The parent tapped a social button, was sent to their provider, and Supabase
+   * has brought them back to this page with a session. This is the leg that
+   * turns that session into a real family account: the `profiles` row is
+   * written by the existing register route after it verifies their own access
+   * token, the account is merged into this device, and the dashboard opens.
+   *
+   * Two limits keep it out of the way of everything else. It only runs when a
+   * social sign-in was actually started on this device, so an ordinary page
+   * load never goes hunting for a session that does not exist; and
+   * completeSocialSignIn ignores any session that is not a Google or Facebook
+   * one, so a password login is still restored by the boot path that already
+   * existed. A family that arrives with no learner details yet lands in the
+   * dashboard's existing "Finish this student registration" view.
+   */
+  useEffect(() => {
+    if (currentAccount || !readSocialPending()) return undefined
+    let cancelled = false
+    completeSocialSignIn()
+      .then((result) => {
+        if (cancelled) return
+        clearSocialPending()
+        if (!result?.account) return
+        if (result.created) track('parent_account_created', { path: `social-${result.provider}` })
+        enterPortal(result.account)
+      })
+      .catch((error) => {
+        if (cancelled) return
+        clearSocialPending()
+        setSocialError(error.message || 'That sign-in did not finish. Please register with your email instead.')
+      })
+    return () => { cancelled = true }
+  }, [currentAccount])
+
 
   const openRegistration = (plan = '') => {
     if (currentAccount) {
@@ -2509,6 +2551,18 @@ export default function App() {
         <div className="mobile-guest-action-bar" aria-label="Account actions">
           <button type="button" onClick={openLogin}>Log In</button>
           <button type="button" className="primary" onClick={() => openRegistration('Mobile quick registration')}>Sign Up</button>
+        </div>
+      )}
+      {/* A social sign-in that came back but could not become an account. The
+          commonest reason is an email that already has a password account, so
+          the way out is offered in the same breath as the problem. */}
+      {socialError && !currentAccount && (
+        <div className="social-signin-alert" role="alert">
+          <p>{socialError}</p>
+          <div className="social-signin-alert__actions">
+            <button type="button" className="primary" onClick={() => { setSocialError(''); openLogin() }}>Log in with your password</button>
+            <button type="button" onClick={() => setSocialError('')}>Dismiss</button>
+          </div>
         </div>
       )}
       {showPublicTeachers && teachersVisible ? (

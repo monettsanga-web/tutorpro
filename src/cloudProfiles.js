@@ -220,6 +220,55 @@ export async function registerCloudProfile({ login, password, provider, account 
   return { userId: result.data.user?.id || null, session: result.data.session || null }
 }
 
+/**
+ * Turn a Google or Facebook session into a real family account.
+ *
+ * WHY THIS EXISTS
+ * ---------------
+ * An OAuth sign-in creates an `auth.users` row and nothing else. On this
+ * project the `handle_tutorpro_user` trigger that would create the matching
+ * `profiles` row is not firing — the same fault documented above
+ * registerCloudProfile, and the reason registration goes through a server
+ * route. Without this step a parent who taps "Continue with Google" gets a
+ * session, sees a dashboard, and is invisible to the administrator, unable to
+ * sign in on any other device.
+ *
+ * The row is written by the EXISTING /api/auth/register route in its
+ * `social-profile` mode rather than by a new serverless function: the project
+ * deploys exactly 12 functions, which is the Hobby plan limit, and a 13th
+ * would fail the deployment. That mode verifies the caller's own Supabase
+ * access token server-side, so the identity is never taken on trust from the
+ * browser.
+ *
+ * The family arrives with no learner details yet — Google shares a name and
+ * an email, not a child's age — so the dashboard opens in its existing
+ * "Finish this student registration" state, where the Add student dialog
+ * already lives. Nothing new had to be invented for that.
+ */
+export async function bootstrapSocialCloudProfile(session) {
+  const token = session?.access_token
+  if (!supabase || !token) return null
+  const response = await fetch('/api/auth/register', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', authorization: `Bearer ${token}` },
+    body: JSON.stringify({ mode: 'social-profile' }),
+  })
+  const payload = await response.json().catch(() => ({}))
+  if (response.ok && payload?.profile) {
+    return { account: profileRowToAccount(payload.profile), created: payload.created === true }
+  }
+  if (response.status === 409) {
+    /* The email already belongs to a password account: a separate identity
+       would leave the family with two records and no way to see either one
+       properly, so this is reported rather than papered over. */
+    const error = new Error(payload?.error || 'That email already has a TutorPro account. Log in with your password instead.')
+    error.existingPasswordAccount = true
+    throw error
+  }
+  if (response.status >= 400 && response.status < 500 && payload?.error) throw new Error(payload.error)
+  throw new Error('Your social sign-in could not be finished. Please register with your email and a password instead.')
+}
+
 export async function signInCloudProfile(login, password) {
   if (!supabase) return null
   const candidates = cloudLoginCandidates(login)

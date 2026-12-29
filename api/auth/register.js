@@ -54,6 +54,21 @@ export default async function handler(req, res) {
 
   try {
     const body = typeof req.body === 'string' ? JSON.parse(req.body || '{}') : (req.body || {})
+
+    /* SOCIAL SIGN-IN (owner approval, 2026-12: Google first, Facebook once
+       Meta approves the app). A Google or Facebook session creates an
+       `auth.users` row and nothing else, and on this project the trigger that
+       would create the matching `profiles` row is not firing - the exact fault
+       documented at the top of this file. So the row is written here instead.
+
+       It is a mode of THIS route rather than a new file: the project deploys
+       exactly 12 serverless functions, which is the Vercel Hobby limit, and a
+       13th fails the deployment. Nothing about the email-and-password path
+       below changes - this returns before any of its validation runs. */
+    if (String(body.mode || '').trim().toLowerCase() === 'social-profile') {
+      return await writeSocialProfile(req, res)
+    }
+
     const email = String(body.email || '').trim().toLowerCase()
     const password = String(body.password || '')
     const profile = body.profile && typeof body.profile === 'object' ? body.profile : null
@@ -197,4 +212,109 @@ export default async function handler(req, res) {
   } catch (caught) {
     return sendError(res, 500, caught.message)
   }
+}
+
+/**
+ * Write the `profiles` row for a Google or Facebook sign-in.
+ *
+ * TRUST BOUNDARY
+ * --------------
+ * The identity is whatever Supabase says this access token belongs to, and
+ * nothing else. The request body carries no email, no user id and no role: a
+ * browser cannot claim to be somebody else, and it cannot ask for a teacher or
+ * an administrator account, because the role written here is always 'student'.
+ * A teacher application still goes through the form and the approval queue
+ * above, where the bio, specialisation and interview are checked.
+ *
+ * TWO COLLISIONS, HANDLED DIFFERENTLY
+ * -----------------------------------
+ * - The row already exists (a refresh, a second device, a double tap): return
+ *   it. Idempotent, because a parent who reloads must not end up with two
+ *   accounts or an error.
+ * - The email belongs to a DIFFERENT identity - a family that registered with
+ *   a password before, now tapping "Continue with Google": refuse with a 409
+ *   and tell them to log in with their password. Silently creating a second
+ *   row would give them two accounts, each blind to the other's bookings,
+ *   which is the kind of bug that costs a family a paid lesson.
+ *
+ * WHAT IT DOES NOT INVENT
+ * -----------------------
+ * A provider shares a name and an email; it does not share a child. So the
+ * family is created with no learner and no fabricated parent name - if the
+ * provider gave no name, the row simply has none, and the dashboard opens in
+ * its existing "Finish this student registration" state where the Add student
+ * dialog collects the real details. Making up a name from the local part of an
+ * email address would put a stranger's guess on a parent's welcome message.
+ */
+async function writeSocialProfile(req, res) {
+  const token = String(req.headers?.authorization || req.headers?.Authorization || '')
+    .replace(/^Bearer\s+/i, '')
+    .trim()
+  if (!token) return sendError(res, 401, 'Sign in with Google or Facebook first.')
+
+  const supabase = getSupabaseAdmin()
+  const { data, error } = await supabase.auth.getUser(token)
+  const user = data?.user
+  if (error || !user?.id) {
+    return sendError(res, 401, 'Your social session could not be verified. Please try again, or register with your email.')
+  }
+
+  const provider = String(user.app_metadata?.provider || user.app_metadata?.providers?.[0] || '').toLowerCase()
+  if (provider !== 'google' && provider !== 'facebook') {
+    return sendError(res, 400, 'This route completes Google and Facebook sign-ins only.')
+  }
+
+  const email = String(user.email || '').trim().toLowerCase()
+  if (!EMAIL_RE.test(email)) {
+    return sendError(res, 400, 'Your social account did not share an email address we can use. Please register with your email instead.')
+  }
+
+  const { data: existing } = await supabase.from('profiles').select('*').eq('id', user.id).maybeSingle()
+  if (existing?.id) {
+    return sendJson(res, 200, { ok: true, userId: existing.id, created: false, provider, profile: existing })
+  }
+
+  const { data: sameEmail } = await supabase.from('profiles').select('*').eq('email', email).limit(1).maybeSingle()
+  if (sameEmail?.id && sameEmail.id !== user.id) {
+    return sendError(res, 409, 'That email already has a TutorPro account with a password. Please log in with your password, or use password reset if you have forgotten it.')
+  }
+
+  const fullName = String(user.user_metadata?.full_name || user.user_metadata?.name || '').trim()
+  const row = {
+    id: user.id,
+    role: 'student',
+    status: 'active',
+    email,
+    login_id: email,
+    auth_provider: provider,
+    parent_name: fullName || null,
+    full_name: fullName || null,
+    display_name: fullName || 'TutorPro parent',
+    profile_data: {
+      id: user.id,
+      role: 'student',
+      status: 'active',
+      email,
+      loginId: email,
+      authProvider: provider,
+      parentName: fullName,
+      fullName,
+      children: [],
+      plan: '',
+      cloudProfile: true,
+    },
+    updated_at: new Date().toISOString(),
+  }
+
+  const { error: writeError } = await supabase.from('profiles').upsert(row, { onConflict: 'id' })
+  if (writeError) return sendError(res, 500, `The account could not be saved: ${writeError.message}`)
+
+  /* Read it back. "It returned no error" is not the same as "the row is
+     there" - that assumption is what hid the original registration bug. */
+  const { data: check, error: readError } = await supabase.from('profiles').select('*').eq('id', user.id).maybeSingle()
+  if (readError || !check?.id) {
+    return sendError(res, 500, 'The account was created but could not be verified. Nothing was saved.')
+  }
+
+  return sendJson(res, 200, { ok: true, userId: check.id, created: true, provider, profile: check })
 }

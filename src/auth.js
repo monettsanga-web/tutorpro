@@ -1,4 +1,4 @@
-import { cloudSyncEnabled, deleteCloudProfile, deleteCloudTeacherAccount, registerCloudProfile, requestCloudPasswordReset, signInCloudProfile, updateCloudPassword, updateCloudProfile } from './cloudProfiles.js'
+import { bootstrapSocialCloudProfile, cloudSyncEnabled, deleteCloudProfile, deleteCloudTeacherAccount, registerCloudProfile, requestCloudPasswordReset, signInCloudProfile, updateCloudPassword, updateCloudProfile } from './cloudProfiles.js'
 import { buildWeeklySlots, slotsFromAvailabilityRanges } from './schedule.js'
 import { readVisitorCountry } from './visitorLocale.js'
 import { attributionSnapshot } from './attribution.js'
@@ -742,6 +742,66 @@ export async function loginAccount(loginValue, password, { remember = true } = {
   return publicAccount(account)
 }
 
+
+/**
+ * Finish a Google or Facebook sign-in when the browser comes back.
+ *
+ * WHAT IT DOES
+ * ------------
+ * Supabase handles the OAuth callback and lands the parent back on the
+ * homepage with a session. This reads that session and turns it into the same
+ * kind of account the email form produces: a `profiles` row in the database,
+ * merged into this device's account list, with the session written so the
+ * dashboard opens.
+ *
+ * WHAT IT REFUSES TO TOUCH
+ * ------------------------
+ * Only sessions whose provider is google or facebook. A password session is
+ * left entirely alone, because the existing boot path already restores it and
+ * this function must never become a second way into an account that was not
+ * created by a social sign-in. If the provider is anything else, it returns
+ * null and changes nothing.
+ *
+ * The profile row is written server-side by /api/auth/register in its
+ * `social-profile` mode, which verifies this session's access token before it
+ * trusts anything - see bootstrapSocialCloudProfile for why that route and not
+ * a new function (the project is at the 12-function Hobby limit).
+ */
+export async function completeSocialSignIn() {
+  if (!cloudSyncEnabled()) return null
+  const { supabase } = await import('./supabaseClient.js')
+  if (!supabase) return null
+  const { data } = await supabase.auth.getSession().catch(() => ({ data: null }))
+  const session = data?.session
+  const user = session?.user
+  if (!user?.id) return null
+
+  const provider = String(user.app_metadata?.provider || user.app_metadata?.providers?.[0] || '').toLowerCase()
+  if (provider !== 'google' && provider !== 'facebook') return null
+
+  /* Already finished on a previous load: sign straight in from the local copy
+     rather than asking the server to write the same row again. */
+  const stored = readAccounts().find((item) => item.id === user.id)
+  if (stored) {
+    if (['suspended', 'rejected', 'removed'].includes(stored.status)) {
+      throw new Error(`This account is ${stored.status}. Please contact the TutorPro Online English administrator.`)
+    }
+    writeSessionId(stored.id)
+    return { account: publicAccount(stored), created: false, provider }
+  }
+
+  const bootstrapped = await bootstrapSocialCloudProfile(session)
+  if (!bootstrapped?.account) return null
+  const account = mergeCloudAccounts([bootstrapped.account])[0]
+  if (['suspended', 'rejected', 'removed'].includes(account.status)) {
+    throw new Error(`This account is ${account.status}. Please contact the TutorPro Online English administrator.`)
+  }
+  writeSessionId(account.id)
+  /* `created` tells the caller whether this sign-in made a new family or
+     reopened one, which is the difference between counting a registration and
+     counting a return visit. */
+  return { account, created: bootstrapped.created === true, provider }
+}
 
 export async function requestPasswordReset(loginValue) {
   return requestCloudPasswordReset(loginValue)
