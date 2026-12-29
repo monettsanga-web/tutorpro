@@ -20,7 +20,7 @@ of hardcoding a list. Nothing has to be redeployed when the keys go in.
 | Calls that mode with the parent's own access token | `src/cloudProfiles.js` → `bootstrapSocialCloudProfile` |
 | Turns the returning session into a signed-in account | `src/auth.js` → `completeSocialSignIn` |
 | Boot leg, `parent_account_created` with `path: social-google`, failure alert | `src/App.jsx` |
-| Guard: 40 checks, in `npm test` | `scripts/test-social-signup.mjs` |
+| Guard: 42 checks, in `npm test` | `scripts/test-social-signup.mjs` |
 
 Design constraints that shaped it:
 
@@ -63,20 +63,25 @@ Design constraints that shaped it:
 
 That is everything. The button appears on the next page load.
 
-## Step 2 — Facebook (setup is quick; public use needs review)
+## Step 2 — Facebook (about 20 minutes, no App Review needed)
 
-1. <https://developers.facebook.com> → **My Apps → Create app** → add the
-   **Facebook Login** product.
-2. **Settings → Valid OAuth Redirect URIs**: the same Supabase callback URL,
+Full walkthrough: **[docs/facebook-signup.md](facebook-signup.md)**. The short
+version:
+
+1. <https://developers.facebook.com> → **My Apps → Create app** → use case
+   **"Authenticate and request user data from people using Facebook Login"**;
+   name it `TutorPro English`.
+2. **Facebook Login → Settings → Valid OAuth Redirect URIs**: the same
+   Supabase callback URL,
    `https://losmkvvwzijipqrlelyt.supabase.co/auth/v1/callback`.
 3. **Supabase → Authentication → Providers → Facebook** → enable → paste the
    **App ID** and **App Secret**.
-4. **App Review** for `email` and `public_profile`. Until Meta approves it the
-   app is in **Development mode**, so only people listed under **App roles →
-   Testers** can sign in. Add yourself as a tester and you can try it the same
-   day. Review needs a privacy policy URL (`https://www.tutorpro.site/privacy-policy.html`),
-   an app icon and a short screencast of the login flow, and typically takes
-   days to a couple of weeks.
+4. Test in **Development mode** (you are automatically an admin, so you can
+   sign in with Facebook the same day), then switch the app to **Live** mode
+   in Settings → Basic. Supabase asks only for `email` and `public_profile`,
+   both standard-access permissions, so Meta does **not** require App Review
+   for this — going Live is the whole step. The privacy policy URL Meta asks
+   for is `https://www.tutorpro.site/privacy-policy.html`.
 
 ## Step 3 — both providers
 
