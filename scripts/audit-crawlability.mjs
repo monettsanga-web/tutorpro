@@ -30,7 +30,21 @@ for (const url of urls) {
   const response = await fetch(url).catch(() => null)
   const html = response && response.ok ? await response.text() : ''
   const body = html.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<!--[\s\S]*?-->/g, ' ')
-  const text = body.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase()
+  /* Near-duplicate detection has to compare what a page is ABOUT, not the
+     furniture every page shares. The header, the footer nav and the visitor
+     prompt bar are byte-identical across the site by design, so counting them
+     measures the template rather than the content — and it makes the metric
+     move when the site chrome changes, which is not a duplicate-content
+     signal at all. Adding the one 29-word site-wide prompt bar pushed three
+     city pages from 58.0–59.6% to 59.7–61.3% and over the 60% threshold while
+     their own <main> text stayed at exactly 55.6–57.3%. So the fingerprint is
+     built from <main> when a page has one, and from the document minus its
+     chrome when it does not. Links are still collected from the whole body,
+     because footer and nav links are precisely what keeps a page from being an
+     orphan. */
+  const content = body.match(/<main[\s\S]*?<\/main>/)?.[0]
+    || body.replace(/<header[\s\S]*?<\/header>|<footer[\s\S]*?<\/footer>|<nav[\s\S]*?<\/nav>|<aside class="tp-bar"[\s\S]*?<\/aside>/g, ' ')
+  const text = content.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().toLowerCase()
   const links = [...body.matchAll(/<a\b[^>]+href="([^"]+)"/gi)]
     .map((m) => m[1])
     .filter((href) => href.startsWith('/') || href.startsWith(BASE))
@@ -68,6 +82,11 @@ function shingles(text) {
 const fingerprints = new Map([...pages].map(([key, page]) => [key, shingles(page.text)]))
 
 const pairs = []
+/* Also keep the pairs that sit under the threshold, because a page family at
+   57% today is a duplicate-content problem the first time somebody pads the
+   template. Reporting only the failures hides exactly the trend worth
+   watching. */
+const watch = []
 const keys = [...pages.keys()]
 for (let i = 0; i < keys.length; i += 1) {
   for (let j = i + 1; j < keys.length; j += 1) {
@@ -77,11 +96,16 @@ for (let i = 0; i < keys.length; i += 1) {
     for (const shingle of a) if (b.has(shingle)) shared += 1
     const similarity = shared / Math.min(a.size, b.size)
     if (similarity >= 0.6) pairs.push({ a: keys[i], b: keys[j], similarity })
+    else if (similarity >= 0.45) watch.push({ a: keys[i], b: keys[j], similarity })
   }
 }
 pairs.sort((x, y) => y.similarity - x.similarity)
 console.log(`\nNEAR-DUPLICATE PAIRS, 60%+ of the smaller page's phrasing shared (${pairs.length})`)
 pairs.slice(0, 25).forEach((p) => console.log(`  ${(p.similarity * 100).toFixed(0)}%  ${p.a}  ==  ${p.b}`))
+
+watch.sort((x, y) => y.similarity - x.similarity)
+console.log(`\nCLOSEST PAIRS UNDER THE THRESHOLD, worth watching (${watch.length} at 45%+)`)
+watch.slice(0, 6).forEach((p) => console.log(`  ${(p.similarity * 100).toFixed(0)}%  ${p.a}  ~=  ${p.b}`))
 
 const counts = new Map()
 pairs.forEach((p) => { counts.set(p.a, (counts.get(p.a) || 0) + 1); counts.set(p.b, (counts.get(p.b) || 0) + 1) })
