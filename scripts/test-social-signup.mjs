@@ -135,7 +135,13 @@ ok(/\.social-signin__scope[\s\S]{0,160}color: #5d5570/.test(css), 'the scope not
 /* --- 8. the owner's own checklist is in the repo --------------------- */
 const docs = read('docs/social-signup.md')
 ok(docs.includes('losmkvvwzijipqrlelyt.supabase.co/auth/v1/callback'), 'the docs carry the exact redirect URI to paste into Google and Meta')
-ok(/App Review/i.test(docs), 'the docs say plainly that Facebook needs Meta App Review before the public can use it')
+const fbGuide = read('docs/facebook-signup.md')
+ok(fbGuide.includes('losmkvvwzijipqrlelyt.supabase.co/auth/v1/callback'),
+  'the Facebook guide carries the exact redirect URI to paste into Meta')
+ok(/no App Review needed/i.test(fbGuide) && /Development.*Live|Live.*mode/i.test(fbGuide),
+  'the Facebook guide says no App Review is needed for email + public_profile and that going Live is the step')
+ok(/does \*\*not\*\* require App Review/i.test(docs),
+  'the main social sign-in doc no longer claims Facebook needs App Review')
 ok(/Redirect URLs|Site URL/i.test(docs), 'the docs cover the Supabase URL configuration')
 
 console.log(`\n${pass} passed, ${fail} failed`)
