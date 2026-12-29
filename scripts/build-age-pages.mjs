@@ -23,6 +23,8 @@ import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { STANDARD, PACKAGE } from './pricing.mjs'
 
+import { VISITOR_PROMPT } from './visitor-prompt.mjs'
+
 const here = dirname(fileURLToPath(import.meta.url))
 const publicDir = resolve(here, '..', 'public')
 
@@ -291,6 +293,7 @@ function page(age) {
         <p>© ${new Date().getFullYear()} TutorPro Online English. One-to-one online English classes for children and teenagers worldwide.</p>
       </div>
     </footer>
+${VISITOR_PROMPT}
   </body>
 </html>
 `

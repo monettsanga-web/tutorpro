@@ -27,6 +27,8 @@ import { writeFile, mkdir } from 'node:fs/promises'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { VISITOR_PROMPT } from './visitor-prompt.mjs'
+
 const here = dirname(fileURLToPath(import.meta.url))
 const publicDir = resolve(here, '..', 'public')
 
@@ -218,6 +220,7 @@ function page(subject) {
         <p>© ${new Date().getFullYear()} TutorPro Online English. One-to-one online classes in English, Maths, Science and ICT for children and teenagers worldwide.</p>
       </div>
     </footer>
+${VISITOR_PROMPT}
   </body>
 </html>
 `

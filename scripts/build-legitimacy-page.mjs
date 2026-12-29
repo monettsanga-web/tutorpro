@@ -22,6 +22,8 @@ import { writeFile, mkdir } from 'node:fs/promises'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { VISITOR_PROMPT } from './visitor-prompt.mjs'
+
 const here = dirname(fileURLToPath(import.meta.url))
 const publicDir = resolve(here, '..', 'public')
 
@@ -203,6 +205,7 @@ const html = `<!doctype html>
         ${PHONE} · <a href="${FACEBOOK}">Facebook</a> · <a href="${MESSENGER}">Messenger</a> · <a href="${WHATSAPP}">WhatsApp</a> · Page updated ${UPDATED}</p>
       </div>
     </footer>
+${VISITOR_PROMPT}
   </body>
 </html>
 `
