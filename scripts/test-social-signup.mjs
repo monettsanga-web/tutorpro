@@ -116,7 +116,23 @@ ok(app.includes("track('parent_account_created', { path: `social-${result.provid
 ok(app.includes('social-signin-alert') && app.includes('Log in with your password'),
   'a social sign-in that cannot complete tells the parent why and offers the password route')
 
-/* --- 7. the owner's own checklist is in the repo --------------------- */
+/* --- 7. it has to be LEGIBLE on the light auth panel ------------------
+   The first cut of these styles assumed a dark surface: white text on the
+   cream auth panel (--cream-2) with a white-on-white border, which is a
+   button that exists only in the DOM. The panel is light, so the button uses
+   Google's own language - white card, visible border, dark text - and the
+   icon is big enough to recognise at arm's length from a phone. */
+const css = read('src/styles.css')
+const buttonCss = css.slice(css.indexOf('.social-signin__button {'), css.indexOf('.social-signin__button:hover'))
+ok(buttonCss.includes('background: #fff') && buttonCss.includes('color: #241046'),
+  'the button is dark text on a white card, legible on the light auth panel')
+ok(buttonCss.includes('border: 1px solid #c9c2d6'), 'the button border is visible against cream, not white-on-white')
+ok(buttonCss.includes('min-height: 52px'), 'the button is a real tap target, not a line of text')
+ok(/<Icon size=\{(\d+)/.test(component) && Number(component.match(/<Icon size=\{(\d+)/)[1]) >= 20,
+  'the provider icon is at least 20px, so the G is recognisable')
+ok(/\.social-signin__scope[\s\S]{0,160}color: #5d5570/.test(css), 'the scope note is dark enough to read on cream')
+
+/* --- 8. the owner's own checklist is in the repo --------------------- */
 const docs = read('docs/social-signup.md')
 ok(docs.includes('losmkvvwzijipqrlelyt.supabase.co/auth/v1/callback'), 'the docs carry the exact redirect URI to paste into Google and Meta')
 ok(/App Review/i.test(docs), 'the docs say plainly that Facebook needs Meta App Review before the public can use it')

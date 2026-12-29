@@ -76,8 +76,8 @@ export default function SocialSignIn({ mode = 'register' }) {
               onClick={() => go(id)}
             >
               {busy === id
-                ? <Loader2 size={17} className="social-signin__spinner" aria-hidden="true" />
-                : <Icon size={17} aria-hidden="true" />}
+                ? <Loader2 size={22} className="social-signin__spinner" aria-hidden="true" />
+                : <Icon size={22} aria-hidden="true" />}
               <span>{busy === id ? `Opening ${short}…` : label}</span>
             </button>
           )
