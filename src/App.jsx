@@ -72,6 +72,7 @@ import { IntroVideo, ProfilePhoto, SampleClassPlayer } from './ProfileMedia.jsx'
 import ChinaSafeVideo from './ChinaSafeVideo.jsx'
 import SupportChatWidget from './SupportChatWidget.jsx'
 import ContactChannels from './ContactChannels.jsx'
+import TrialPrompt from './TrialPrompt.jsx'
 import TrustpilotWidget from './TrustpilotWidget.jsx'
 
 const assetUrl = (path) => `${import.meta.env.BASE_URL}${path}`
@@ -2517,6 +2518,11 @@ export default function App() {
       ) : (
         <main id="main-content">
           <Hero onBook={openRegistration} onTeacherApply={openTeacherApply} />
+          {/* The visitor prompt (owner, 2026-12): register on the website, or
+              contact us, and book the free first trial class. Directly under
+              the hero, where the decision is being made, rather than down with
+              the contact channels after the pricing table. */}
+          <TrialPrompt onRegister={openRegistration} />
           <WhyParents onBook={openRegistration} />
           <SeeAClass />
           <CurriculumCarousel onBook={openRegistration} />

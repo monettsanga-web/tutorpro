@@ -54,8 +54,13 @@ ok(chat.includes("track('contact_inquiry'"), 'a support chat message that reache
 ok(/window\.va\('event', \{ name: 'contact_inquiry'/.test(contact), 'the static contact form fires contact_inquiry through the platform queue')
 
 /* --- no personal data in event properties --- */
+const prompt = read('src/TrialPrompt.jsx')
+
+ok(prompt.includes("track('trial_prompt_cta'"), 'the visitor prompt records which route a visitor chose')
+
 const eventLines = [
   ...profiles.split('\n').filter((line) => /track\(/.test(line)),
+  ...prompt.split('\n').filter((line) => /track\(/.test(line)),
   ...dashboards.split('\n').filter((line) => /track\(/.test(line)),
   ...chat.split('\n').filter((line) => /track\(/.test(line)),
   ...contact.split('\n').filter((line) => /va\('event'/.test(line)),

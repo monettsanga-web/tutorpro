@@ -29,6 +29,8 @@ import { writeFile, mkdir } from 'node:fs/promises'
 import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { VISITOR_PROMPT } from './visitor-prompt.mjs'
+
 const here = dirname(fileURLToPath(import.meta.url))
 const publicDir = resolve(here, '..', 'public')
 
@@ -355,6 +357,7 @@ function render(city, all) {
         <p>© ${new Date().getFullYear()} TutorPro Online English · Registered with the Philippine DTI, Reg. No. ${DTI} · Verify at <a href="https://bnrs.dti.gov.ph/">bnrs.dti.gov.ph</a> · Updated ${UPDATED}</p>
       </div>
     </footer>
+${VISITOR_PROMPT}
   </body>
 </html>
 `

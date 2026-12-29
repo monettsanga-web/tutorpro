@@ -33,6 +33,8 @@ import { resolve, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { STANDARD, PACKAGE, PACKAGE_MIN } from './pricing.mjs'
 
+import { VISITOR_PROMPT } from './visitor-prompt.mjs'
+
 const here = dirname(fileURLToPath(import.meta.url))
 const publicDir = resolve(here, '..', 'public')
 const blogDir = resolve(publicDir, 'blog')
@@ -652,6 +654,7 @@ ${bodyHtml}
         <p>© ${new Date().getFullYear()} TutorPro English PH · DTI Business Name Registration 5274092 · One-to-one online classes for children worldwide, taught from the Philippines.</p>
       </div>
     </footer>
+${VISITOR_PROMPT}
   </body>
 </html>
 `
