@@ -1,4 +1,5 @@
 import { Component, lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { StudentRulesPanel } from './StudentRules.jsx'
 import { createPortal } from 'react-dom'
 import {
   AlertTriangle,
@@ -861,7 +862,7 @@ export function ScheduleCalendar({
 
 /** Real nav ids per dashboard, so a typo'd URL cannot select a tab that
   * does not exist and leave the content area blank. */
-const STUDENT_SECTIONS = ['overview', 'book', 'lessons', 'curriculum', 'games', 'referrals', 'homework', 'library', 'rewards', 'ai-report', 'support', 'profile']
+const STUDENT_SECTIONS = ['overview', 'book', 'lessons', 'rules', 'curriculum', 'games', 'referrals', 'homework', 'library', 'rewards', 'ai-report', 'support', 'profile']
 const TEACHER_SECTIONS = ['overview', 'bookings', 'classroom', 'courseware', 'schedule', 'support', 'referrals', 'homework', 'library', 'profile']
 const ADMIN_SECTIONS = ['overview', 'teachers', 'students', 'support', 'reviews', 'website', 'referrals', 'announcements', 'bookings', 'courseware', 'payments', 'funnel', 'followups', 'sharelinks', 'analytics', 'homework', 'library', 'profile']
 
@@ -4779,6 +4780,7 @@ export function StudentDashboard({ account: initialAccount, onAccountChange, onH
     { id: 'book', label: 'Book a class', icon: CalendarPlus },
     { id: 'lessons', label: 'My lessons', icon: CalendarDays, badge: pendingCount },
     { id: 'my-teachers', label: 'My teachers', icon: Star, badge: unratedCount },
+    { id: 'rules', label: 'Class rules', icon: ShieldCheck },
     { id: 'curriculum', label: 'Curriculum Framework', icon: BookOpen },
     { id: 'adventure', label: 'English Adventure', icon: Sparkles },
     { id: 'games', label: 'English games', icon: Gamepad2 },
@@ -4924,6 +4926,7 @@ export function StudentDashboard({ account: initialAccount, onAccountChange, onH
 
       {active === 'ai-report' && <StudentAiReportPanel account={account} learner={learner} onOpenLibrary={() => setActive('library')} />}
 
+      {active === 'rules' && <StudentRulesPanel />}
       {active === 'curriculum' && (
         <div className="portal-view">
           <div className="portal-page-heading">
