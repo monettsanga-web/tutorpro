@@ -27,7 +27,10 @@ ok(/pointer-events:none/.test(js), 'the fireworks layer never blocks reading or 
 ok(/tpny-canvas\{[^}]*z-index:9990/.test(js) && !/tpny-canvas\{[^}]*z-index:-1/.test(js), 'the fireworks sit above the page, not behind solid sections where they would be invisible')
 ok(/html\.tpny-on header\.site-header/.test(js) && /@media \(max-width:640px\)/.test(js), 'the header takes the night-sky look, and the card becomes a bottom sheet on phones')
 ok(/html\.tpny-on body\{background:/.test(js) && /content:"2027"/.test(js), 'the page background itself carries the New Year look (festive gradient, confetti, 2027 watermark)')
-ok(/small \? 0\.5 : 1/.test(js) && /TRAIL = small \? 0\.38/.test(js) && /if \(small && rockets\.length\) return/.test(js), 'phone fireworks are sparser, shorter-trailed and one rocket at a time, so text stays readable')
+ok(/small \? \(intro \? 0\.8 : 0\.5\) : 1/.test(js) && /TRAIL = small \? 0\.38/.test(js) && /rockets\.length > \(intro \? 1 : 0\)/.test(js) && /INTRO_MS = 3200/.test(js),
+  'phone fireworks open with a ~3s livelier show, then settle; one rocket at a time after that');
+ok(/function confetti\(\)/.test(js) && /confetti\(\);\s*\n\s*var first/.test(js) && /if \(reduceMotion\) return;\s*\n\s*var c = document/.test(js),
+  'a confetti burst fires when the welcome card opens, and never for reduced-motion visitors');
 ok(/nav a,html\.tpny-on header\.site-header nav button[^}]*color:#241046/.test(js), 'the phone drawer keeps dark link text (not the bar\'s light text)')
 ok(/tpny-canvas\{opacity/.test(js) || /max-width:640px\)\{\.tpny-canvas/.test(js), 'the fireworks layer is calmer on phones')
 ok(/tp-bar__actions a\[href\^="mailto:"\]/.test(require_css()), 'the visitor bar drops Messenger and email on phones so it stays one row')
