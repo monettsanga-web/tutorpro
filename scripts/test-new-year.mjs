@@ -10,6 +10,7 @@ const ok = (cond, label) => { cond ? passed++ : failed++; console.log(`${cond ? 
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8')
 
 const js = read('public/assets/new-year.js')
+function require_css() { return read('public/assets/pages.css') }
 const pkg = JSON.parse(read('package.json'))
 const idx = read('index.html')
 
@@ -26,7 +27,10 @@ ok(/pointer-events:none/.test(js), 'the fireworks layer never blocks reading or 
 ok(/tpny-canvas\{[^}]*z-index:9990/.test(js) && !/tpny-canvas\{[^}]*z-index:-1/.test(js), 'the fireworks sit above the page, not behind solid sections where they would be invisible')
 ok(/html\.tpny-on header\.site-header/.test(js) && /@media \(max-width:640px\)/.test(js), 'the header takes the night-sky look, and the card becomes a bottom sheet on phones')
 ok(/html\.tpny-on body\{background:/.test(js) && /content:"2027"/.test(js), 'the page background itself carries the New Year look (festive gradient, confetti, 2027 watermark)')
-ok(/small \? 1\.45/.test(js), 'phone fireworks are scaled up so they read on a small screen')
+ok(/small \? 0\.5 : 1/.test(js) && /TRAIL = small \? 0\.38/.test(js) && /if \(small && rockets\.length\) return/.test(js), 'phone fireworks are sparser, shorter-trailed and one rocket at a time, so text stays readable')
+ok(/nav a,html\.tpny-on header\.site-header nav button[^}]*color:#241046/.test(js), 'the phone drawer keeps dark link text (not the bar\'s light text)')
+ok(/tpny-canvas\{opacity/.test(js) || /max-width:640px\)\{\.tpny-canvas/.test(js), 'the fireworks layer is calmer on phones')
+ok(/tp-bar__actions a\[href\^="mailto:"\]/.test(require_css()), 'the visitor bar drops Messenger and email on phones so it stays one row')
 ok(/min-height:48px/.test(js), 'phone buttons are at least 48px tall (thumb-sized)')
 ok(!/🎆/.test(js), 'the card uses an SVG icon, not an emoji that may render as a box')
 ok(/Welcome 2027!/.test(js), 'the card says Welcome 2027')

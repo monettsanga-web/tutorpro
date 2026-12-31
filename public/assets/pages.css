@@ -1009,3 +1009,14 @@ h1, h2, h3 { letter-spacing: -0.015em; }
 .pg-let .let-faq details p { margin: 10px 0 0; font-size: 0.9rem; line-height: 1.6; color: var(--muted, #716981); }
 .pg-let .let-faq details a { color: #4c1d95; font-weight: 700; }
 @media (max-width: 900px) { .pg-let .let-faq__grid { grid-template-columns: 1fr; } }
+
+/* Phones (≤640px): the visitor bar stays one row, the header brand stays on one line. */
+@media (max-width: 640px) {
+  .tp-bar p { font-size: 13px; line-height: 1.35; }
+  .tp-bar__actions { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .tp-bar__actions::-webkit-scrollbar { display: none; }
+  .tp-bar__actions a[href^="mailto:"], .tp-bar__actions a[href^="https://m.me/"] { display: none; }
+  .tp-bar__actions a { white-space: nowrap; flex: 0 0 auto; }
+  .site-head .brand { white-space: nowrap; font-size: 0.92rem; }
+  .site-head .btn { white-space: nowrap; padding: 8px 12px; font-size: 13px; }
+}
