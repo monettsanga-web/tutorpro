@@ -73,6 +73,7 @@
     'html.tpny-on header.site-header a.logo .logo__text,html.tpny-on header.site-header a.logo small{color:#ffffff}',
     'html.tpny-on header.site-header a.logo .logo__text span{color:#ff4f87}',
     '@media (max-width:640px){.tpny-canvas{opacity:.62}}',
+    '.tpny-confetti{position:fixed;inset:0;width:100%;height:100%;z-index:9994;pointer-events:none}',
     'html.tpny-on header.site-header a.mobile-portal-button,html.tpny-on header.site-header button.mobile-portal-button,',
     'html.tpny-on header.site-header .header-portal-link{color:#f4efff}',
     'html.tpny-on header.site-header a.mobile-portal-button[class*="sign"],html.tpny-on header.site-header a.mobile-portal-button:not([class*="log"]){color:#fff}',
@@ -118,6 +119,9 @@
     var SPEED = small ? 0.8 : 1;
     var BURST_GAP = small ? [1900, 2700] : [700, 1800];
     var TRAIL = small ? 0.38 : 0.22;
+    /* Phones: a livelier opening show for about 3 seconds, then the calm version. */
+    var INTRO_MS = 3200;
+    var introEnd = 0, intro = false, wasIntro = false;
 
     function resize() {
       w = window.innerWidth; h = window.innerHeight;
@@ -128,7 +132,7 @@
     function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
 
     function burst(x, y, color) {
-      var count = Math.round((46 + Math.floor(Math.random() * 26)) * (small ? 0.5 : 1));
+      var count = Math.round((46 + Math.floor(Math.random() * 26)) * (small ? (intro ? 0.8 : 0.5) : 1));
       var mixed = Math.random() < 0.35;
       for (var i = 0; i < count && particles.length < MAX_PARTICLES; i++) {
         var angle = (Math.PI * 2 * i) / count + Math.random() * 0.12;
@@ -144,7 +148,7 @@
     }
 
     function launch() {
-      if (small && rockets.length) return;
+      if (small && rockets.length > (intro ? 1 : 0)) return;
       rockets.push({
         x: w * (0.12 + Math.random() * 0.76),
         y: h,
@@ -159,9 +163,15 @@
       var dt = Math.min(now - last, 50) / 16.67;
       last = now;
 
+      if (!introEnd) introEnd = now + INTRO_MS;
+      intro = small && now < introEnd;
+      if (intro && !wasIntro) canvas.style.opacity = '0.95';
+      if (!intro && wasIntro) canvas.style.opacity = '';
+      wasIntro = intro;
+      var gap = intro ? [450, 750] : BURST_GAP;
       if (now >= nextBurst) {
         launch();
-        nextBurst = now + BURST_GAP[0] + Math.random() * (BURST_GAP[1] - BURST_GAP[0]);
+        nextBurst = now + gap[0] + Math.random() * (gap[1] - gap[0]);
       }
 
       ctx.globalCompositeOperation = 'destination-out';
@@ -225,6 +235,47 @@
     raf = requestAnimationFrame(step);
   }
 
+  /* ---------- confetti burst (when the welcome card opens) ---------- */
+
+  function confetti() {
+    if (reduceMotion) return;
+    var c = document.createElement('canvas');
+    c.className = 'tpny-confetti';
+    c.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(c);
+    var g = c.getContext('2d');
+    if (!g) { c.remove(); return; }
+    var w = window.innerWidth, h = window.innerHeight;
+    c.width = w; c.height = h;
+    var pieces = [];
+    for (var i = 0; i < 130; i++) {
+      pieces.push({
+        x: w / 2 + (Math.random() - 0.5) * 60, y: h * 0.42 + (Math.random() - 0.5) * 30,
+        vx: (Math.random() - 0.5) * 9, vy: -4 - Math.random() * 7,
+        rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 0.3,
+        ww: 6 + Math.random() * 5, hh: 3 + Math.random() * 3,
+        color: COLORS[Math.floor(Math.random() * COLORS.length)]
+      });
+    }
+    var start = performance.now();
+    function frame(now) {
+      var t = now - start;
+      g.clearRect(0, 0, w, h);
+      var alive = 0;
+      pieces.forEach(function (pc) {
+        pc.vy += 0.24; pc.vx *= 0.99; pc.x += pc.vx; pc.y += pc.vy; pc.rot += pc.vr;
+        if (pc.y < h + 20) alive++;
+        g.save(); g.translate(pc.x, pc.y); g.rotate(pc.rot);
+        g.globalAlpha = Math.max(0, 1 - t / 2600);
+        g.fillStyle = pc.color; g.fillRect(-pc.ww / 2, -pc.hh / 2, pc.ww, pc.hh);
+        g.restore();
+      });
+      if (alive > 0 && t < 2600) requestAnimationFrame(frame);
+      else c.remove();
+    }
+    requestAnimationFrame(frame);
+  }
+
   /* ---------- welcome card ---------- */
 
   function showCard() {
@@ -257,6 +308,7 @@
     });
     document.addEventListener('keydown', onKey, true);
     document.body.appendChild(backdrop);
+    confetti();
     var first = backdrop.querySelector('[data-tpny-close]');
     if (first) first.focus({ preventScroll: true });
   }
