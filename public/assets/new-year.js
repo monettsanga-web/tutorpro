@@ -62,6 +62,9 @@
     /* Let the festive background show through the hero and the page's bare
        sections. Cards and forms keep their own surfaces, so reading is unchanged. */
     'html.tpny-on section.hero,html.tpny-on .hero,html.tpny-on .hero--banner,html.tpny-on main>section,html.tpny-on main>div>section,html.tpny-on .hero-section{background:transparent!important;background-color:transparent!important}',
+    /* Below the desktop breakpoint the nav is a cream drawer, so its links and
+       buttons take dark text. The light colours above are for the bar only. */
+    '@media (max-width:899px){html.tpny-on header.site-header nav a,html.tpny-on header.site-header nav button,html.tpny-on header.site-header .mobile-portal-button,html.tpny-on header.site-header .menu-button{color:#241046!important}}',
     /* Night-sky header: the one band of the page that carries the New Year look.
        Content below stays on the light surfaces, so reading is unaffected. */
     'html.tpny-on header.site-header,html.tpny-on header.site-head{',
@@ -70,6 +73,7 @@
     'html.tpny-on header.site-header a,html.tpny-on header.site-header button,html.tpny-on header.site-head a{color:#f4efff}',
     'html.tpny-on header.site-header a.logo .logo__text,html.tpny-on header.site-header a.logo small{color:#ffffff}',
     'html.tpny-on header.site-header a.logo .logo__text span{color:#ff4f87}',
+    '@media (max-width:640px){.tpny-canvas{opacity:.62}}',
     'html.tpny-on header.site-header a.mobile-portal-button,html.tpny-on header.site-header button.mobile-portal-button,',
     'html.tpny-on header.site-header .header-portal-link{color:#f4efff}',
     'html.tpny-on header.site-header a.mobile-portal-button[class*="sign"],html.tpny-on header.site-header a.mobile-portal-button:not([class*="log"]){color:#fff}',
@@ -111,9 +115,10 @@
     /* Phones: sparks are larger and slower, bursts are fewer, so the show reads
        clearly on a small screen instead of looking like static dust. */
     var small = window.innerWidth < 640;
-    var SCALE = small ? 1.45 : 1;
-    var SPEED = small ? 0.72 : 1;
-    var BURST_GAP = small ? [1300, 1700] : [700, 1800];
+    var SCALE = small ? 1 : 1;
+    var SPEED = small ? 0.8 : 1;
+    var BURST_GAP = small ? [1900, 2700] : [700, 1800];
+    var TRAIL = small ? 0.38 : 0.22;
 
     function resize() {
       w = window.innerWidth; h = window.innerHeight;
@@ -124,7 +129,7 @@
     function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
 
     function burst(x, y, color) {
-      var count = Math.round((46 + Math.floor(Math.random() * 26)) * (small ? 0.75 : 1));
+      var count = Math.round((46 + Math.floor(Math.random() * 26)) * (small ? 0.5 : 1));
       var mixed = Math.random() < 0.35;
       for (var i = 0; i < count && particles.length < MAX_PARTICLES; i++) {
         var angle = (Math.PI * 2 * i) / count + Math.random() * 0.12;
@@ -140,6 +145,7 @@
     }
 
     function launch() {
+      if (small && rockets.length) return;
       rockets.push({
         x: w * (0.12 + Math.random() * 0.76),
         y: h,
@@ -160,7 +166,7 @@
       }
 
       ctx.globalCompositeOperation = 'destination-out';
-      ctx.fillStyle = 'rgba(0,0,0,0.22)';
+      ctx.fillStyle = 'rgba(0,0,0,' + TRAIL + ')';
       ctx.fillRect(0, 0, w, h);
       ctx.globalCompositeOperation = 'lighter';
 
