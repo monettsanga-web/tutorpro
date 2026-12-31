@@ -1,0 +1,69 @@
+// Guards the New Year theme: it switches off on its own, it respects reduced
+// motion, the welcome card can always be closed, it is on every visitor page,
+// and it is rebuilt into the pages on every build.
+import { readFileSync, readdirSync, statSync } from 'node:fs'
+import { join } from 'node:path'
+import vm from 'node:vm'
+
+let passed = 0, failed = 0
+const ok = (cond, label) => { cond ? passed++ : failed++; console.log(`${cond ? '  ok ' : 'FAIL '} ${label}`) }
+const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8')
+
+const js = read('public/assets/new-year.js')
+const pkg = JSON.parse(read('package.json'))
+const idx = read('index.html')
+
+console.log('\nNew Year theme\n')
+
+ok(/Date\.parse\('2027-01-11T00:00:00\+08:00'\)/.test(js), 'ends at the start of 11 January 2027 Manila time (so 10 January is the last full day)')
+ok(/if \(!\(Date\.now\(\) < END\)\) return;/.test(js), 'returns before doing anything once the end date has passed')
+ok(/prefers-reduced-motion: reduce/.test(js), 'checks the visitor\'s reduce-motion setting')
+ok(/if \(reduceMotion\) \{ still\(\); return; \}/.test(js), 'reduce-motion visitors get a still sky, not an animation')
+ok(/Escape/.test(js) && /data-tpny-close/.test(js) && /e\.target === backdrop/.test(js),
+  'the welcome card closes with its button, the Escape key or a tap outside it')
+ok(/aria-modal="true"/.test(js) && /aria-labelledby="tpny-title"/.test(js), 'the welcome card is announced as a dialog')
+ok(/pointer-events:none/.test(js), 'the fireworks layer never blocks reading or taps')
+ok(/z-index:9990/.test(js) && !/z-index:-1/.test(js), 'the fireworks sit above the page, not behind solid sections where they would be invisible')
+ok(!/🎆/.test(js), 'the card uses an SVG icon, not an emoji that may render as a box')
+ok(/Welcome 2027!/.test(js), 'the card says Welcome 2027')
+ok(/href="\/free-english-class\.html"/.test(js) && !/href="#/.test(js), 'the card links to a real page (the free trial page)')
+ok(!/free trial[^.]*(guarantee|guaranteed|results|cards? (is )?required)/i.test(js), 'the card makes no guarantee or false claim')
+ok(/MAX_PARTICLES = 420/.test(js) && /visibilitychange/.test(js), 'animation is capped and pauses while the tab is hidden')
+
+// The date gate behaves: before the end date it runs, after it does nothing.
+function runAt(ms) {
+  const sandbox = {
+    Date: { now: () => ms, parse: Date.parse },
+    window: { matchMedia: () => ({ matches: false }) },
+    document: { readyState: 'complete', createElement: () => ({ style: {}, setAttribute() {} }), head: { appendChild() {} }, body: { insertBefore() {}, appendChild() {}, firstChild: null }, addEventListener() {} },
+    requestAnimationFrame: () => 0, cancelAnimationFrame() {}, console,
+  }
+  sandbox.window.__tpNewYear = undefined
+  vm.createContext(sandbox)
+  // The stub has no canvas or DOM layout, so later drawing steps may throw.
+  // What matters here is whether the theme switched itself on, which is set first.
+  try { vm.runInContext(js, sandbox) } catch (e) { /* stub limits only */ }
+  return { ran: sandbox.window.__tpNewYear === true }
+}
+const jan10 = Date.parse('2027-01-10T23:59:00+08:00')
+const jan11 = Date.parse('2027-01-11T00:00:00+08:00')
+ok(runAt(Date.parse('2026-12-31T20:00:00+08:00')).ran === true, 'runs on New Year\'s Eve (Manila)')
+ok(runAt(jan10).ran === true, 'still runs at 23:59 on 10 January')
+ok(runAt(jan11).ran !== true, 'does nothing from 11 January onward')
+
+ok(idx.includes('<script src="/assets/new-year.js"></script>'), 'the React homepage loads the theme')
+ok(pkg.scripts.build.includes('node scripts/new-year-theme.mjs && vite build'), 'npm run build adds the theme to every page before vite build')
+ok(pkg.scripts['build:edgeone'].includes('node scripts/new-year-theme.mjs && vite build'), 'the edgeone build does too')
+ok(/test:newyear/.test(pkg.scripts.test), 'the guard runs in npm test')
+
+const pages = []
+const walk = (d) => { for (const n of readdirSync(new URL(`../public/${d}`, import.meta.url))) {
+  const rel = d ? `${d}/${n}` : n
+  if (statSync(new URL(`../public/${rel}`, import.meta.url)).isDirectory()) walk(rel); else if (n.endsWith('.html')) pages.push(rel) } }
+walk('')
+const withHead = pages.filter((p) => read(`public/${p}`).includes('</head>'))
+const missing = withHead.filter((p) => !read(`public/${p}`).includes('/assets/new-year.js'))
+ok(missing.length === 0, `every public page with a <head> loads the theme (${withHead.length - missing.length}/${withHead.length})${missing.length ? ' missing: ' + missing.join(', ') : ''}`)
+
+console.log(`\n${passed} passed, ${failed} failed`)
+process.exit(failed ? 1 : 0)
