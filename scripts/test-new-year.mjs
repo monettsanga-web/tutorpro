@@ -31,6 +31,8 @@ ok(/small \? 0\.5 : 1/.test(js) && /TRAIL = small \? 0\.38/.test(js) && /if \(sm
 ok(/nav a,html\.tpny-on header\.site-header nav button[^}]*color:#241046/.test(js), 'the phone drawer keeps dark link text (not the bar\'s light text)')
 ok(/tpny-canvas\{opacity/.test(js) || /max-width:640px\)\{\.tpny-canvas/.test(js), 'the fireworks layer is calmer on phones')
 ok(/tp-bar__actions a\[href\^="mailto:"\]/.test(require_css()), 'the visitor bar drops Messenger and email on phones so it stays one row')
+ok(/openLightSections/.test(js) && !/html\.tpny-on main>section[^}]*transparent/.test(js), 'only LIGHT sections go transparent; dark sections (trial block, contact hero) keep their own background')
+ok(/btn--quiet[^}]*color:#241046/.test(js), 'the light header Log In pill keeps dark text')
 ok(/min-height:48px/.test(js), 'phone buttons are at least 48px tall (thumb-sized)')
 ok(!/🎆/.test(js), 'the card uses an SVG icon, not an emoji that may render as a box')
 ok(/Welcome 2027!/.test(js), 'the card says Welcome 2027')

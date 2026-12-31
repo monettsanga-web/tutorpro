@@ -58,10 +58,7 @@
     'background-image:radial-gradient(circle,#ffd23f 2px,transparent 2.6px),radial-gradient(circle,#ff5fa2 1.6px,transparent 2.1px),radial-gradient(circle,#58c4ff 1.6px,transparent 2.1px),radial-gradient(circle,#bce94e 1.8px,transparent 2.3px);',
     'background-size:120px 120px,170px 170px,95px 95px,210px 210px;background-position:0 0,40px 60px,20px 30px,90px 130px}',
     'html.tpny-on body::after{content:"2027";position:fixed;left:50%;bottom:-6vw;transform:translateX(-50%);z-index:-1;pointer-events:none;',
-    'font-family:system-ui,sans-serif;font-weight:900;font-size:clamp(120px,34vw,420px);line-height:1;letter-spacing:-.04em;color:rgba(255,210,63,.16);white-space:nowrap}',
-    /* Let the festive background show through the hero and the page's bare
-       sections. Cards and forms keep their own surfaces, so reading is unchanged. */
-    'html.tpny-on section.hero,html.tpny-on .hero,html.tpny-on .hero--banner,html.tpny-on main>section,html.tpny-on main>div>section,html.tpny-on .hero-section{background:transparent!important;background-color:transparent!important}',
+    'font-family:system-ui,sans-serif;font-weight:900;font-size:clamp(120px,34vw,420px);line-height:1;letter-spacing:-.04em;color:rgba(255,210,63,.1);white-space:nowrap}',
     /* Below the desktop breakpoint the nav is a cream drawer, so its links and
        buttons take dark text. The light colours above are for the bar only. */
     '@media (max-width:899px){html.tpny-on header.site-header nav a,html.tpny-on header.site-header nav button,html.tpny-on header.site-header .mobile-portal-button,html.tpny-on header.site-header .menu-button{color:#241046!important}}',
@@ -71,6 +68,8 @@
     'background:linear-gradient(90deg,#120828 0%,#321568 55%,#1b0c3d 100%)!important;',
     'border-bottom:2px solid #ffd23f!important;box-shadow:0 6px 24px rgba(18,8,40,.35)!important}',
     'html.tpny-on header.site-header a,html.tpny-on header.site-header button,html.tpny-on header.site-head a{color:#f4efff}',
+    /* Light header buttons (quiet "Log In") keep dark text on their light pill. */
+    'html.tpny-on header .btn--quiet,html.tpny-on header .btn--ghost,html.tpny-on header .header-portal-link--light{color:#241046!important;background:#fff!important}',
     'html.tpny-on header.site-header a.logo .logo__text,html.tpny-on header.site-header a.logo small{color:#ffffff}',
     'html.tpny-on header.site-header a.logo .logo__text span{color:#ff4f87}',
     '@media (max-width:640px){.tpny-canvas{opacity:.62}}',
@@ -262,9 +261,26 @@
     if (first) first.focus({ preventScroll: true });
   }
 
+  /* Let the festive background show through LIGHT hero and section surfaces
+     only. Dark sections (the trial block, the contact hero) keep their own
+     background, because their text is written to be white on it. */
+  function openLightSections() {
+    var sel = 'section.hero,.hero,.hero--banner,main>section,main>div>section,.hero-section';
+    document.querySelectorAll(sel).forEach(function (el) {
+      var m = getComputedStyle(el).backgroundColor.match(/[\d.]+/g);
+      if (!m || m.length < 3) return;
+      var alpha = m.length > 3 ? parseFloat(m[3]) : 1;
+      if (alpha < 0.5) return;
+      var lum = (parseFloat(m[0]) * 299 + parseFloat(m[1]) * 587 + parseFloat(m[2]) * 114) / 1000;
+      if (lum > 200) el.style.setProperty('background', 'transparent', 'important');
+    });
+  }
+
   function init() {
     document.documentElement.classList.add('tpny-on');
     addStyles();
+    openLightSections();
+    window.addEventListener('load', openLightSections);
     startSky();
     showCard();
   }
