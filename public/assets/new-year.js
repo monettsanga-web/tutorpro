@@ -1,0 +1,225 @@
+/*
+ * New Year theme: fireworks behind the page and a "Welcome 2027" card.
+ *
+ * WHY THIS IS ONE SELF-CONTAINED FILE
+ * -----------------------------------
+ * The public pages are static HTML and the homepage is React, so the theme
+ * has to work on both without touching either. This file adds its own styles,
+ * a fixed canvas behind the page, and a dialog. Nothing else in the site
+ * depends on it, and it is removed from every page automatically after the
+ * end date (the script just returns before doing anything).
+ *
+ * BEHAVIOUR
+ * ---------
+ * - Active until the end of 10 January 2027 (Manila time). After that it does
+ *   nothing: no canvas, no card, no styles.
+ * - The "Welcome 2027" card shows on every load. It closes with the button,
+ *   the Escape key or a tap on the dimmed backdrop, and focus returns to the
+ *   page afterwards.
+ * - Visitors who have "reduce motion" switched on in their device settings
+ *   get a still sky with a few bursts drawn once, and no animation.
+ * - The fireworks are a transparent layer drawn over the page. Most sections
+ *   have solid backgrounds, so a layer behind the content would be hidden;
+ *   over the content it is visible. Pointer events pass straight through, so
+ *   reading and tapping are never blocked, and the sparks are brief.
+ */
+(function () {
+  'use strict';
+
+  var END = Date.parse('2027-01-11T00:00:00+08:00');
+  if (!(Date.now() < END)) return;
+  if (window.__tpNewYear) return;
+  window.__tpNewYear = true;
+
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var COLORS = ['#bce94e', '#ffd23f', '#ff5fa2', '#58c4ff', '#ffffff', '#ff9f43', '#9d7bff'];
+
+  var CSS = [
+    '.tpny-canvas{position:fixed;inset:0;width:100%;height:100%;z-index:9990;pointer-events:none;}',
+    '.tpny-card-backdrop{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;',
+    'padding:20px;background:rgba(9,5,16,.55);animation:tpny-fade .35s ease both}',
+    '.tpny-card{position:relative;max-width:440px;width:100%;border-radius:22px;padding:30px 26px 24px;text-align:center;',
+    'background:linear-gradient(160deg,#321568 0%,#1b0c3d 100%);color:#fff;border:2px solid #ffd23f;',
+    'box-shadow:0 20px 60px rgba(0,0,0,.45);font-family:inherit;animation:tpny-pop .45s cubic-bezier(.2,.9,.3,1.2) both}',
+    '.tpny-card h2{margin:0 0 8px;font-size:2rem;line-height:1.1;color:#ffd23f;font-weight:800}',
+    '.tpny-card p{margin:0 0 18px;font-size:1rem;line-height:1.55;color:#f2eefc}',
+    '.tpny-card .tpny-actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}',
+    '.tpny-card a.tpny-cta,.tpny-card button.tpny-cta{display:inline-block;padding:12px 20px;border-radius:999px;font-weight:700;',
+    'font-size:1rem;text-decoration:none;cursor:pointer;border:0;background:#bce94e;color:#090510}',
+    '.tpny-card button.tpny-ghost{padding:12px 20px;border-radius:999px;font-weight:600;font-size:1rem;cursor:pointer;',
+    'background:transparent;color:#fff;border:2px solid #ffffff55}',
+    '.tpny-card .tpny-emoji{font-size:2.2rem;line-height:1;margin-bottom:6px}',
+    '.tpny-card a:focus-visible,.tpny-card button:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}',
+    '@keyframes tpny-fade{from{opacity:0}to{opacity:1}}',
+    '@keyframes tpny-pop{from{opacity:0;transform:scale(.92) translateY(8px)}to{opacity:1;transform:none}}',
+    '@media (prefers-reduced-motion: reduce){.tpny-card-backdrop,.tpny-card{animation:none}}'
+  ].join('');
+
+  function addStyles() {
+    var style = document.createElement('style');
+    style.setAttribute('data-tp-new-year', '');
+    style.textContent = CSS;
+    document.head.appendChild(style);
+  }
+
+  /* ---------- fireworks ---------- */
+
+  function startSky() {
+    var canvas = document.createElement('canvas');
+    canvas.className = 'tpny-canvas';
+    canvas.setAttribute('aria-hidden', 'true');
+    document.body.insertBefore(canvas, document.body.firstChild);
+    var ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var w = 0, h = 0, particles = [], rockets = [], last = 0, nextBurst = 0, raf = 0;
+    var MAX_PARTICLES = 420;
+
+    function resize() {
+      w = window.innerWidth; h = window.innerHeight;
+      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
+
+    function burst(x, y, color) {
+      var count = 46 + Math.floor(Math.random() * 26);
+      var mixed = Math.random() < 0.35;
+      for (var i = 0; i < count && particles.length < MAX_PARTICLES; i++) {
+        var angle = (Math.PI * 2 * i) / count + Math.random() * 0.12;
+        var speed = 1.6 + Math.random() * 3.4;
+        particles.push({
+          x: x, y: y,
+          vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
+          life: 1, decay: 0.012 + Math.random() * 0.012,
+          color: mixed ? pick(COLORS) : color,
+          size: 1.4 + Math.random() * 1.6
+        });
+      }
+    }
+
+    function launch() {
+      rockets.push({
+        x: w * (0.12 + Math.random() * 0.76),
+        y: h,
+        vy: -(h * 0.018 + Math.random() * h * 0.012),
+        targetY: h * (0.12 + Math.random() * 0.4),
+        color: pick(COLORS)
+      });
+    }
+
+    function step(now) {
+      if (!last) last = now;
+      var dt = Math.min(now - last, 50) / 16.67;
+      last = now;
+
+      if (now >= nextBurst) {
+        launch();
+        nextBurst = now + 700 + Math.random() * 1100;
+      }
+
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.fillStyle = 'rgba(0,0,0,0.22)';
+      ctx.fillRect(0, 0, w, h);
+      ctx.globalCompositeOperation = 'lighter';
+
+      for (var r = rockets.length - 1; r >= 0; r--) {
+        var rk = rockets[r];
+        rk.y += rk.vy * dt;
+        ctx.fillStyle = rk.color;
+        ctx.beginPath(); ctx.arc(rk.x, rk.y, 2, 0, Math.PI * 2); ctx.fill();
+        if (rk.y <= rk.targetY) {
+          burst(rk.x, rk.y, rk.color);
+          rockets.splice(r, 1);
+        }
+      }
+
+      for (var p = particles.length - 1; p >= 0; p--) {
+        var pt = particles[p];
+        pt.vx *= 0.985; pt.vy = pt.vy * 0.985 + 0.045 * dt;
+        pt.x += pt.vx * dt; pt.y += pt.vy * dt;
+        pt.life -= pt.decay * dt;
+        if (pt.life <= 0) { particles.splice(p, 1); continue; }
+        ctx.globalAlpha = Math.max(pt.life, 0);
+        ctx.fillStyle = pt.color;
+        ctx.beginPath(); ctx.arc(pt.x, pt.y, pt.size * (0.6 + pt.life * 0.4), 0, Math.PI * 2); ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+      ctx.globalCompositeOperation = 'source-over';
+
+      raf = requestAnimationFrame(step);
+    }
+
+    function still() {
+      // Reduce-motion: one frame, a few bursts already opened, no animation.
+      ctx.clearRect(0, 0, w, h);
+      var spots = [[0.2, 0.25], [0.5, 0.18], [0.78, 0.3], [0.35, 0.45], [0.66, 0.5]];
+      spots.forEach(function (s, idx) {
+        var before = particles.length;
+        burst(w * s[0], h * s[1], COLORS[idx % COLORS.length]);
+        particles.slice(before).forEach(function (pt) {
+          for (var k = 0; k < 40; k++) {
+            ctx.globalAlpha = 0.85;
+            ctx.fillStyle = pt.color;
+            ctx.beginPath(); ctx.arc(pt.x + pt.vx * k * 1.2, pt.y + pt.vy * k * 1.2 + k * k * 0.01, 1.4, 0, Math.PI * 2); ctx.fill();
+          }
+        });
+      });
+      ctx.globalAlpha = 1;
+      particles.length = 0;
+    }
+
+    resize();
+    window.addEventListener('resize', resize);
+    if (reduceMotion) { still(); return; }
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden) { cancelAnimationFrame(raf); raf = 0; last = 0; }
+      else if (!raf) { raf = requestAnimationFrame(step); }
+    });
+    raf = requestAnimationFrame(step);
+  }
+
+  /* ---------- welcome card ---------- */
+
+  function showCard() {
+    var previous = document.activeElement;
+    var backdrop = document.createElement('div');
+    backdrop.className = 'tpny-card-backdrop';
+    backdrop.innerHTML =
+      '<div class="tpny-card" role="dialog" aria-modal="true" aria-labelledby="tpny-title">' +
+        '<div class="tpny-emoji" aria-hidden="true"><svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#ffd23f" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v5M12 17v5M2 12h5M17 12h5M4.9 4.9l3.5 3.5M15.6 15.6l3.5 3.5M4.9 19.1l3.5-3.5M15.6 8.4l3.5-3.5"/><circle cx="12" cy="12" r="2.2" fill="#bce94e" stroke="none"/></svg></div>' +
+        '<h2 id="tpny-title">Welcome 2027!</h2>' +
+        '<p>Happy New Year from TutorPro English. Start the year with a free first trial class for your child. No card needed.</p>' +
+        '<div class="tpny-actions">' +
+          '<a class="tpny-cta" href="/free-english-class.html">Book the free trial</a>' +
+          '<button type="button" class="tpny-ghost" data-tpny-close>Continue</button>' +
+        '</div>' +
+      '</div>';
+
+    function close() {
+      document.removeEventListener('keydown', onKey, true);
+      if (backdrop.parentNode) backdrop.parentNode.removeChild(backdrop);
+      if (previous && previous.focus) { try { previous.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
+    }
+    function onKey(e) { if (e.key === 'Escape') close(); }
+
+    backdrop.addEventListener('click', function (e) {
+      if (e.target === backdrop || (e.target.closest && e.target.closest('[data-tpny-close]'))) close();
+    });
+    document.addEventListener('keydown', onKey, true);
+    document.body.appendChild(backdrop);
+    var first = backdrop.querySelector('[data-tpny-close]');
+    if (first) first.focus({ preventScroll: true });
+  }
+
+  function init() {
+    addStyles();
+    startSky();
+    showCard();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
