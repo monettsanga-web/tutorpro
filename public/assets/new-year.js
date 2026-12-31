@@ -50,6 +50,18 @@
     'background:transparent;color:#fff;border:2px solid #ffffff55}',
     '.tpny-card .tpny-emoji{font-size:2.2rem;line-height:1;margin-bottom:6px}',
     '.tpny-card a:focus-visible,.tpny-card button:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}',
+    /* Festive background for every page: warm cream-to-gold sky, confetti
+       dots and a faint "2027" watermark. Fixed, behind the content, so text
+       on the light surfaces keeps its contrast. */
+    'html.tpny-on body{background:linear-gradient(180deg,#fff7dc 0%,#fdf3d6 35%,#fbeee9 70%,#f7f1ff 100%) fixed!important}',
+    'html.tpny-on body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;',
+    'background-image:radial-gradient(circle,#ffd23f 2px,transparent 2.6px),radial-gradient(circle,#ff5fa2 1.6px,transparent 2.1px),radial-gradient(circle,#58c4ff 1.6px,transparent 2.1px),radial-gradient(circle,#bce94e 1.8px,transparent 2.3px);',
+    'background-size:120px 120px,170px 170px,95px 95px,210px 210px;background-position:0 0,40px 60px,20px 30px,90px 130px}',
+    'html.tpny-on body::after{content:"2027";position:fixed;left:50%;bottom:-6vw;transform:translateX(-50%);z-index:-1;pointer-events:none;',
+    'font-family:system-ui,sans-serif;font-weight:900;font-size:clamp(120px,34vw,420px);line-height:1;letter-spacing:-.04em;color:rgba(255,210,63,.16);white-space:nowrap}',
+    /* Let the festive background show through the hero and the page's bare
+       sections. Cards and forms keep their own surfaces, so reading is unchanged. */
+    'html.tpny-on section.hero,html.tpny-on .hero,html.tpny-on .hero--banner,html.tpny-on main>section,html.tpny-on main>div>section,html.tpny-on .hero-section{background:transparent!important;background-color:transparent!important}',
     /* Night-sky header: the one band of the page that carries the New Year look.
        Content below stays on the light surfaces, so reading is unaffected. */
     'html.tpny-on header.site-header,html.tpny-on header.site-head{',
@@ -66,12 +78,12 @@
     '@media (max-width:640px){',
     '.tpny-card-backdrop{align-items:flex-end;padding:0}',
     '.tpny-card{max-width:none;border-radius:24px 24px 0 0;border-width:2px 0 0;padding:26px 20px calc(22px + env(safe-area-inset-bottom,0px));',
-    'animation:tpny-sheet .4s cubic-bezier(.2,.9,.3,1) both}',
+    'animation:tpny-sheet .3s ease-out both}',
     '.tpny-card h2{font-size:1.7rem}',
     '.tpny-card .tpny-actions{flex-direction:column;gap:10px}',
     '.tpny-card a.tpny-cta,.tpny-card button.tpny-cta,.tpny-card button.tpny-ghost{width:100%;box-sizing:border-box;min-height:48px;display:flex;align-items:center;justify-content:center}',
     '}',
-    '@keyframes tpny-sheet{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}',
+    '@keyframes tpny-sheet{from{transform:translateY(32px);opacity:0}to{transform:none;opacity:1}}',
     '@keyframes tpny-pop{from{opacity:0;transform:scale(.92) translateY(8px)}to{opacity:1;transform:none}}',
     '@media (prefers-reduced-motion: reduce){.tpny-card-backdrop,.tpny-card{animation:none}}'
   ].join('');
@@ -96,6 +108,12 @@
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
     var w = 0, h = 0, particles = [], rockets = [], last = 0, nextBurst = 0, raf = 0;
     var MAX_PARTICLES = 420;
+    /* Phones: sparks are larger and slower, bursts are fewer, so the show reads
+       clearly on a small screen instead of looking like static dust. */
+    var small = window.innerWidth < 640;
+    var SCALE = small ? 1.45 : 1;
+    var SPEED = small ? 0.72 : 1;
+    var BURST_GAP = small ? [1300, 1700] : [700, 1800];
 
     function resize() {
       w = window.innerWidth; h = window.innerHeight;
@@ -106,17 +124,17 @@
     function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
 
     function burst(x, y, color) {
-      var count = 46 + Math.floor(Math.random() * 26);
+      var count = Math.round((46 + Math.floor(Math.random() * 26)) * (small ? 0.75 : 1));
       var mixed = Math.random() < 0.35;
       for (var i = 0; i < count && particles.length < MAX_PARTICLES; i++) {
         var angle = (Math.PI * 2 * i) / count + Math.random() * 0.12;
-        var speed = 1.6 + Math.random() * 3.4;
+        var speed = (1.6 + Math.random() * 3.4) * SPEED;
         particles.push({
           x: x, y: y,
           vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
           life: 1, decay: 0.012 + Math.random() * 0.012,
           color: mixed ? pick(COLORS) : color,
-          size: 1.4 + Math.random() * 1.6
+          size: (1.4 + Math.random() * 1.6) * SCALE
         });
       }
     }
@@ -138,7 +156,7 @@
 
       if (now >= nextBurst) {
         launch();
-        nextBurst = now + 700 + Math.random() * 1100;
+        nextBurst = now + BURST_GAP[0] + Math.random() * (BURST_GAP[1] - BURST_GAP[0]);
       }
 
       ctx.globalCompositeOperation = 'destination-out';
