@@ -50,7 +50,28 @@
     'background:transparent;color:#fff;border:2px solid #ffffff55}',
     '.tpny-card .tpny-emoji{font-size:2.2rem;line-height:1;margin-bottom:6px}',
     '.tpny-card a:focus-visible,.tpny-card button:focus-visible{outline:3px solid #ffd23f;outline-offset:3px}',
+    /* Night-sky header: the one band of the page that carries the New Year look.
+       Content below stays on the light surfaces, so reading is unaffected. */
+    'html.tpny-on header.site-header,html.tpny-on header.site-head{',
+    'background:linear-gradient(90deg,#120828 0%,#321568 55%,#1b0c3d 100%)!important;',
+    'border-bottom:2px solid #ffd23f!important;box-shadow:0 6px 24px rgba(18,8,40,.35)!important}',
+    'html.tpny-on header.site-header a,html.tpny-on header.site-header button,html.tpny-on header.site-head a{color:#f4efff}',
+    'html.tpny-on header.site-header a.logo .logo__text,html.tpny-on header.site-header a.logo small{color:#ffffff}',
+    'html.tpny-on header.site-header a.logo .logo__text span{color:#ff4f87}',
+    'html.tpny-on header.site-header a.mobile-portal-button,html.tpny-on header.site-header button.mobile-portal-button,',
+    'html.tpny-on header.site-header .header-portal-link{color:#f4efff}',
+    'html.tpny-on header.site-header a.mobile-portal-button[class*="sign"],html.tpny-on header.site-header a.mobile-portal-button:not([class*="log"]){color:#fff}',
     '@keyframes tpny-fade{from{opacity:0}to{opacity:1}}',
+    /* Phones: the card becomes a bottom sheet with thumb-sized buttons. */
+    '@media (max-width:640px){',
+    '.tpny-card-backdrop{align-items:flex-end;padding:0}',
+    '.tpny-card{max-width:none;border-radius:24px 24px 0 0;border-width:2px 0 0;padding:26px 20px calc(22px + env(safe-area-inset-bottom,0px));',
+    'animation:tpny-sheet .4s cubic-bezier(.2,.9,.3,1) both}',
+    '.tpny-card h2{font-size:1.7rem}',
+    '.tpny-card .tpny-actions{flex-direction:column;gap:10px}',
+    '.tpny-card a.tpny-cta,.tpny-card button.tpny-cta,.tpny-card button.tpny-ghost{width:100%;box-sizing:border-box;min-height:48px;display:flex;align-items:center;justify-content:center}',
+    '}',
+    '@keyframes tpny-sheet{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}',
     '@keyframes tpny-pop{from{opacity:0;transform:scale(.92) translateY(8px)}to{opacity:1;transform:none}}',
     '@media (prefers-reduced-motion: reduce){.tpny-card-backdrop,.tpny-card{animation:none}}'
   ].join('');
@@ -198,7 +219,10 @@
         '</div>' +
       '</div>';
 
+    var lockedBefore = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
     function close() {
+      document.documentElement.style.overflow = lockedBefore;
       document.removeEventListener('keydown', onKey, true);
       if (backdrop.parentNode) backdrop.parentNode.removeChild(backdrop);
       if (previous && previous.focus) { try { previous.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
@@ -215,6 +239,7 @@
   }
 
   function init() {
+    document.documentElement.classList.add('tpny-on');
     addStyles();
     startSky();
     showCard();

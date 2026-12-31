@@ -24,6 +24,8 @@ ok(/Escape/.test(js) && /data-tpny-close/.test(js) && /e\.target === backdrop/.t
 ok(/aria-modal="true"/.test(js) && /aria-labelledby="tpny-title"/.test(js), 'the welcome card is announced as a dialog')
 ok(/pointer-events:none/.test(js), 'the fireworks layer never blocks reading or taps')
 ok(/z-index:9990/.test(js) && !/z-index:-1/.test(js), 'the fireworks sit above the page, not behind solid sections where they would be invisible')
+ok(/html\.tpny-on header\.site-header/.test(js) && /@media \(max-width:640px\)/.test(js), 'the header takes the night-sky look, and the card becomes a bottom sheet on phones')
+ok(/min-height:48px/.test(js), 'phone buttons are at least 48px tall (thumb-sized)')
 ok(!/🎆/.test(js), 'the card uses an SVG icon, not an emoji that may render as a box')
 ok(/Welcome 2027!/.test(js), 'the card says Welcome 2027')
 ok(/href="\/free-english-class\.html"/.test(js) && !/href="#/.test(js), 'the card links to a real page (the free trial page)')
